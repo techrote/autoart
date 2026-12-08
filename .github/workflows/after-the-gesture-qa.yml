@@ -1,0 +1,41 @@
+name: After the Gesture — isolated encounters
+on:
+  push:
+    branches: [qa/interactive-exhibition-001]
+    paths:
+      - 'exhibitions/after-the-gesture/**'
+      - '.github/workflows/after-the-gesture-qa.yml'
+permissions:
+  contents: read
+concurrency:
+  group: after-the-gesture-isolated-qa
+  cancel-in-progress: false
+jobs:
+  encounters:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      PLAYWRIGHT_BROWSERS_PATH: ${{ runner.temp }}/autoart-browsers
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - name: Install isolated test tools
+        run: |
+          npm install --prefix "$RUNNER_TEMP/autoart-qa" --no-audit --no-fund --ignore-scripts playwright@1.62.1
+          echo "NODE_PATH=$RUNNER_TEMP/autoart-qa/node_modules" >> "$GITHUB_ENV"
+          node "$RUNNER_TEMP/autoart-qa/node_modules/playwright/cli.js" install --with-deps chromium firefox
+      - name: Encounter exact standalone files
+        run: node exhibitions/after-the-gesture/verification/browser_encounters.cjs
+      - name: Preserve images, state, exports and source identity
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: after-the-gesture-${{ github.sha }}
+          path: qa-output/
+          if-no-files-found: warn
+          retention-days: 14
