@@ -12,7 +12,17 @@ async function ready(page, check) {
   await page.waitForTimeout(100);
   const s = await read(page);
   check(s.finite, 'initial model state is finite', s);
+  await plateFillsStage(page,check,'initial composition');
   return s;
+}
+
+async function plateFillsStage(page,check,label) {
+  const bounds=await page.locator('.stage > canvas').evaluate(canvas=>{
+    const a=canvas.getBoundingClientRect(),b=canvas.parentElement.getBoundingClientRect();
+    return {canvasWidth:a.width,canvasHeight:a.height,stageWidth:b.width,stageHeight:b.height,pixelX:canvas.width/a.width,pixelY:canvas.height/a.height};
+  });
+  check(bounds.canvasWidth>=bounds.stageWidth-3 && bounds.canvasHeight>=bounds.stageHeight-3,label+': artwork fills its responsive plate',bounds);
+  check(Math.abs(bounds.pixelX-bounds.pixelY)<.02,label+': backing pixels preserve the plate aspect ratio',bounds);
 }
 
 async function hold(page) {
@@ -85,6 +95,7 @@ async function resizePreserves(page, selector, projection, check, label) {
   check(JSON.stringify(before)===JSON.stringify(after),label+': canonical state survives resize',{before,after});
   const box=await page.locator(selector).boundingBox();
   check(!!box && box.width>200 && box.height>200,label+': responsive artwork retains usable extent',box);
+  await plateFillsStage(page,check,label+' after resize');
   if(original)await page.setViewportSize(original);
   await page.waitForTimeout(100);
 }
