@@ -58,7 +58,7 @@ function room(i,reachableSet){const u=i%3,v=Math.floor(i/3);if(visited.has(i)){c
  if(i!==5&&i!==8){wall(u-.47,v-.47,0,.94,geometry.mobile?35:42,i===current?'#d2b68c':'#54736f');wall(u-.47,v-.47,1,.94,geometry.mobile?35:42,i===current?'#b79474':'#3d6161')}
  if(i===current){const a=project(u-.44,v-.44),b=project(u+.44,v-.44),c=project(u+.44,v+.44),d=project(u-.44,v+.44);poly([a,b,c,d],'#f5d99344','#f3d9a7',2.5)}
  decor(i);
- const p=project(u+.42,v+.42,0);ctx.fillStyle=i===current?'#ffedc9':'#d5cfb2';ctx.font=(geometry.mobile?'14':'15')+'px Georgia,serif';ctx.textAlign='center';ctx.fillText(rooms[i].name,p.x,p.y+30);
+ // Complete room names live in the native door controls and narrative. The cutaway has no captions hidden under nearer floors.
  if(i===hover||(!ended&&available()[selected]===i)){const a=project(u-.48,v-.48),b=project(u+.48,v-.48),c=project(u+.48,v+.48),d=project(u-.48,v+.48);poly([a,b,c,d],null,'#d5e7c2',3)}
  ctx.restore()}
 function threshold(a,b){const pa=center(a),pb=center(b),x=(pa.x+pb.x)/2,y=(pa.y+pb.y)/2;ctx.save();ctx.translate(x,y);ctx.rotate(a%3===b%3?.52:-.52);rect(-15,-4,30,8,'#f0d4a2');rect(-8,-1,16,2,'#153a42');ctx.restore()}
