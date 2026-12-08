@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Borrowed Rooms — After the Gesture</title>
+<style>
+:root{color-scheme:dark;--ground:#092b36;--ink:#edf0d8;--muted:#acbeb5;--edge:#47616a;--hot:#e3e981}
+*{box-sizing:border-box}html,body{margin:0;background:var(--ground);color:var(--ink);font-family:Georgia,"Times New Roman",serif}
+body{min-height:100svh}main{max-width:1560px;min-height:100svh;margin:auto;padding:24px 32px 20px;display:flex;flex-direction:column;gap:16px}
+header{display:flex;align-items:baseline;justify-content:space-between;gap:24px}h1{font-size:clamp(25px,3vw,39px);font-weight:400;letter-spacing:-.035em;margin:0}header p{margin:0;max-width:38ch;font-size:14px;line-height:1.5;color:var(--muted)}.eyebrow{font:10px/1.5 ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 5px}
+.stage{position:relative;min-height:290px;flex:1;height:calc(100svh - 205px);max-height:1000px;border:1px solid var(--edge);background:#0a2530}
+canvas{display:block;width:100%;height:100%;touch-action:none;outline:none;cursor:crosshair}canvas:focus-visible{outline:2px solid var(--hot);outline-offset:5px}
+footer{display:grid;grid-template-columns:auto 1fr;gap:12px 24px;align-items:center}.controls{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+button,summary{font:12px/1.3 ui-monospace,SFMono-Regular,Consolas,monospace}button{background:transparent;color:var(--ink);border:1px solid #5e7476;padding:9px 12px;border-radius:0;cursor:pointer;min-height:36px}
+button:hover{background:#1c414a}button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#143039}button:focus-visible,summary:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+button.subtle{border-color:transparent;color:var(--muted)}#status{font:12px/1.5 ui-monospace,monospace;color:var(--muted);margin:0;text-align:right;min-height:1.5em}
+details{grid-column:1/-1;border-top:1px solid #3d5862;padding-top:10px;max-width:100%;color:var(--muted)}summary{cursor:pointer;width:max-content}details p{font:13px/1.65 ui-monospace,monospace;max-width:100ch;margin:10px 0 0}kbd{font:inherit;color:var(--ink)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+@media(max-width:660px){main{padding:19px 15px 15px;gap:14px}header{display:block}header p{font-size:13px;margin-top:8px;max-width:45ch}.stage{height:58svh;min-height:320px;max-height:650px}footer{display:block}#status{text-align:left;margin-top:11px;font-size:11px}details{margin-top:12px}button{padding:9px 10px}}
+@media(max-height:520px) and (min-width:661px){main{padding:12px 20px}.stage{height:390px;flex:none}header p{font-size:12px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div><p class="eyebrow">After the Gesture · Living systems</p><h1>Borrowed Rooms</h1></div>
+<p>There is only so much room.<br>Every claim moves someone else’s walls.</p>
+</header>
+<div class="stage"><canvas id="house" tabindex="0" role="application" aria-label="A living house of irregular coloured rooms. Select a room and grant space or divide it. Arrow keys select neighbouring rooms; Enter performs the chosen action." aria-describedby="instructions">A mosaic of rooms shares a finite area. Granting one more space makes the other rooms smaller; dividing it leaves a new wall.</canvas></div>
+<footer>
+<div class="controls" aria-label="House controls">
+<button id="grant" type="button" aria-pressed="true">Grant space</button>
+<button id="divide" type="button" aria-pressed="false">Divide</button>
+<button id="hold" type="button" aria-pressed="false">Hold</button>
+<button id="fresh" type="button" class="subtle">New house</button>
+<button id="save" type="button" class="subtle">Keep image</button>
+</div>
+<p id="status" role="status" aria-live="polite">Twenty rooms. A single shared floor.</p>
+<details><summary>Ways in</summary><p id="instructions">Choose <b>Grant space</b>, then click a room. Its extra share is taken from every other room. Choose <b>Divide</b> to make a new, permanent wall; the two rooms share the old allotment. There is room for thirty-six. With the house focused, <kbd>← ↑ → ↓</kbd> select a neighbour and <kbd>Enter</kbd> acts. <kbd>1</kbd> and <kbd>2</kbd> choose the tool; <kbd>Space</kbd> holds or releases the walls. While held, each deliberate act produces a new still equilibrium. <b>New house</b> restores the original arrangement. <b>Keep image</b> saves the house without controls. Nothing is stored after closing the file.</p></details>
+</footer>
+</main>
+<script>
+'use strict';
+// HOUSE_MODEL_BEGIN
+function makeHouse(){
+  const MIN=.004, MAX=.285, LIMIT=36;
+  let sites=[],nextId=0,changes=0,divisions=0,maxError=0;
+  function hash(n){n=Math.imul(n^0x9e3779b9,0x85ebca6b);n=Math.imul(n^(n>>>13),0xc2b2ae35);return((n^(n>>>16))>>>0)/4294967296}
+  function clip(poly,A,B,C){
+    const out=[];if(!poly.length)return out;
+    let p=poly[poly.length-1],dp=A*p[0]+B*p[1]-C;
+    for(const q of poly){
+      const dq=A*q[0]+B*q[1]-C,pin=dp<=1e-10,qin=dq<=1e-10;
+      if(pin!==qin){const t=dp/(dp-dq);out.push([p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t])}
+      if(qin)out.push(q);p=q;dp=dq;
+    }
+    return out;
+  }
+  function measure(poly){
+    let sum=0,cx=0,cy=0;
+    for(let i=0;i<poly.length;i++){const p=poly[i],q=poly[(i+1)%poly.length],v=p[0]*q[1]-q[0]*p[1];sum+=v;cx+=(p[0]+q[0])*v;cy+=(p[1]+q[1])*v}
+    return Math.abs(sum)>1e-12?{area:Math.abs(sum)*.5,cx:cx/(3*sum),cy:cy/(3*sum)}:{area:0,cx:.5,cy:.5};
+  }
+  function geometry(){
+    for(const a of sites){
+      let poly=[[0,0],[1,0],[1,1],[0,1]];
+      for(const b of sites){if(a===b)continue;poly=clip(poly,2*(b.x-a.x),2*(b.y-a.y),b.x*b.x+b.y*b.y-a.x*a.x-a.y*a.y+a.weight-b.weight);if(!poly.length)break}
+      const m=measure(poly);a.poly=poly;a.area=m.area;a.cx=m.area?m.cx:a.x;a.cy=m.area?m.cy:a.y;
+    }
+  }
+  function step(){
+    geometry();maxError=0;
+    for(const a of sites){const d=a.target-a.area;maxError=Math.max(maxError,Math.abs(d));a.weight+=d*.042}
+    const avg=sites.reduce((s,a)=>s+a.weight,0)/sites.length;for(const a of sites)a.weight-=avg;
+    return maxError;
+  }
+  function settle(n=400){for(let i=0;i<n;i++)if(step()<.00005)break;geometry();return maxError}
+  function reset(){
+    sites=[];nextId=0;changes=0;divisions=0;
+    for(let row=0;row<4;row++)for(let col=0;col<5;col++){
+      const id=nextId++,x=(col+.5+(hash(id*5+7)-.5)*.62)/5,y=(row+.5+(hash(id*7+33)-.5)*.6)/4;
+      const target=.6+hash(id*11+91)*1.1+((col===1&&row===1)?1.4:0);
+      sites.push({id,x,y,weight:0,target,tone:Math.floor(hash(id*13+5)*7),poly:[],area:0,cx:x,cy:y});
+    }
+    const sum=sites.reduce((s,a)=>s+a.target,0);for(const a of sites)a.target/=sum;settle(700);
+  }
+  function at(x,y){let best=Infinity,found=sites[0];for(const a of sites){const d=(a.x-x)*(a.x-x)+(a.y-y)*(a.y-y)-a.weight;if(d<best){best=d;found=a}}return found.id}
+  function get(id){return sites.find(a=>a.id===id)||sites[0]}
+  function grant(id){
+    const a=get(id),amount=Math.min(.026,MAX-a.target),pool=sites.reduce((s,b)=>s+(b===a?0:Math.max(0,b.target-MIN)),0);
+    if(amount<.0001||pool<amount)return{ok:false,message:'This room has its largest possible share.'};
+    for(const b of sites)if(b!==a)b.target-=amount*Math.max(0,b.target-MIN)/pool;
+    a.target+=amount;changes++;return{ok:true,message:'A larger room. Every other room gives a little.'};
+  }
+  function divide(id){
+    const a=get(id);
+    if(sites.length>=LIMIT)return{ok:false,message:'Thirty-six rooms. The house can accept no more walls.'};
+    if(a.target<MIN*3)return{ok:false,message:'Grant this room a little space before dividing it.'};
+    const x=a.cx,y=a.cy;
+    let vx=0,vy=0,best=0;
+    for(const p of a.poly){const dx=p[0]-x,dy=p[1]-y,d=dx*dx+dy*dy;if(d>best){best=d;vx=dx;vy=dy}}
+    const length=Math.hypot(vx,vy)||1,offset=Math.min(.035,Math.sqrt(a.target)*.17);
+    vx=vx/length*offset;vy=vy/length*offset;
+    a.x=Math.max(.003,Math.min(.997,x-vx));a.y=Math.max(.003,Math.min(.997,y-vy));a.target*=.5;
+    const b={id:nextId++,x:Math.max(.003,Math.min(.997,x+vx)),y:Math.max(.003,Math.min(.997,y+vy)),weight:a.weight,target:a.target,tone:(a.tone+2)%7,poly:[],area:0,cx:x+vx,cy:y+vy};
+    sites.push(b);changes++;divisions++;return{ok:true,message:'One room becomes two. The new wall remains.',id:b.id};
+  }
+  function neighbour(id,dx,dy){
+    const a=get(id);let winner=a,best=Infinity;
+    for(const b of sites){if(b===a)continue;const x=b.cx-a.cx,y=b.cy-a.cy,along=x*dx+y*dy;if(along<=.001)continue;const side=Math.abs(x*dy-y*dx),d=Math.hypot(x,y)+side*1.7;if(d<best){best=d;winner=b}}
+    return winner.id;
+  }
+  function inspect(){return{rooms:sites.length,changes,divisions,area:sites.reduce((s,a)=>s+a.area,0),targetArea:sites.reduce((s,a)=>s+a.target,0),minimumArea:Math.min(...sites.map(a=>a.area)),maxError,shares:sites.map(a=>({id:a.id,target:a.target,actual:a.area,cx:a.cx,cy:a.cy})),finite:sites.every(a=>[a.x,a.y,a.weight,a.target,a.area,a.cx,a.cy].every(Number.isFinite))}}
+  reset();return{sites:()=>sites,reset,step,settle,at,get,grant,divide,neighbour,inspect};
+}
+// HOUSE_MODEL_END
+const model=makeHouse();
+const canvas=document.getElementById('house'),ctx=canvas.getContext('2d',{alpha:false});
+const status=document.getElementById('status'),motion=matchMedia('(prefers-reduced-motion: reduce)');
+let held=motion.matches,mode='grant',selected=6,raf=0,last=0,accumulator=0,needs=true,changing=false,pointer=null,focused=false,exportURL=null;
+const palettes=[
+ ['#dbe3bd','#6f8b7f'],['#82b7ae','#3d6b71'],['#c0ce86','#708476'],
+ ['#47787d','#aec8b0'],['#d3dc68','#70855e'],['#babacc','#646b84'],['#e8d8ad','#9c8d76']
+];
+function announce(text){status.textContent=text}
+function shape(g,poly,cx,cy,scale,ox,oy,w,h){
+  g.beginPath();for(let i=0;i<poly.length;i++){const p=poly[i],x=ox+(cx+(p[0]-cx)*scale)*w,y=oy+(cy+(p[1]-cy)*scale)*h;i?g.lineTo(x,y):g.moveTo(x,y)}g.closePath();
+}
+function render(g,width,height,mark=true){
+  g.fillStyle='#092b36';g.fillRect(0,0,width,height);
+  const pad=Math.max(15,Math.min(width,height)*.042),W=width-pad*2,H=height-pad*2;
+  g.strokeStyle='#668078';g.lineWidth=.7;g.strokeRect(pad-5,pad-5,W+10,H+10);
+  for(const a of model.sites()){
+    if(a.poly.length<3)continue;
+    const col=palettes[a.tone],s=.976;
+    shape(g,a.poly,a.cx,a.cy,s,pad,pad+Math.max(2,height*.004),W,H);g.fillStyle='#051d28';g.fill();
+    shape(g,a.poly,a.cx,a.cy,s,pad,pad,W,H);g.fillStyle=col[0];g.fill();
+    g.save();g.clip();
+    const count=6+Math.floor(Math.sqrt(a.area)*17);
+    for(let k=1;k<count;k++){
+      const f=1-k/(count+1)*.87;
+      shape(g,a.poly,a.cx,a.cy,s*f,pad,pad,W,H);
+      g.strokeStyle=col[1];g.globalAlpha=k%3===0?.58:.3;g.lineWidth=k%3===0?1.1:.65;g.stroke();
+    }
+    g.globalAlpha=1;
+    const angle=(a.id*2.399963)%Math.PI,reach=Math.sqrt(a.area)*.35;
+    const bx=pad+a.cx*W,by=pad+a.cy*H;
+    g.translate(bx,by);g.rotate(angle);
+    const rw=Math.max(4,reach*W*.21),rh=Math.max(4,reach*H*.3);
+    g.fillStyle='#153c45';g.fillRect(-rw,-rh,rw*2,rh*2);
+    g.fillStyle=col[0];g.fillRect(-rw+1.5,-rh+1.5,rw*1.3,rh*1.2);
+    g.restore();
+    if(mark&&a.id===selected){
+      shape(g,a.poly,a.cx,a.cy,.994,pad,pad,W,H);
+      g.strokeStyle=focused?'#fff8d5':'#edf1b0';g.lineWidth=focused?2.5:1.3;g.stroke();
+    }
+  }
+  g.strokeStyle='#172e35';g.lineWidth=1.5;g.strokeRect(pad,pad,W,H);
+}
+function draw(){const r=canvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,1.75);const w=Math.max(1,Math.round(r.width*dpr)),h=Math.max(1,Math.round(r.height*dpr));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}ctx.setTransform(dpr,0,0,dpr,0,0);render(ctx,r.width,r.height,true);needs=false}
+function frame(now){
+  raf=0;if(document.hidden)return;
+  const dt=Math.min(.1,(now-(last||now))/1000);last=now;
+  if(changing&&!held){accumulator+=dt;let n=0;while(accumulator>=1/30&&n<3){accumulator-=1/30;n++;changing=model.step()>.0001}needs=true}
+  if(needs)draw();
+  if(changing&&!held)raf=requestAnimationFrame(frame);
+}
+function wake(){needs=true;if(!raf&&!document.hidden){last=performance.now();raf=requestAnimationFrame(frame)}}
+function setHeld(value){held=value;document.getElementById('hold').textContent=held?'Release':'Hold';document.getElementById('hold').setAttribute('aria-pressed',String(held));accumulator=0;wake()}
+function setMode(value){mode=value;for(const id of ['grant','divide'])document.getElementById(id).setAttribute('aria-pressed',String(id===mode));announce(mode==='grant'?'Choose a room to receive a larger share.':'Choose a room to leave a new wall.');canvas.setAttribute('aria-label','Living house. '+(mode==='grant'?'Grant space':'Divide')+' selected. Arrow keys choose a room; Enter acts.')}
+function act(){
+  const result=mode==='grant'?model.grant(selected):model.divide(selected);
+  if(result.id!==undefined)selected=result.id;
+  if(result.ok){if(held)model.settle(600);else changing=true}
+  announce(result.message);wake();
+}
+function position(event){
+  const r=canvas.getBoundingClientRect(),pad=Math.max(15,Math.min(r.width,r.height)*.042);
+  return{x:Math.max(0,Math.min(1,(event.clientX-r.left-pad)/(r.width-pad*2))),y:Math.max(0,Math.min(1,(event.clientY-r.top-pad)/(r.height-pad*2)))};
+}
+canvas.addEventListener('pointerdown',event=>{
+  if(!event.isPrimary||event.button!==0||event.ctrlKey||event.metaKey||event.altKey||pointer!==null)return;
+  event.preventDefault();canvas.focus({preventScroll:true});pointer=event.pointerId;canvas.setPointerCapture(pointer);
+  const p=position(event);selected=model.at(p.x,p.y);wake();
+});
+canvas.addEventListener('pointerup',event=>{if(event.pointerId!==pointer)return;pointer=null;if(canvas.hasPointerCapture(event.pointerId))canvas.releasePointerCapture(event.pointerId);act()});
+canvas.addEventListener('pointercancel',()=>{pointer=null;wake()});
+canvas.addEventListener('lostpointercapture',()=>{pointer=null});
+canvas.addEventListener('focus',()=>{focused=true;wake()});canvas.addEventListener('blur',()=>{focused=false;pointer=null;wake()});
+canvas.addEventListener('keydown',event=>{
+  if(event.ctrlKey||event.metaKey||event.altKey)return;
+  const keys={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
+  if(keys[event.key]){event.preventDefault();selected=model.neighbour(selected,...keys[event.key]);const a=model.get(selected);announce('Room '+(a.id+1)+'. '+Math.round(a.target*1000)/10+' percent of the shared floor.');wake()}
+  else if(event.key==='Enter'){event.preventDefault();if(!event.repeat)act()}
+  else if(event.key===' '){event.preventDefault();if(!event.repeat)setHeld(!held)}
+  else if(event.key==='1'||event.key==='2'){event.preventDefault();if(!event.repeat)setMode(event.key==='1'?'grant':'divide')}
+});
+document.getElementById('grant').addEventListener('click',()=>setMode('grant'));
+document.getElementById('divide').addEventListener('click',()=>setMode('divide'));
+document.getElementById('hold').addEventListener('click',()=>setHeld(!held));
+document.getElementById('fresh').addEventListener('click',()=>{model.reset();selected=6;changing=false;pointer=null;announce('The original twenty rooms return.');wake()});
+document.getElementById('save').addEventListener('click',()=>{
+  const sheet=document.createElement('canvas');sheet.width=1500;sheet.height=1150;render(sheet.getContext('2d',{alpha:false}),sheet.width,sheet.height,false);
+  sheet.toBlob(blob=>{if(!blob){announce('The browser could not make this image.');return}if(exportURL)URL.revokeObjectURL(exportURL);exportURL=URL.createObjectURL(blob);const a=document.createElement('a');a.href=exportURL;a.download='borrowed-rooms.png';a.click();announce('A copy of the current house was saved.');},'image/png');
+});
+motion.addEventListener('change',event=>{if(event.matches){setHeld(true);announce('The walls are held for reduced motion. Deliberate acts make still arrangements.')}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(raf)cancelAnimationFrame(raf);raf=0;pointer=null;last=0}else wake()});
+window.addEventListener('pagehide',()=>{if(raf)cancelAnimationFrame(raf);raf=0;pointer=null;if(exportURL){URL.revokeObjectURL(exportURL);exportURL=null}});
+window.addEventListener('pageshow',()=>wake());window.addEventListener('resize',wake);
+window.__artwork=Object.freeze({inspect:()=>Object.freeze({...model.inspect(),held,mode,selected,pendingFrame:!!raf,changing})});
+setHeld(held);wake();
+</script>
+</body>
+</html>
