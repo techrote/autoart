@@ -1,0 +1,58 @@
+# The Unsaid
+
+**After the Gesture — noncanonical exhibition, narrative direction.**  
+**Dominant artistic priority:** the cost of making a public statement.  
+**Relationship:** an independent work informed by AUTOART's concern with retained consequences. It occupies no numbered publication slot.
+
+## The letter and the poster
+
+A small private letter occupies one side of the work. A vermilion public sheet occupies the other. They share a finite stock of words.
+
+The letter reads:
+
+> We kept the door open  
+> until the street came in.  
+> You called it a home.  
+> I called it a place  
+> where someone could leave  
+> and still be expected.
+
+This text was written for the work. Its twenty-eight word objects include distinct copies of repeated words. Carrying a word into the public sheet removes that particular word from the letter, leaving a dark punched space and a faint impression of what was there. The public text keeps the viewer's chosen order. It does not restore the letter's grammar or supply a better sentence.
+
+The result can be tender, officious, uncertain or accusatory using the same small vocabulary: “You could still be expected,” “We kept someone,” “the street called it a home.” Each choice also leaves another reading in the letter. The two texts cannot both remain whole. A public sentence of up to nine words can be set in type; setting it prevents further extraction during that session.
+
+The typography changes register during the transfer. The private words are ordinary serif prose; the public words become large uppercase display type. Their movement is a brief carrying action rather than continuous kinetic decoration. A quiet source sentence can acquire the force of a poster without gaining any new language.
+
+## Actual ancestry
+
+The late anthology's notes and critiques, including 0029–0041 and the excavation line, informed the decision to make later gestures encounter an already altered structure. The critique of 0040 was particularly useful as a warning against a conspicuous title that explains an already announced reversal.
+
+The original source of 0025, *The Word Will Not Stay*, was inspected. It lets letterpress blocks depart from an existing word. The Unsaid instead transfers whole word objects between two legible texts and retains their chosen order; its private remainder is as consequential as the receiving field. No HTML, drawing code, image or typography asset from 0025 was reused. This is not an edition of that work, and it does not alter the separate Carbon Copy draft or any historical critique.
+
+## Encounter
+
+- Click or tap an available word to carry it. A taken word cannot be taken twice.
+- Tab reaches ordinary native word buttons. Enter or Space activates one; arrow keys move among remaining words when a word has focus. Repeated activation keydowns are guarded to prevent a held Enter from harvesting successive words.
+- **Seal this reading**, or **S**, sets a sentence before the nine-word limit. The ninth word sets it automatically.
+- **Hold movement**, or **H**, pauses travel. A new extraction while held is placed immediately. Resuming lets a suspended flight finish. Resizing, sealing or starting anew settles or removes temporary flights so chosen words cannot remain invisibly stranded.
+- **Fresh letter**, or **N**, restores the complete letter and empties the poster.
+
+A new reduced-motion session starts held. The viewer can explicitly allow travel. A live change into reduced motion holds and settles outstanding flights. Hidden documents suspend their one animation clock.
+
+The changes persist only in the currently open document. Fresh letter or reloading starts a separate reading. Nothing is saved to browser storage, and there is no hidden retention or transmission of a chosen sentence.
+
+## Form and resource bounds
+
+The HTML is the entire artwork: native HTML text, inline CSS and JavaScript, system fonts, and no outside resources. It opens independently as a local file, without a server, build or package installation.
+
+The letter contains exactly twenty-eight word buttons. At most nine public tokens and nine finite travelling spans can exist; completed travel spans are removed. The clock runs only while a word is travelling, and at most one frame is pending. Native prose remains accessible alongside a polite announcement of the public reading. The poster may grow vertically to accommodate a long chosen sequence instead of clipping it.
+
+This is a constrained writing instrument, not a grammar engine. It does not guarantee a grammatical or artistically successful sentence. The nine-word measure is a compositional limit, not a claim about any physical printing press. Native font availability can alter line widths and letter shapes. The intentional blankness of the public sheet at entry is held against the already complete private letter.
+
+## Validation record
+
+The exact inline script has been parsed successfully by V8. An exact-source logic witness with small DOM and Canvas stubs has exercised chosen-order preservation, duplicate rejection, the nine-word boundary, explicit sealing, reset, held and resumed finite travel, resize settlement, reduced-motion transitions, modified pointer guards, visibility and page lifecycle handlers.
+
+That witness is a logic check, **not a browser render or an aesthetic encounter**. Browser and visual qualification is pending the parent curator's restored execution lane. The first attempt to inspect a predecessor failed because the installed Chromium launcher had no executable; the host then went offline. The authored source was preserved on an isolated specialist branch before the host recovered. No successful screenshot, direct-file browser test, mobile layout pass or Windows result is claimed at this checkpoint.
+
+The parent curator owns the independent exhibition review and any resulting revisions. This companion note is not a canonical AUTOART critique.
