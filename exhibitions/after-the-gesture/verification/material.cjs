@@ -18,6 +18,14 @@ async function stableCanvas(page, check, label) {
   const b = await page.locator('#work').screenshot();
   check(a.equals(b), label);
 }
+async function nativeHelp(page, check, label) {
+  const summary = page.locator('summary');
+  await summary.focus();
+  await page.keyboard.press('Enter');
+  check(await page.locator('details').getAttribute('open') !== null, label + ': native help opens with Enter');
+  await page.keyboard.press('Space');
+  check(await page.locator('details').getAttribute('open') === null, label + ': native help closes with Space');
+}
 async function resizeThereAndBack(page, read, verify) {
   const previous = page.viewportSize();
   const before = await read();
@@ -49,6 +57,12 @@ module.exports = [
       await page.waitForFunction(() => window.__artwork && window.__artwork.inspect().plateBox.w > 1);
       const first = await inspect(page);
       check(first.proofs === 0 && first.finite, 'monotype starts with an inked source and no proofs');
+      const openingBounds = await canvasBox(page);
+      check(first.plateBox.w >= Math.min(180, openingBounds.width * .65), 'opening plate remains a usable material surface at this viewport',
+        { canvas: openingBounds, plate: first.plateBox });
+      check(first.proofBox.y >= first.plateBox.y + first.plateBox.h + 15 || first.proofBox.x >= first.plateBox.x + first.plateBox.w + 15,
+        'source and receiving paper have distinct nonoverlapping display space');
+      await nativeHelp(page, check, 'monotype');
       if (!first.paused) await page.locator('#hold').click();
       await snapshot('plate-opening');
 
@@ -113,6 +127,11 @@ module.exports = [
       await page.keyboard.press('L');
       check((await inspect(page)).proofs === 4, 'keyboard cannot bypass the edition limit');
       plateConservation(await inspect(page), check, 'complete edition');
+      const completed = await inspect(page), thumb = completed.shelfBoxes[0], shelfBounds = await canvasBox(page);
+      await page.mouse.click(shelfBounds.x + thumb.x + thumb.w / 2, shelfBounds.y + thumb.y + thumb.h / 2);
+      check((await inspect(page)).viewProof === 0, 'pointer inspection retrieves the retained first proof');
+      await page.locator('#work').focus();
+      await page.keyboard.press('4');
 
       await resizeThereAndBack(page, () => inspect(page), (before, after) => {
         check(before.proofs === after.proofs && before.viewProof === after.viewProof, 'resize preserves the edition and viewed proof');
@@ -138,6 +157,7 @@ module.exports = [
       if (!opening.paused) await page.locator('#hold').click();
       check(opening.storms === 0 && opening.scored === 0, 'section starts before rain or scoring');
       soilConservation(opening, check, 'opening section');
+      await nativeHelp(page, check, 'sediment');
       await snapshot('sediment-opening');
 
       // Counterfactual: the same authored section receives an unscored storm first.
@@ -241,6 +261,7 @@ module.exports = [
       if (!initial.paused) await page.locator('#hold').click();
       check(initial.cells === 52 && initial.bonds === 126 && initial.broken === 0, 'enamel starts as one intact finite bond network');
       check(initial.finite, 'initial mechanics are finite');
+      await nativeHelp(page, check, 'enamel');
       const pins = initial.positions.filter(n => n.pinned);
       await snapshot('mending-intact-panel');
 
