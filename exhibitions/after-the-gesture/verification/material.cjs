@@ -95,7 +95,7 @@ module.exports = [
       check((await inspect(page)).peel === revealAtHold, 'held paper reveal does not advance');
       await stableCanvas(page, check, 'held monotype pixels stay identical');
       await page.locator('#hold').click();
-      await page.waitForFunction(() => window.__artwork.inspect().peel === 1, { timeout: 5000 });
+      await page.waitForFunction(() => window.__artwork.inspect().peel === 1, null, { timeout: 5000 });
       await page.locator('#hold').click();
 
       await page.locator('#work').focus();
@@ -134,6 +134,7 @@ module.exports = [
     async exercise({ page, check, snapshot }) {
       await page.waitForFunction(() => window.__artwork && window.__artwork.inspect().box.w > 1);
       let opening = await inspect(page);
+      const originalSurface = opening.surface.slice();
       if (!opening.paused) await page.locator('#hold').click();
       check(opening.storms === 0 && opening.scored === 0, 'section starts before rain or scoring');
       soilConservation(opening, check, 'opening section');
@@ -150,7 +151,7 @@ module.exports = [
       await page.locator('#fresh').focus();
       await page.keyboard.press('Enter');
       opening = await inspect(page);
-      check(vectors(opening.surface, (await inspect(page)).surface, 0), 'new section is stable before a gesture');
+      check(vectors(opening.surface, originalSurface, 0), 'new section restores the exact original surface before scoring');
 
       const bounds = await canvasBox(page), box = opening.box, cols = opening.grid[0], rows = opening.grid[1];
       const path = Array.from({ length: 30 }, (_, k) => {
