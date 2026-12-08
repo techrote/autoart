@@ -38,7 +38,7 @@ Reduced motion starts held. Pointer and keyboard changes remain available. Weath
 
 ## Material mechanism
 
-Five solid mineral inventories occupy a fixed 360 × 226 grid. Each column has a material height, water and five suspended mineral amounts. Neighboring water columns exchange bounded volumes according to a simplified hydraulic-head difference; the same exchange carries suspended mineral. Flow capacity, mineral resistance and the scored weakness determine how much of an exposed layer can be removed. Deposition fills a column from its current top, preserving the mixture rather than inventing material.
+Five solid mineral inventories occupy a fixed 360 × 226 grid. Each column has a material height, water and five suspended mineral amounts. Neighboring water columns exchange bounded volumes according to a simplified hydraulic-head difference; the same exchange carries suspended mineral. Flow capacity, mineral resistance and the scored weakness determine how much of an exposed layer can be removed. A wet, scored surface can also slump a small amount into its lower immediate neighbor. This relaxation runs after all advective transfers, so it cannot prematurely consume material assigned to another transfer. Deposition fills a column from its current top, preserving the mixture rather than inventing material.
 
 The calculation conserves the mineral inventory between solid and suspended states. Water is supplied by a finite shower and leaves through evaporation. The geometry is a one-dimensional height field shown in cross-section. It cannot form an undercut, cave, overhang or a three-dimensional drainage network. Colours, rates, time scale and resistance are artistic choices. This is not a calibrated erosion, hydraulics or geological forecast.
 
@@ -47,6 +47,21 @@ Scars are stored in a fixed weakness grid; they are not a list that evicts older
 ## Validation record
 
 The exact inline script passed a V8 syntax compile on 8 December 2026. An exact-source state harness used stub document objects, without pretending those objects are a browser. It executed eight complete held storms: 5,440 model steps, beginning with 32,856 units of mineral. All examined solid and suspended quantities remained finite and nonnegative. Maximum observed total-mineral error was approximately 3 × 10^-11 units. The altered surface ranged from about 11.26 cells lower to 3.06 cells higher, with 101 changed columns. New section restored zero error, zero storms and the initial inventory.
+
+### Curatorial revision and controlled witness
+
+The first causal replay exposed a weakness: scoring could increase turnover while barely altering the visible surface. The rain was moved to the cliff shoulder, and a conservative local slump was added only for wet scored slopes. This remains a restrained process rather than a destruction effect.
+
+The same shoulder, the same authored section and the same 30-point score across 20–56% of its width were used for a controlled source comparison:
+
+| State | First-storm cumulative erosion | Largest scored-versus-unscored profile separation |
+|---|---:|---:|
+| Before local slump, commit 7a30d7721acdad75cafdbfb6b8d82fb84c237136 | 63.8893 units | about 0.22 cell |
+| After local slump, commit fb1472c348ef8622fc3cc1d8ca536921fc5581f3 | 68.7446 units | about 0.53 cell |
+
+Both comparisons use an unscored baseline of 60.2747 units. Cumulative erosion includes material that can move again; it is not net material loss. The difference remains modest on purpose, preserving the stratigraphy.
+
+In eight storms of the revised exact source (5,440 steps), all 773 scored cells remained recorded, inspected values remained finite and nonnegative, and maximum observed mineral error was about 4.4 × 10^-11 units. The largest surface change after the eighth storm was about 14.12 cells lower and 3.37 higher. An intermediate draft incorrectly mixed local deposition with pending transport; moving the slump phase after transport removed the measured approximately 10^-6-unit discrepancy. That uncommitted draft was rejected before delivery.
 
 These are numerical and lifecycle-state checks, not visual or browser qualification. Actual direct-file execution, screenshots, narrow layout, all controls and browser resource behavior remain pending at this checkpoint after the shared execution host went offline. The source was checkpointed on an isolated specialist branch so this work could continue without changing the serial programme.
 
