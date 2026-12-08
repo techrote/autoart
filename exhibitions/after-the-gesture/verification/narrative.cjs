@@ -20,10 +20,27 @@ const quiet=async(page,check,label)=>{
  check(after.pendingFrame===false,label+' has no queued frame',after);
  if('frames' in before)check(before.frames===after.frames,label+' does not advance',after);
 };
+// setViewportSize can resolve before the page's resize event and canvas redraw.
+// Observe actual layout completion before taking a still-image baseline.
+const layoutReady=async page=>{
+ await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+ await page.waitForFunction(()=>{
+  const canvas=document.querySelector('canvas');
+  if(!canvas)return true;
+  const rect=canvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,canvas.id==='house'?1.6:1.75);
+  const width=Math.max(1,Math.round(rect.width*dpr));
+  const height=canvas.id==='house'?Math.max(1,Math.round(rect.height*dpr)):width;
+  return canvas.width===width&&canvas.height===height;
+ },{},{timeout:5000});
+};
 const resizePreserves=async(page,check,projection,width=280,height=568)=>{
- const before=projection(await inspect(page));
- await page.setViewportSize({width,height});
- await page.waitForTimeout(80);
+ const before=projection(await inspect(page)),current=page.viewportSize(),target={width,height};
+ // A second mobile witness must resize, even when the requested portrait size
+ // happens to match the original viewport.
+ if(current.width===width&&current.height===height)target.width=width===320?390:320;
+ check(target.width!==current.width||target.height!==current.height,'resize witness changes the actual viewport',{current,target});
+ await page.setViewportSize(target);
+ await layoutReady(page);
  const after=projection(await inspect(page));
  check(equal(before,after),'resize preserves authored state',{before,after});
  await noOverflow(page,check,'narrow layout has no horizontal page overflow');
@@ -62,6 +79,7 @@ module.exports=[
   check(extents.rightmostWord<=extents.sourceRight+1,'private manuscript fits at narrow width',extents);
   await snapshot('the-unsaid-narrow-long-reading');
   await page.setViewportSize(viewport);
+  await layoutReady(page);
   await page.locator('#fresh').focus();
   await page.keyboard.press('Space');
   check((await inspect(page)).taken.length===0,'focused Fresh keeps native Space activation');
@@ -70,6 +88,7 @@ module.exports=[
   check(equal((await inspect(page)).taken,[10]),'focused source word keeps native Enter activation');
   await page.keyboard.press('ArrowRight');
   const next=await page.evaluate(()=>Number(document.activeElement.dataset.index));
+  check(Number.isInteger(next)&&next!==10,'taking a focused word retains focus among the remaining source words',{next});
   await page.keyboard.press('Space');
   check(equal((await inspect(page)).taken,[10,next]),'arrow selection and native Space preserve choice order');
   await page.locator('#seal').focus();
@@ -96,6 +115,7 @@ module.exports=[
   await resizePreserves(page,check,s=>({taken:s.taken,sealed:s.sealed}),390,844);
   check((await inspect(page)).flights===0&&await page.locator('.public-token.in-transit').count()===0,'resize settles a suspended flight without losing its word');
   await page.setViewportSize(viewport);
+  await layoutReady(page);
   await page.emulateMedia({reducedMotion:'reduce'});
   await page.waitForTimeout(60);
   check((await inspect(page)).paused,'live reduced-motion preference holds travel');
@@ -148,6 +168,7 @@ module.exports=[
   await resizePreserves(page,check,s=>({values:s.values,fixed:s.fixed,selected:s.selected}));
   await snapshot('parallax-commons-narrow-kept-views');
   await page.setViewportSize(viewport);
+  await layoutReady(page);
   for(let i=0;i<4;i++){
    s=await inspect(page);
    if(s.complete)break;
@@ -238,6 +259,7 @@ module.exports=[
   await resizePreserves(page,check,s=>({current:s.current,path:s.path,visited:s.visited,ended:s.ended}));
   await snapshot('rooms-for-leaving-narrow-ending');
   await page.setViewportSize(viewport);
+  await layoutReady(page);
   const stable=await bitmap(page);
   await quiet(page,check,'completed house');
   check((await bitmap(page))===stable,'completed house stays pixel-identical');
