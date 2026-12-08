@@ -30,10 +30,10 @@ const clean=s=>String(s).replace(/[^a-z0-9_-]+/gi,'-').slice(0,95);
      fs.mkdirSync(dir,{recursive:true});
      const row={engine,version:browser.version(),viewport,file,sha256:sources[file].sha256,checks:[],snapshots:[],errors:[],remoteRequests:[],consoleErrors:[],status:'running'};
      manifest.results.push(row);save();
-     let context;
+     let context, page;
      try{
       context=await browser.newContext({viewport:{width:viewport.width,height:viewport.height},reducedMotion:'reduce',deviceScaleFactor:1,hasTouch:viewport.name==='mobile',offline:true,acceptDownloads:true});
-      const page=await context.newPage();
+      page=await context.newPage();
       page.setDefaultTimeout(12000);
       page.on('pageerror',e=>row.errors.push(String(e)));
       page.on('console',m=>{if(m.type()==='error')row.consoleErrors.push(m.text());});
@@ -43,7 +43,10 @@ const clean=s=>String(s).replace(/[^a-z0-9_-]+/gi,'-').slice(0,95);
        const state=await page.evaluate(()=>window.__artwork?.inspect()||{title:document.title});
        const name=clean(label)+'.png';
        await page.screenshot({path:path.join(dir,name),fullPage:true});
-       row.snapshots.push({label,path:path.relative(out,path.join(dir,name)),state});
+       let artPath=null;
+       const art=page.locator(file.endsWith('the_unsaid.html')?'.spread':'canvas').first();
+       if(await art.count()){const target=path.join(dir,clean(label)+'-art.png');await art.screenshot({path:target});artPath=path.relative(out,target);}
+       row.snapshots.push({label,path:path.relative(out,path.join(dir,name)),artPath,state});
        save();return state;
       };
       const download=async(action,label)=>{
@@ -75,7 +78,8 @@ const clean=s=>String(s).replace(/[^a-z0-9_-]+/gi,'-').slice(0,95);
       check(row.remoteRequests.length===0,'No HTTP or HTTPS requests',row.remoteRequests);
       check(row.consoleErrors.length===0,'No console errors',row.consoleErrors);
       row.status='passed';
-     }catch(error){row.status='failed';row.failure=String(error);failures++;console.error(file+' '+engine+' '+viewport.name+': '+error);}
+     }catch(error){row.status='failed';row.failure=String(error);failures++;console.error(file+' '+engine+' '+viewport.name+': '+error);
+      if(page&&!page.isClosed()){try{await page.screenshot({path:path.join(dir,'failure.png'),fullPage:true});row.failureImage=path.relative(out,path.join(dir,'failure.png'));row.failureState=await page.evaluate(()=>window.__artwork?.inspect()||null);}catch(captureError){row.captureFailure=String(captureError);}}}
      finally{save();if(context)await context.close();}
      console.log(JSON.stringify({file,engine,viewport:viewport.name,status:row.status,functionalReplay:row.functionalReplay,checks:row.checks.length}));
     }
