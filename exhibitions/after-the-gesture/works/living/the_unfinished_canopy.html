@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>The Unfinished Canopy — After the Gesture</title>
+<style>
+:root{--paper:#d8dfcd;--ink:#463441;--muted:#6c6870;--edge:#a5ad9a;--red:#9f514e}
+*{box-sizing:border-box}html,body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,"Times New Roman",serif}
+main{max-width:1510px;margin:auto;min-height:100svh;padding:23px 31px 18px;display:flex;flex-direction:column;gap:15px}
+header{display:flex;justify-content:space-between;align-items:end;gap:22px}h1{font-weight:400;letter-spacing:-.04em;font-size:clamp(24px,3vw,38px);margin:0}header p{margin:0;color:var(--muted);font-size:14px;line-height:1.5;max-width:39ch}.eyebrow{font:10px/1.5 ui-monospace,monospace;letter-spacing:.15em;text-transform:uppercase;margin:0 0 5px}
+.stage{position:relative;flex:1;min-height:360px;height:calc(100svh - 209px);max-height:1100px;background:#c9d3bb;border:1px solid var(--edge)}
+canvas{display:block;width:100%;height:100%;touch-action:none;outline:none;cursor:crosshair}canvas:focus-visible{outline:2px solid #80595c;outline-offset:5px}
+footer{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px}.controls{display:flex;flex-wrap:wrap;gap:7px}button,summary{font:12px/1.3 ui-monospace,Consolas,monospace}
+button{color:var(--ink);background:transparent;border:1px solid #a4a899;border-radius:0;padding:9px 11px;min-height:36px;cursor:pointer}
+button:hover{background:#cbd5bf}button[aria-pressed=true]{color:#f6eddf;background:#65464b;border-color:#65464b}button.subtle{color:var(--muted);border-color:transparent}button:focus-visible,summary:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+#status{flex:1;min-width:220px;margin:0;font:12px/1.5 ui-monospace,monospace;color:var(--muted);text-align:right}
+details{border-top:1px solid #b8bfac;padding-top:10px;flex-basis:100%;color:var(--muted)}summary{cursor:pointer;width:max-content}details p{font:13px/1.65 ui-monospace,monospace;max-width:110ch;margin:10px 0 0}
+@media(max-width:680px){main{padding:18px 14px 14px;gap:14px}header{display:block}header p{font-size:13px;margin-top:7px}.stage{height:63svh;min-height:420px;max-height:800px}#status{text-align:left;font-size:11px}button{padding:9px 9px}}
+@media(max-height:520px) and (min-width:681px){.stage{height:430px;flex:none}main{padding:13px 21px}}
+</style>
+</head>
+<body>
+<main>
+<header><div><p class="eyebrow">After the Gesture · Living systems</p><h1>The Unfinished Canopy</h1></div><p>The old branches cannot turn.<br>The new ones have not decided.</p></header>
+<div class="stage"><canvas id="canopy" tabindex="0" role="application" aria-label="An irregular branching canopy and a small rectangular aperture of light. Place the light or prune a branch. Arrow keys move the hand and Enter acts." aria-describedby="instructions">A mature branching plant grows toward light. Its existing branches stay in place. Cutting a branch removes every branch beyond it and leaves a faint record.</canvas></div>
+<footer>
+<div class="controls" aria-label="Canopy controls">
+<button type="button" id="light" aria-pressed="true">Place light</button>
+<button type="button" id="prune" aria-pressed="false">Prune</button>
+<button type="button" id="hold" aria-pressed="false">Hold growth</button>
+<button type="button" id="season">A little time</button>
+<button type="button" id="fresh" class="subtle">Begin again</button>
+<button type="button" id="save" class="subtle">Keep image</button>
+</div>
+<p id="status" role="status" aria-live="polite">A mature canopy, still capable of another future.</p>
+<details><summary>Ways in</summary><p id="instructions"><b>Place light</b>, then click where growth should look next. The rectangular aperture stays there after you leave; old branches do not swivel toward it. Choose <b>Prune</b> and drag across a limb. Everything connected beyond that cut is lost, leaving a faint trace. Consumed opportunities do not return with the branch, so regrowth will differ. <b>A little time</b> advances twelve growth steps, including while held. With the canopy focused, arrow keys move the hand, <b>Enter</b> acts, <b>1 / 2</b> select Light / Prune and <b>Space</b> holds growth. Reduced motion begins held. <b>Begin again</b> restores the original canopy and clears its ghosts. The branching rule is a mathematical fiction, not a botanical model. Nothing is stored after closing the file.</p></details>
+</footer>
+</main>
+<script>
+'use strict';
+// CANOPY_MODEL_BEGIN
+function makeCanopy(){
+  const MAX=2400,GRID=64,RADIUS=.14,KILL=.014,STEP=.0085;
+  let nodes=[],targets=[],lightTargets=[],light={x:.73,y:.25},serial=0,seasons=0,cuts=0,gestures=0;
+  const head=new Int32Array(GRID*GRID),next=new Int32Array(MAX),sx=new Float64Array(MAX),sy=new Float64Array(MAX),count=new Float64Array(MAX);
+  function hash(a,b=0){let n=Math.imul(a+113,374761393)^Math.imul(b+23,668265263);n=Math.imul(n^(n>>>13),1274126177);return((n^(n>>>16))>>>0)/4294967296}
+  function add(x,y,parent){const n={x,y,parent,id:serial++,children:0};if(parent>=0)nodes[parent].children++;nodes.push(n);return nodes.length-1}
+  function index(x,y){return Math.max(0,Math.min(GRID-1,(y*GRID)|0))*GRID+Math.max(0,Math.min(GRID-1,(x*GRID)|0))}
+  function addToGrid(i){const p=index(nodes[i].x,nodes[i].y);next[i]=head[p];head[p]=i}
+  function buildGrid(){head.fill(-1);for(let i=0;i<nodes.length;i++)addToGrid(i)}
+  function nearby(x,y,r,callback){const x0=Math.max(0,Math.floor((x-r)*GRID)),x1=Math.min(GRID-1,Math.floor((x+r)*GRID)),y0=Math.max(0,Math.floor((y-r)*GRID)),y1=Math.min(GRID-1,Math.floor((y+r)*GRID));for(let y0i=y0;y0i<=y1;y0i++)for(let x0i=x0;x0i<=x1;x0i++){let j=head[y0i*GRID+x0i];while(j>=0){callback(j);j=next[j]}}}
+  function attract(list){
+    for(const t of list){if(t.used)continue;let nearest=-1,distance=RADIUS*RADIUS;
+      nearby(t.x,t.y,RADIUS,j=>{const n=nodes[j],d=(n.x-t.x)**2+(n.y-t.y)**2;if(d<distance){distance=d;nearest=j}});
+      if(nearest<0)continue;
+      if(distance<KILL*KILL){t.used=true;continue}
+      const n=nodes[nearest];if(n.children>=3)continue;
+      const d=Math.sqrt(distance),lightness=.26+1.5*Math.exp(-((t.x-light.x)**2+(t.y-light.y)**2)/.16),w=lightness/(.18+d);
+      sx[nearest]+=(t.x-n.x)/d*w;sy[nearest]+=(t.y-n.y)/d*w;count[nearest]+=w;
+    }
+  }
+  function step(){
+    if(nodes.length>=MAX)return 0;
+    buildGrid();sx.fill(0);sy.fill(0);count.fill(0);attract(targets);attract(lightTargets);
+    // A cut stump can still reach a distant aperture; a small number of leaders seek it.
+    const leaders=nodes.map((n,i)=>({i,d:Math.hypot(n.x-light.x,n.y-light.y)})).filter(a=>nodes[a.i].children===0&&a.d>.027).sort((a,b)=>a.d-b.d).slice(0,3);
+    for(const a of leaders)if(count[a.i]<.001){const n=nodes[a.i];sx[a.i]=(light.x-n.x)/a.d;sy[a.i]=(light.y-n.y)/a.d;count[a.i]=.55}
+    const candidates=[];
+    for(let i=0;i<nodes.length;i++)if(count[i]>.001&&nodes[i].children<3)candidates.push(i);
+    candidates.sort((a,b)=>count[b]-count[a]||a-b);
+    let added=0;
+    for(const i of candidates){
+      if(added>=32||nodes.length>=MAX)break;const n=nodes[i];let vx=sx[i]/count[i],vy=sy[i]/count[i];
+      if(n.parent>=0){const p=nodes[n.parent],d=Math.hypot(n.x-p.x,n.y-p.y)||1;vx+=.18*(n.x-p.x)/d;vy+=.18*(n.y-p.y)/d}
+      const length=Math.hypot(vx,vy);if(length<1e-8)continue;vx/=length;vy/=length;
+      const x=n.x+vx*STEP,y=n.y+vy*STEP;if(x<.025||x>.975||y<.025||y>.975)continue;
+      let clear=true;nearby(x,y,.006,j=>{if(j!==i&&(nodes[j].x-x)**2+(nodes[j].y-y)**2<.000029)clear=false});
+      if(!clear)continue;const j=add(x,y,i);addToGrid(j);added++;
+    }
+    seasons++;return added;
+  }
+  function setLight(x,y,record=true){
+    light={x:Math.max(.03,Math.min(.97,x)),y:Math.max(.03,Math.min(.97,y))};lightTargets=[];
+    for(let i=0;i<180;i++){const a=hash(i,79)*Math.PI*2,r=Math.sqrt(hash(i,53))*.115;lightTargets.push({x:Math.max(.03,Math.min(.97,light.x+Math.cos(a)*r)),y:Math.max(.03,Math.min(.97,light.y+Math.sin(a)*r)),used:false})}
+    if(record)gestures++;
+  }
+  function distanceSegment(px,py,ax,ay,bx,by){const dx=bx-ax,dy=by-ay,t=Math.max(0,Math.min(1,((px-ax)*dx+(py-ay)*dy)/(dx*dx+dy*dy||1)));return Math.hypot(px-ax-t*dx,py-ay-t*dy)}
+  function prune(path){
+    if(!path.length)return[];const remove=new Uint8Array(nodes.length),removed=[];
+    const samples=[path[0]];
+    for(let k=1;k<path.length;k++){const a=path[k-1],b=path[k],steps=Math.max(1,Math.ceil(Math.hypot(b.x-a.x,b.y-a.y)/.008));for(let j=1;j<=steps&&samples.length<4000;j++)samples.push({x:a.x+(b.x-a.x)*j/steps,y:a.y+(b.y-a.y)*j/steps});if(samples.length>=4000)break}
+    for(let i=4;i<nodes.length;i++){
+      const n=nodes[i],p=nodes[n.parent];
+      if(remove[n.parent]){remove[i]=1;continue}
+      for(const s of samples)if(distanceSegment(s.x,s.y,p.x,p.y,n.x,n.y)<.013){remove[i]=1;break}
+    }
+    const remap=new Int32Array(nodes.length);remap.fill(-1);const keep=[];
+    for(let i=0;i<nodes.length;i++){const n=nodes[i];if(remove[i]){const p=nodes[n.parent];removed.push({ax:p.x,ay:p.y,bx:n.x,by:n.y,id:n.id});continue}remap[i]=keep.length;keep.push({...n,children:0})}
+    for(const n of keep){if(n.parent>=0)n.parent=remap[n.parent]}
+    for(const n of keep)if(n.parent>=0)keep[n.parent].children++;
+    nodes=keep;cuts+=removed.length;gestures++;return removed;
+  }
+  function advance(n){let added=0;for(let k=0;k<n;k++)added+=step();return added}
+  function reset(){
+    nodes=[];targets=[];serial=0;seasons=0;cuts=0;gestures=0;
+    const hubs=[[.32,.29,.24,.22],[.57,.39,.25,.27],[.26,.57,.16,.17]];
+    for(let y=0;y<57;y++)for(let x=0;x<71;x++){
+      const u=(x+.18+.64*hash(x,y))/71,v=.045+(y+.18+.64*hash(y+89,x+37))/57*.74;
+      let inside=false;for(const [cx,cy,rx,ry]of hubs)if(((u-cx)/rx)**2+((v-cy)/ry)**2<1)inside=true;
+      if(inside&&hash(x+401,y+203)>.16)targets.push({x:u,y:v,used:false});
+    }
+    for(let k=0;k<38;k++){const t=k/37;add(.235+.17*t+.018*Math.sin(t*6),.966-.36*t,k-1)}
+    setLight(.73,.25,false);advance(66);seasons=0;
+  }
+  function masses(){const mass=new Float64Array(nodes.length).fill(1);for(let i=nodes.length-1;i>=0;i--)if(nodes[i].parent>=0)mass[nodes[i].parent]+=mass[i];return mass}
+  function inspect(){
+    let h=2166136261,finite=true,connected=true,leaves=0;
+    for(let i=0;i<nodes.length;i++){const n=nodes[i];finite=finite&&[n.x,n.y,n.parent,n.id].every(Number.isFinite);connected=connected&&(i===0?n.parent===-1:n.parent>=0&&n.parent<i);if(!n.children)leaves++;h=Math.imul(h^(Math.round(n.x*1e6)+Math.round(n.y*1e6)*7+n.id),16777619)}
+    return{nodes:nodes.length,maximumNodes:MAX,leaves,seasons,removedSegments:cuts,gestures,unspentTargets:targets.filter(t=>!t.used).length,unspentLight:lightTargets.filter(t=>!t.used).length,light:{...light},geometryHash:h>>>0,finite,connected};
+  }
+  reset();return{nodes:()=>nodes,light:()=>({...light}),masses,hash,step,advance,setLight,prune,reset,inspect};
+}
+// CANOPY_MODEL_END
+const model=makeCanopy(),canvas=document.getElementById('canopy'),ctx=canvas.getContext('2d',{alpha:false}),status=document.getElementById('status');
+const ghost=document.createElement('canvas');ghost.width=1200;ghost.height=1200;const gg=ghost.getContext('2d');
+const motion=matchMedia('(prefers-reduced-motion: reduce)');
+let held=motion.matches,mode='light',active=true,raf=0,last=0,elapsed=0,dirty=true,pointer=null,stroke=[],hand={x:.73,y:.25},focused=false,exportURL=null,growthRest=0;
+function announce(text){status.textContent=text}
+function extent(w,h){const p=Math.max(18,Math.min(w,h)*.047);return{x:p,y:p,w:w-p*2,h:h-p*2}}
+function leaf(g,x,y,angle,length,width,colour){
+  const vx=Math.cos(angle),vy=Math.sin(angle),nx=-vy,ny=vx,tx=x+vx*length,ty=y+vy*length;
+  g.beginPath();g.moveTo(x,y);g.bezierCurveTo(x+vx*length*.25+nx*width,y+vy*length*.25+ny*width,tx+nx*width*.5,ty+ny*width*.5,tx,ty);
+  g.bezierCurveTo(tx-nx*width*.45,ty-ny*width*.45,x+vx*length*.22-nx*width*.7,y+vy*length*.22-ny*width*.7,x,y);g.fillStyle=colour;g.fill();
+  g.strokeStyle='rgba(235,229,193,.45)';g.lineWidth=.45;g.beginPath();g.moveTo(x,y);g.lineTo(tx,ty);g.stroke();
+}
+function render(g,w,h,mark=true){
+  g.fillStyle='#cbd5bf';g.fillRect(0,0,w,h);const e=extent(w,h),scale=Math.min(e.w,e.h)/900;
+  const wash=g.createLinearGradient(0,h, w*.72,0);wash.addColorStop(0,'rgba(165,183,154,.24)');wash.addColorStop(.6,'rgba(227,226,190,.05)');wash.addColorStop(1,'rgba(245,233,196,.3)');g.fillStyle=wash;g.fillRect(0,0,w,h);
+  g.drawImage(ghost,e.x,e.y,e.w,e.h);
+  g.save();g.beginPath();g.rect(e.x,e.y,e.w,e.h);g.clip();
+  const nodes=model.nodes(),mass=model.masses();
+  g.lineCap='round';g.lineJoin='round';
+  for(let i=1;i<nodes.length;i++){
+    const n=nodes[i],p=nodes[n.parent],x=e.x+n.x*e.w,y=e.y+n.y*e.h,px=e.x+p.x*e.w,py=e.y+p.y*e.h;
+    const width=Math.max(.45,Math.min(8.5,.38+Math.sqrt(mass[i])*.2)*scale);
+    const bend=(model.hash(n.id,19)-.5)*.0016,dx=x-px,dy=y-py;
+    g.beginPath();g.moveTo(px,py);g.quadraticCurveTo((px+x)*.5-dy*bend*100,(py+y)*.5+dx*bend*100,x,y);
+    g.lineWidth=width;g.strokeStyle=mass[i]>90?'#4c3642':mass[i]>15?'#76505a':'#a85e60';g.stroke();
+    if(mass[i]>110){g.lineWidth=Math.max(.45,width*.16);g.strokeStyle='rgba(229,181,139,.55)';g.stroke()}
+  }
+  const leafColours=['#ad5960','#b96560','#874953','#647b69','#ce8d72','#6d565e'];
+  for(let i=1;i<nodes.length;i++){
+    const n=nodes[i];if(n.children)continue;const p=nodes[n.parent],angle=Math.atan2((n.y-p.y)*e.h,(n.x-p.x)*e.w),x=e.x+n.x*e.w,y=e.y+n.y*e.h;
+    const size=Math.max(3.2,(10+model.hash(n.id,43)*13)*scale),colour=leafColours[Math.floor(model.hash(n.id,69)*leafColours.length)];
+    leaf(g,x,y,angle-.48,size,.22*size,colour);
+    leaf(g,x,y,angle+.53,size*.87,.23*size,colour);
+    if(model.hash(n.id,87)>.37)leaf(g,x,y,angle+.04,size*1.18,.17*size,colour);
+  }
+  const root=nodes[0],rx=e.x+root.x*e.w,ry=e.y+root.y*e.h;
+  for(let k=0;k<8;k++){g.beginPath();g.moveTo(rx,ry);g.quadraticCurveTo(rx+(k-3.5)*2*scale,ry+8*scale,rx+(k-3.5)*7*scale,e.y+e.h);g.lineWidth=.7+scale*.5;g.strokeStyle='#775a60';g.stroke()}
+  const lamp=model.light(),lx=e.x+lamp.x*e.w,ly=e.y+lamp.y*e.h,s=Math.max(10,Math.min(19,Math.min(e.w,e.h)*.027));
+  g.save();g.translate(lx,ly);g.rotate(-.2);
+  g.fillStyle='rgba(254,248,207,.87)';g.fillRect(-s,-s,s*2,s*2);
+  g.strokeStyle='#79866a';g.lineWidth=.8;g.beginPath();g.moveTo(-s-4,-s+5);g.lineTo(-s-4,-s-4);g.lineTo(-s+5,-s-4);g.moveTo(s-5,s+4);g.lineTo(s+4,s+4);g.lineTo(s+4,s-5);g.stroke();
+  g.restore();
+  if(mark&&stroke.length&&mode==='prune'){
+    g.beginPath();stroke.forEach((p,i)=>i?g.lineTo(e.x+p.x*e.w,e.y+p.y*e.h):g.moveTo(e.x+p.x*e.w,e.y+p.y*e.h));g.lineWidth=1.5;g.strokeStyle='#5b3c50';g.setLineDash([5,4]);g.stroke();g.setLineDash([]);
+  }
+  if(mark&&focused){
+    const x=e.x+hand.x*e.w,y=e.y+hand.y*e.h;g.strokeStyle=mode==='prune'?'#713649':'#f9f5d1';g.lineWidth=1.3;
+    g.beginPath();g.moveTo(x-8,y);g.lineTo(x-3,y);g.moveTo(x+3,y);g.lineTo(x+8,y);g.moveTo(x,y-8);g.lineTo(x,y-3);g.moveTo(x,y+3);g.lineTo(x,y+8);g.stroke();
+  }
+  g.restore();
+}
+function draw(){const r=canvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,1.75),w=Math.max(1,Math.round(r.width*dpr)),h=Math.max(1,Math.round(r.height*dpr));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}ctx.setTransform(dpr,0,0,dpr,0,0);render(ctx,r.width,r.height,true);dirty=false}
+function frame(now){
+  raf=0;if(document.hidden)return;const dt=Math.min(.08,(now-(last||now))/1000);last=now;
+  if(active&&!held){
+    elapsed+=dt;growthRest=Math.max(0,growthRest-dt);
+    if(elapsed>=.36&&growthRest===0){elapsed=0;const n=model.step();dirty=true;if(!n){active=false;announce(model.inspect().nodes>=2400?'The canopy is dense. A cut makes room for another future.':'The current growth has settled. Another light offers another future.')}}
+  }
+  if(dirty)draw();if(active&&!held)raf=requestAnimationFrame(frame);
+}
+function wake(){dirty=true;if(!raf&&!document.hidden){last=performance.now();raf=requestAnimationFrame(frame)}}
+function setHeld(value){held=value;document.getElementById('hold').textContent=held?'Let it grow':'Hold growth';document.getElementById('hold').setAttribute('aria-pressed',String(held));elapsed=0;wake()}
+function setMode(value){mode=value;document.getElementById('light').setAttribute('aria-pressed',String(value==='light'));document.getElementById('prune').setAttribute('aria-pressed',String(value==='prune'));announce(mode==='light'?'Place an aperture. Only future growth will turn.':'Cut a limb. Everything beyond the cut will leave a trace.');wake()}
+function trace(segments){
+  gg.strokeStyle='rgba(102,81,93,.17)';gg.lineWidth=.8;gg.lineCap='round';gg.beginPath();for(const s of segments){gg.moveTo(s.ax*1200,s.ay*1200);gg.lineTo(s.bx*1200,s.by*1200)}gg.stroke();
+}
+function act(path){
+  if(mode==='light'){
+    const p=path[path.length-1]||hand;model.setLight(p.x,p.y);active=true;growthRest=.2;
+    if(held){model.advance(12);announce('The aperture moves; twelve still growth steps follow.')}else announce('The aperture stays. New branches will look toward it.');
+  }else{
+    const removed=model.prune(path.length?path:[{...hand}]);trace(removed);active=removed.length>0;growthRest=.9;
+    announce(removed.length?removed.length+' connected segments are gone. Their opportunities remain spent.':'No living branch crossed the hand.');
+  }
+  wake();
+}
+function position(event){const r=canvas.getBoundingClientRect(),e=extent(r.width,r.height);return{x:Math.max(.025,Math.min(.975,(event.clientX-r.left-e.x)/e.w)),y:Math.max(.025,Math.min(.975,(event.clientY-r.top-e.y)/e.h))}}
+canvas.addEventListener('pointerdown',event=>{
+  if(!event.isPrimary||event.button!==0||event.ctrlKey||event.metaKey||event.altKey||pointer!==null)return;
+  event.preventDefault();canvas.focus({preventScroll:true});pointer=event.pointerId;canvas.setPointerCapture(pointer);hand=position(event);stroke=[{...hand}];wake();
+});
+canvas.addEventListener('pointermove',event=>{
+  if(event.pointerId!==pointer)return;const p=position(event),previous=stroke[stroke.length-1];
+  if(stroke.length<256&&Math.hypot(p.x-previous.x,p.y-previous.y)>.004)stroke.push(p);hand=p;wake();
+});
+canvas.addEventListener('pointerup',event=>{
+  if(event.pointerId!==pointer)return;hand=position(event);if(stroke.length<256)stroke.push({...hand});pointer=null;const path=stroke;stroke=[];
+  if(canvas.hasPointerCapture(event.pointerId))canvas.releasePointerCapture(event.pointerId);act(path);
+});
+function cancel(){pointer=null;stroke=[];wake()}
+canvas.addEventListener('pointercancel',cancel);canvas.addEventListener('lostpointercapture',()=>{if(pointer!==null)cancel()});
+canvas.addEventListener('focus',()=>{focused=true;wake()});canvas.addEventListener('blur',()=>{focused=false;cancel()});
+canvas.addEventListener('keydown',event=>{
+  if(event.ctrlKey||event.metaKey||event.altKey)return;const dirs={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
+  if(dirs[event.key]){event.preventDefault();const d=dirs[event.key],step=event.shiftKey?.06:.015;hand.x=Math.max(.025,Math.min(.975,hand.x+d[0]*step));hand.y=Math.max(.025,Math.min(.975,hand.y+d[1]*step));announce('Hand '+Math.round(hand.x*100)+' across, '+Math.round(hand.y*100)+' down.');wake()}
+  else if(event.key==='Enter'){event.preventDefault();if(!event.repeat)act([{...hand}])}
+  else if(event.key===' '){event.preventDefault();if(!event.repeat)setHeld(!held)}
+  else if(event.key==='1'||event.key==='2'){event.preventDefault();if(!event.repeat)setMode(event.key==='1'?'light':'prune')}
+});
+document.getElementById('light').addEventListener('click',()=>setMode('light'));
+document.getElementById('prune').addEventListener('click',()=>setMode('prune'));
+document.getElementById('hold').addEventListener('click',()=>setHeld(!held));
+document.getElementById('season').addEventListener('click',()=>{const n=model.advance(12);active=n>0;announce(n?n+' new segments join the canopy.':'This growth has settled. Move the light or make a cut.');wake()});
+document.getElementById('fresh').addEventListener('click',()=>{cancel();model.reset();gg.clearRect(0,0,1200,1200);hand={x:.73,y:.25};active=true;elapsed=0;announce('The original canopy returns. Its ghosts are gone.');wake()});
+document.getElementById('save').addEventListener('click',()=>{
+  const sheet=document.createElement('canvas');sheet.width=1400;sheet.height=1400;render(sheet.getContext('2d',{alpha:false}),sheet.width,sheet.height,false);
+  sheet.toBlob(blob=>{if(!blob){announce('The browser could not make this image.');return}if(exportURL)URL.revokeObjectURL(exportURL);exportURL=URL.createObjectURL(blob);const a=document.createElement('a');a.href=exportURL;a.download='the-unfinished-canopy.png';a.click();announce('A still image of the canopy and its ghosts was saved.');},'image/png');
+});
+motion.addEventListener('change',event=>{if(event.matches){setHeld(true);announce('Growth is held for reduced motion. A little time makes another still state.')}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(raf)cancelAnimationFrame(raf);raf=0;pointer=null;stroke=[];last=0}else wake()});
+window.addEventListener('pagehide',()=>{if(raf)cancelAnimationFrame(raf);raf=0;pointer=null;stroke=[];if(exportURL){URL.revokeObjectURL(exportURL);exportURL=null}});
+window.addEventListener('pageshow',wake);window.addEventListener('resize',wake);
+window.__artwork=Object.freeze({inspect:()=>Object.freeze({...model.inspect(),held,active,mode,hand:{...hand},pendingPoints:stroke.length,pendingFrame:!!raf})});
+setHeld(held);wake();
+</script>
+</body>
+</html>
