@@ -196,7 +196,10 @@ module.exports=[
   const box=await page.locator('#house').boundingBox(),mobile=viewport.width<=800;
   const W=mobile?720:1100,H=mobile?750:780,cx=mobile?360:550,cy=mobile?164:142,uy=mobile?59:83;
   const scale=Math.min(box.width/W,box.height/H),ox=(box.width-W*scale)/2,oy=(box.height-H*scale)/2;
-  await page.mouse.click(box.x+ox+cx*scale,box.y+oy+(cy+2*uy)*scale);
+  const doorX=box.x+ox+cx*scale,doorY=box.y+oy+(cy+2*uy)*scale;
+  await page.mouse.move(doorX,doorY);await page.mouse.down();await page.mouse.move(doorX+box.width*.12,doorY+box.height*.08,{steps:5});await page.mouse.up();
+  check((await inspect(page)).current===7&&(await inspect(page)).path.length===1,'a drag across the house does not accidentally consume a room');
+  await page.mouse.click(doorX,doorY);
   s=await inspect(page);
   check(s.current===4&&equal(s.path,[7,4]),'clicking the visible neighbouring room crosses its threshold',s);
   check((await bitmap(page))!==initialBitmap,'crossing changes actual architectural pixels');
