@@ -194,7 +194,7 @@ function act(path){
     const p=path[path.length-1]||hand;model.setLight(p.x,p.y);active=true;growthRest=.2;
     if(held){model.advance(12);announce('The aperture moves; twelve still growth steps follow.')}else announce('The aperture stays. New branches will look toward it.');
   }else{
-    const removed=model.prune(path.length?path:[{...hand}]);trace(removed);active=removed.length>0;growthRest=.9;
+    const removed=model.prune(path.length?path:[{...hand}]);trace(removed);if(removed.length){active=true;growthRest=.9}
     announce(removed.length?removed.length+' connected segments are gone. Their opportunities remain spent.':'No living branch crossed the hand.');
   }
   wake();
