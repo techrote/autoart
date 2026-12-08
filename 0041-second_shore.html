@@ -1,0 +1,1626 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#e2ded0">
+<title>Second Shore — AUTOART 0041</title>
+<style>
+  :root { color-scheme: light; --ink:#243d43; --muted:#52635b; --paper:#eee6ce; --edge:#bdb9a8; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; min-width:280px; min-height:100%; background:#e2ded0; color:var(--ink); }
+  body { font-family:Georgia, 'Times New Roman', serif; }
+  main { height:100svh; min-height:480px; display:grid; grid-template-rows:auto minmax(0,1fr) auto; }
+  header { display:flex; align-items:baseline; gap:22px; padding:20px 30px 15px; }
+  h1 { margin:0; font-size:clamp(26px,2.6vw,36px); font-weight:normal; line-height:1.1; letter-spacing:-.04em; }
+  .opening { margin:0; color:var(--muted); font-size:14px; font-style:italic; line-height:1.45; }
+  .serial { margin-left:auto; white-space:nowrap; color:var(--muted); font:10px/1.6 ui-monospace,monospace; letter-spacing:.16em; }
+  #stage { min-height:0; min-width:0; margin:0 22px; display:flex; align-items:center; justify-content:center; }
+  #sheet { position:relative; flex:none; box-shadow:0 1px 2px #494e3d24,0 9px 30px #494e3d0c; }
+  #field { display:block; touch-action:none; cursor:crosshair; outline:none; }
+  #field:focus-visible { outline:2px solid #385864; outline-offset:5px; }
+  #cursor { position:absolute; inset:0; pointer-events:none; }
+  footer { padding:15px 30px 19px; display:flex; gap:12px 24px; flex-wrap:wrap; align-items:center; }
+  .reading { flex:1 1 200px; min-width:0; }
+  #status { margin:0; min-height:3em; font:italic 14px/1.5 Georgia,serif; color:#53665f; }
+  .actions { display:flex; flex-wrap:wrap; align-items:center; gap:7px; }
+  button, summary { color:var(--ink); font:12px/1.3 ui-sans-serif,system-ui,sans-serif; }
+  button { min-height:40px; padding:9px 13px; background:#eeebe1; border:1px solid #bfc3b3; border-radius:3px; cursor:pointer; }
+  button:hover { background:#f6f2e7; border-color:#7f978a; }
+  button:focus-visible, summary:focus-visible { outline:2px solid #385864; outline-offset:3px; }
+  button[data-held="true"] { background:#d3ded7; border-color:#718b7c; }
+  button:disabled { opacity:.55; cursor:wait; }
+  #save { background:#304f55; border-color:#304f55; color:#f3eddb; }
+  #save:hover { background:#243f46; }
+  details { position:relative; align-self:center; }
+  summary { padding:11px 4px; cursor:pointer; text-decoration:underline; text-underline-offset:4px; list-style:none; }
+  summary::-webkit-details-marker { display:none; }
+  .help { position:absolute; z-index:4; right:0; bottom:calc(100% + 14px); width:min(360px,calc(100vw - 44px)); max-height:calc(100svh - 140px); overflow:auto; overscroll-behavior:contain; padding:20px 22px; background:#f4f0e4; border:1px solid #b7bcab; box-shadow:0 4px 20px #35493e16; font:14px/1.6 Georgia,serif; }
+  .help p { margin:0 0 10px; }
+  .help p:last-child { margin-bottom:0; }
+  kbd { font:11px ui-monospace,monospace; background:#e6e5d8; border:1px solid #cccfbf; border-radius:2px; padding:1px 4px; white-space:nowrap; }
+  .visually-hidden { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; border:0; }
+  noscript { display:block; position:fixed; inset:35% 12% auto; background:#eee6ce; padding:30px; font:18px/1.5 Georgia,serif; }
+  @media (max-width:680px) {
+    header { padding:17px 18px 12px; gap:12px; flex-wrap:wrap; }
+    h1 { font-size:28px; }
+    .serial { font-size:9px; }
+    .opening { order:3; flex-basis:100%; font-size:13px; }
+    #stage { margin:0 14px; }
+    footer { padding:12px 15px 15px; gap:9px; }
+    .reading { flex-basis:100%; }
+    #status { font-size:13px; }
+    .actions { flex:1; gap:5px; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+    button { padding:9px 10px; min-height:42px; font-size:11px; }
+    summary { font-size:11px; padding-left:6px; padding-right:2px; }
+    .help { right:0; }
+  }
+  @media (max-height:570px) and (min-width:681px) {
+    main { min-height:370px; }
+    header { padding:10px 22px; }
+    h1 { font-size:25px; }
+    footer { padding:9px 22px; }
+  }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior:auto!important; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Second Shore</h1>
+    <p class="opening">Follow a coloured edge with a little water.</p>
+    <div class="serial">AUTOART / 0041</div>
+  </header>
+  <section id="stage" aria-label="The print">
+    <div id="sheet">
+      <canvas id="field" tabindex="0" role="application" aria-busy="false" aria-label="An indigo and copper estuary printed on warm paper. Drag to wet the shore. With this print focused, arrow keys move your hand and Space or Enter adds water." aria-describedby="interaction-hint">Second Shore is an interactive print of an estuary. Water carries its indigo, copper and ochre pigment into new shorelines.</canvas>
+      <canvas id="cursor" aria-hidden="true"></canvas>
+      <span id="position-status" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></span>
+    </div>
+  </section>
+  <footer>
+    <div class="reading"><p id="status" role="status" aria-live="polite" aria-atomic="true">Dry paper. The first shore.</p></div>
+    <div class="actions" aria-label="Print actions">
+      <button type="button" id="hold" data-held="false" aria-keyshortcuts="H"><span data-label>Hold</span></button>
+      <button type="button" id="dry" aria-keyshortcuts="D">Dry the sheet</button>
+      <button type="button" id="new" aria-keyshortcuts="N">Fresh sheet</button>
+      <button type="button" id="save" aria-keyshortcuts="S">Keep this print</button>
+    </div>
+    <details id="instructions">
+      <summary aria-label="How to touch the print">How to touch</summary>
+      <div class="help" id="interaction-hint" tabindex="0" role="region" aria-label="Instructions">
+        <p>Drag a little water through the colour. It loosens some pigment already in the paper, carrying it into pools and drying edges. Older marks remain in the fibres. Later gestures meet the shore you have changed.</p>
+        <p>Focus the print and use <kbd>←</kbd> <kbd>↑</kbd> <kbd>↓</kbd> <kbd>→</kbd> to move your hand. <kbd>Space</kbd> or <kbd>Enter</kbd> adds water. Hold <kbd>Space</kbd> while moving to wet a passage, or <kbd>Shift</kbd> for a larger step.</p>
+        <p><kbd>H</kbd> pauses or resumes automatic flow. Completed gestures still change a held print. <kbd>D</kbd> dries the sheet. <kbd>N</kbd> begins with fresh paper. <kbd>S</kbd> keeps the visible print as a PNG without the controls.</p>
+        <p>Reduced motion begins held. Your gestures still alter the print in still steps; let it flow only when you choose.</p>
+      </div>
+    </details>
+  </footer>
+</main>
+<noscript>This print needs JavaScript to carry its pigments. Its HTML file contains everything it uses; it does not need an internet connection.</noscript>
+<script>
+(() => {
+  'use strict';
+/* Authored initial plate for Second Shore. No runtime, DOM, or external state.
+   Units are paper height; the intended sheet aspect is approximately 1.5.
+   The three fixed pigments are indigo, copper, and ochre, in that order. */
+function seedPaper({ width, height, seed = 417 } = {}) {
+  if (!Number.isInteger(width) || !Number.isInteger(height) || width < 8 || height < 8 || width > 2048 || height > 2048) {
+    throw new RangeError('The paper grid must have finite integer dimensions between 8 and 2048.');
+  }
+  const count = width * height;
+  const fixed = Array.from({ length: 3 }, () => new Float32Array(count));
+  const bed = new Float32Array(count);
+  const porosity = new Float32Array(count);
+  const water = new Float32Array(count);
+  const aspect = width / height;
+  const px = 1 / height;
+  const plateSeed = (Number(seed) || 417) >>> 0;
+  const clamp = (n, lo = 0, hi = 1) => Math.max(lo, Math.min(hi, n));
+  const smooth = (lo, hi, x) => {
+    const t = clamp((x - lo) / (hi - lo));
+    return t * t * (3 - 2 * t);
+  };
+  const hash = (x, y, salt = 0) => {
+    let n = Math.imul(x | 0, 374761393) ^ Math.imul(y | 0, 668265263) ^ Math.imul(plateSeed ^ salt, 1274126177);
+    n = Math.imul(n ^ (n >>> 13), 1274126177);
+    return ((n ^ (n >>> 16)) >>> 0) / 4294967295;
+  };
+  const noise = (x, y, salt = 0) => {
+    const ix = Math.floor(x), iy = Math.floor(y);
+    const fx = x - ix, fy = y - iy;
+    const sx = fx * fx * (3 - 2 * fx), sy = fy * fy * (3 - 2 * fy);
+    const a = hash(ix, iy, salt), b = hash(ix + 1, iy, salt);
+    const c = hash(ix, iy + 1, salt), d = hash(ix + 1, iy + 1, salt);
+    return (a + (b - a) * sx) * (1 - sy) + (c + (d - c) * sx) * sy;
+  };
+  const texture = (x, y, salt = 0) =>
+    noise(x * 9, y * 9, salt) * 0.58 + noise(x * 27, y * 27, salt + 37) * 0.28 + noise(x * 83, y * 83, salt + 91) * 0.14;
+
+  // A union of uneven channels. Distance stays useful beyond the inked edge:
+  // the adjoining warm deposit and hydraulic bed share the same geography.
+  const channel = new Float32Array(count).fill(10);
+  const creeks = new Float32Array(count).fill(10);
+  const oldWater = new Float32Array(count).fill(10);
+  const shoalMarks = new Float32Array(count).fill(10);
+  const etched = new Float32Array(count);
+  function spline(points, subdivisions = 14) {
+    const out = [];
+    for (let i = 0; i < points.length - 1; i++) {
+      const a = points[Math.max(0, i - 1)], b = points[i];
+      const c = points[i + 1], d = points[Math.min(points.length - 1, i + 2)];
+      for (let j = 0; j < subdivisions; j++) {
+        const t = j / subdivisions, t2 = t * t, t3 = t2 * t;
+        const p = [];
+        for (let k = 0; k < 3; k++) p[k] = 0.5 * ((2 * b[k]) + (-a[k] + c[k]) * t + (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * t2 + (-a[k] + 3 * b[k] - 3 * c[k] + d[k]) * t3);
+        out.push([p[0] * aspect, p[1], Math.max(0.001, p[2])]);
+      }
+    }
+    const p = points[points.length - 1];
+    out.push([p[0] * aspect, p[1], p[2]]);
+    return out;
+  }
+  function cut(points, target = channel, halo = 0.24) {
+    const curve = spline(points);
+    for (let i = 1; i < curve.length; i++) {
+      const a = curve[i - 1], b = curve[i];
+      const vx = b[0] - a[0], vy = b[1] - a[1];
+      const vv = vx * vx + vy * vy || 1e-12;
+      const radius = Math.max(a[2], b[2]) + halo;
+      const x0 = Math.max(0, Math.floor((Math.min(a[0], b[0]) - radius) * height));
+      const x1 = Math.min(width - 1, Math.ceil((Math.max(a[0], b[0]) + radius) * height));
+      const y0 = Math.max(0, Math.floor((Math.min(a[1], b[1]) - radius) * height));
+      const y1 = Math.min(height - 1, Math.ceil((Math.max(a[1], b[1]) + radius) * height));
+      for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
+        const dx = (x + 0.5) / height - a[0], dy = (y + 0.5) / height - a[1];
+        const t = clamp((dx * vx + dy * vy) / vv);
+        const qx = dx - t * vx, qy = dy - t * vy;
+        const distance = Math.sqrt(qx * qx + qy * qy) - (a[2] + (b[2] - a[2]) * t);
+        const index = y * width + x;
+        if (distance < target[index]) {
+          target[index] = distance;
+        }
+      }
+    }
+  }
+  cut([[1.11, 0.12, 0.187], [0.96, 0.22, 0.171], [0.81, 0.31, 0.145], [0.71, 0.36, 0.128], [0.63, 0.48, 0.089], [0.53, 0.55, 0.047], [0.43, 0.6, 0.009], [0.38, 0.63, 0.001]]);
+  const mainDistance = channel.slice();
+  const creekPaths = [];
+  // A small shared cost surface guides the fine creeks. Every mark
+  // belongs to a catchment and reaches the large channel; there is no repeated
+  // branch glyph. The coarse field is used only while composing the plate.
+  const drainageScale = Math.min(1,192 / Math.max(width,height));
+  const gw = Math.max(8,Math.round(width * drainageScale)), gh = Math.max(8,Math.round(height * drainageScale));
+  const gn = gw * gh;
+  const level = new Float64Array(gn).fill(Infinity);
+  const terrain = new Float64Array(gn);
+  const gx = new Float64Array(gn), gy = new Float64Array(gn);
+  const parents = new Int32Array(gn).fill(-1);
+  const flux = new Float32Array(gn);
+  const seen = new Uint8Array(gn);
+  const order = new Int32Array(gn);
+  const dryCell = new Uint8Array(gn);
+  const heap = [];
+  const heapPush = index => {
+    const item = { index, cost:level[index] };
+    let n = heap.length;
+    heap.push(item);
+    while (n > 0) {
+      const p = (n - 1) >> 1;
+      if (heap[p].cost <= item.cost) break;
+      heap[n] = heap[p]; n = p;
+    }
+    heap[n] = item;
+  };
+  const heapPop = () => {
+    const first = heap[0], last = heap.pop();
+    if (heap.length) {
+      let n = 0;
+      while (n * 2 + 1 < heap.length) {
+        let c = n * 2 + 1;
+        if (c + 1 < heap.length && heap[c + 1].cost < heap[c].cost) c++;
+        if (last.cost <= heap[c].cost) break;
+        heap[n] = heap[c]; n = c;
+      }
+      heap[n] = last;
+    }
+    return first;
+  };
+  for (let y = 0; y < gh; y++) for (let x = 0; x < gw; x++) {
+    const i = y * gw + x, u = (x + 0.5 + (hash(x,y,51) - 0.5) * 0.64) / gw, v = (y + 0.5 + (hash(x,y,59) - 0.5) * 0.64) / gh;
+    gx[i] = u; gy[i] = v;
+    const si = Math.min(height - 1,Math.floor(v * height)) * width + Math.min(width - 1,Math.floor(u * width));
+    const d = mainDistance[si];
+    dryCell[i] = d > -0.002 ? 1 : 0;
+    terrain[i] = 0.30 + Math.exp((noise(u * 11,v * 13,482) * 0.64 + noise(u * 29,v * 31,921) * 0.36) * 6.0);
+    const east = Math.pow((u - 0.41) * aspect / 0.345,2) + Math.pow((v - 0.74) / 0.2,2);
+    const west = Math.pow((u - 0.355) * aspect / 0.22,2) + Math.pow((v - 0.41) / 0.165,2);
+    const north = Math.pow((u - 0.677) * aspect / 0.15,2) + Math.pow((v - 0.086) / 0.105,2);
+    const south = Math.pow((u - 0.86) * aspect / 0.18,2) + Math.pow((v - 0.57) / 0.145,2);
+    const catchment = Math.max(1 - smooth(0.70,1.0,east),0.55 * (1 - smooth(0.70,1.0,west)),0.60 * (1 - smooth(0.65,1.0,north)),0.45 * (1 - smooth(0.70,1.0,south)));
+    flux[i] = dryCell[i] ? catchment * (0.45 + noise(u * 29,v * 31,619) * 0.55) : 0;
+    if (!dryCell[i]) { level[i] = 0; heapPush(i); }
+  }
+  const neighbors = [[-1,0],[1,0],[0,-1],[0,1],[-1,-1],[1,-1],[-1,1],[1,1]];
+  let used = 0;
+  while (heap.length) {
+    const item = heapPop(), i = item.index;
+    if (seen[i] || item.cost !== level[i]) continue;
+    seen[i] = 1; order[used++] = i;
+    const x = i % gw, y = (i / gw) | 0;
+    for (const [dx,dy] of neighbors) {
+      const nx = x + dx, ny = y + dy;
+      if (nx < 0 || ny < 0 || nx >= gw || ny >= gh) continue;
+      const j = ny * gw + nx;
+      if (seen[j]) continue;
+      const length = Math.hypot((gx[j] - gx[i]) * aspect,gy[j] - gy[i]);
+      const candidate = level[i] + length * (terrain[i] + terrain[j]) * 0.5;
+      if (candidate < level[j]) {
+        parents[j] = i; level[j] = candidate; heapPush(j);
+      }
+    }
+  }
+  for (let p = used - 1; p >= 0; p--) {
+    const i = order[p], parent = parents[i];
+    if (parent >= 0) flux[parent] += flux[i];
+  }
+  const active = new Uint8Array(gn), children = new Uint8Array(gn);
+  for (let i = 0; i < gn; i++) active[i] = dryCell[i] && flux[i] > 8.0 ? 1 : 0;
+  for (let i = 0; i < gn; i++) if (active[i] && parents[i] >= 0 && active[parents[i]]) children[parents[i]]++;
+  const point = i => [gx[i],gy[i],Math.min(0.014,0.00050 + Math.pow(flux[i],0.43) * 0.00043)];
+  for (let i = 0; i < gn; i++) {
+    if (!active[i] || children[i] === 1) continue;
+    const points = [point(i)];
+    let next = parents[i];
+    while (next >= 0) {
+      points.push(point(next));
+      if (!active[next] || children[next] !== 1) break;
+      next = parents[next];
+    }
+    if (points.length > 1) {
+      for (let pass = 0; pass < 2; pass++) {
+        const before = points.map(p => p.slice());
+        for (let j = 1; j < points.length - 1; j++) for (let c = 0; c < 2; c++) points[j][c] = before[j - 1][c] * 0.25 + before[j][c] * 0.5 + before[j + 1][c] * 0.25;
+      }
+      cut(points,creeks,0.025); creekPaths.push(points);
+    }
+  }
+  // Three unequal islands interrupt the broad water. Their outlines are
+  // shaped rather than punched out as clean ellipses.
+  const islands = [{"x": 0.852, "y": 0.286, "rx": 0.087, "ry": 0.039, "angle": -0.46, "phase": 1.2}, {"x": 0.672, "y": 0.431, "rx": 0.063, "ry": 0.028, "angle": -0.88, "phase": 3.7}, {"x": 0.543, "y": 0.538, "rx": 0.026, "ry": 0.012, "angle": -0.48, "phase": 2.4}];
+  for (const island of islands) {
+    const cx = island.x * aspect, cy = island.y;
+    const cs = Math.cos(island.angle), sn = Math.sin(island.angle);
+    const reach = Math.max(island.rx, island.ry) * 1.3 + 0.20;
+    const x0 = Math.max(0, Math.floor((cx - reach) * height));
+    const x1 = Math.min(width - 1, Math.ceil((cx + reach) * height));
+    const y0 = Math.max(0, Math.floor((cy - reach) * height));
+    const y1 = Math.min(height - 1, Math.ceil((cy + reach) * height));
+    for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
+      const dx = (x + 0.5) / height - cx, dy = (y + 0.5) / height - cy;
+      const u = (dx * cs + dy * sn) / island.rx, v = (-dx * sn + dy * cs) / island.ry;
+      const angle = Math.atan2(v, u);
+      const contour = 1 + 0.10 * Math.sin(angle * 3 + island.phase) + 0.065 * Math.sin(angle * 5 - island.phase);
+      const islandDistance = (Math.sqrt(u * u + v * v) - contour) * island.ry;
+      const index = y * width + x;
+      channel[index] = Math.max(channel[index], -islandDistance);
+    }
+  }
+  // A former reach stays on the dry sheet as a broken copper/blue echo.
+  cut([[0.35, 0.26, 0.003], [0.4, 0.23, 0.006], [0.45, 0.27, 0.008], [0.44, 0.34, 0.005], [0.4, 0.36, 0.001]], oldWater, 0.032);
+  cut([[0.982, 0.236, 0.001], [0.92, 0.286, 0.003], [0.89, 0.329, 0.001]], shoalMarks, 0.018);
+  cut([[0.74, 0.334, 0.001], [0.7, 0.394, 0.002], [0.676, 0.46, 0.001]], shoalMarks, 0.018);
+  cut([[0.58, 0.514, 0.001], [0.55, 0.556, 0.002], [0.52, 0.578, 0.001]], shoalMarks, 0.018);
+
+
+  // Short connected engraving strokes run out of the channel shoulders.
+  // Their fan directions answer the watercourse; they are not a global noise.
+  function vein(ax, ay, bx, by, strength) {
+    const vx = (bx - ax) * aspect, vy = by - ay;
+    const steps = Math.max(2, Math.ceil(Math.hypot(vx, vy) * height * 1.4));
+    for (let j = 0; j <= steps; j++) {
+      const t = j / steps;
+      const x = (ax * aspect + vx * t + Math.sin(t * Math.PI) * 0.003) * height;
+      const y = (ay + vy * t) * height;
+      const x0 = Math.floor(x), y0 = Math.floor(y);
+      for (let yy = y0 - 1; yy <= y0 + 1; yy++) for (let xx = x0 - 1; xx <= x0 + 1; xx++) {
+        if (xx < 0 || yy < 0 || xx >= width || yy >= height) continue;
+        const d = Math.hypot(xx + 0.5 - x, yy + 0.5 - y);
+        const coverage = clamp(1 - d / 0.80) * strength * (0.35 + 0.65 * Math.sin(Math.PI * (0.12 + 0.77 * t)));
+        const index = yy * width + xx;
+        etched[index] = Math.max(etched[index], coverage);
+      }
+    }
+  }
+  for (let k = 0; k < creekPaths.length; k++) {
+    const path = creekPaths[k];
+    for (let j = 2; j < path.length - 1; j += 2) {
+      const a = path[j], b = path[j + 1];
+      if (a[0] > 0.65 || a[1] < 0.48 || hash(k,j) < 0.27) continue;
+      const angle = Math.atan2(b[1] - a[1],(b[0] - a[0]) * aspect);
+      const direction = angle + (hash(k,j + 71) > 0.5 ? -1 : 1) * 1.14;
+      const reach = 0.011 + hash(k,j + 19) * 0.026;
+      for (let reed = 0; reed < 3; reed++) {
+        const shift = reed * 0.003;
+        const ax = a[0] + Math.cos(angle) * shift / aspect;
+        const ay = a[1] + Math.sin(angle) * shift;
+        vein(ax,ay,ax + Math.cos(direction) * reach / aspect,ay + Math.sin(direction) * reach,0.34 + hash(k,j + reed + 41) * 0.34);
+      }
+    }
+  }
+
+  for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
+    const i = y * width + x, u = (x + 0.5) / width, v = (y + 0.5) / height;
+    const fine = hash(x, y, 171);
+    const grain = texture(u * aspect, v, 12);
+    const wash = noise(u * 7, v * 7, 333);
+    const rough = (noise(u * 87, v * 59, 84) - 0.5) * 0.006 + (noise(u * 17, v * 21, 281) - 0.5) * 0.043 + (noise(u * 7,v * 9,871) - 0.5) * 0.032;
+    const mainD = channel[i] + rough;
+    const creekD = creeks[i] + (noise(u * 131,v * 143,721) - 0.5) * 0.0015;
+    const d = Math.min(mainD,creekD);
+    const wetShape = 1 - smooth(-px * 0.55, px * 0.55, d);
+    const mainShape = 1 - smooth(-px * 0.55, px * 0.55, mainD);
+    const creekShape = 1 - smooth(-px * 0.55, px * 0.55, creekD);
+    const depth = smooth(0.003, 0.079, -d);
+    const broken = smooth(0.18, 0.77, noise(u * 31, v * 18, 803));
+    const deposit = smooth(0.30, 0.72, noise(u * 15, v * 17, 541));
+    const bank = smooth(-0.003,0.002,mainD) * (1 - smooth(0.005 + 0.024 * deposit,0.009 + 0.024 * deposit,mainD)) * (1 - wetShape);
+    const spread = Math.exp(-Math.pow(Math.max(0,mainD) / 0.070,2)) * (1 - wetShape);
+    const tideDistance = mainD - 0.037 - 0.018 * wash;
+    const tideLine = Math.exp(-Math.pow(tideDistance / (0.0012 + px * 0.24),2)) * broken;
+    const edgeInk = Math.exp(-Math.pow((d + 0.004) / 0.004,2));
+    const inkAmount = 1.04 + (grain - 0.5) * 0.25 + wash * 0.20 + edgeInk * 0.12;
+    let indigo = mainShape * inkAmount + (1 - mainShape) * creekShape * inkAmount * (u < 0.45 ? 0.60 : 0.85);
+    // The shallow silt band interrupts blue density without erasing the channel.
+    const shoal = Math.exp(-Math.pow((u - 0.57) / 0.1,2) - Math.pow((v - 0.54) / 0.1,2));
+    indigo *= 1 - shoal * 0.32;
+    indigo += bank * 0.025 * grain;
+    let copper = bank * (0.12 + 0.60 * deposit) + tideLine * 0.09;
+    let ochre = spread * 0.032 + bank * (0.34 + 0.26 * grain) + tideLine * 0.18;
+    // The warm plate is concentrated in one irregular tidal flat, rather than
+    // tracing every creek with the same shaded contour.
+    const mx = (u - 0.41) * aspect, my = v - 0.73;
+    const mu = (mx * 0.88 + my * 0.475) / 0.325;
+    const mv = (-mx * 0.475 + my * 0.88) / 0.180;
+    const ma = Math.atan2(mv,mu);
+    const marshDistance = (Math.hypot(mu,mv) - (1 + 0.11 * Math.sin(ma * 3 + 0.8) + 0.075 * Math.sin(ma * 7))) * 0.180 + (noise(u * 29,v * 31,897) - 0.5) * 0.035;
+    const marsh = (1 - smooth(-0.014,0.014,marshDistance)) * (1 - wetShape);
+    const terrainSignal = noise(u * 11,v * 13,482) * 0.64 + noise(u * 29,v * 31,921) * 0.36;
+    const strata = Math.pow(0.5 + 0.5 * Math.sin(terrainSignal * 86),10) * (0.35 + 0.65 * broken);
+    const dryPlate = 0.82 + 0.18 * smooth(0.28,0.65,noise(u * 105,v * 79,872));
+    ochre += marsh * (0.065 + 0.13 * grain + 0.26 * strata) * dryPlate;
+    copper += marsh * (0.010 + 0.12 * strata) * dryPlate;
+    const shoalMark = (1 - smooth(-px, px, shoalMarks[i])) * smooth(0.28,0.72,noise(u * 63,v * 71,319)) * wetShape;
+    indigo *= 1 - shoalMark * 0.39;
+    ochre += shoalMark * 0.065;
+    const old = (1 - smooth(-px, px, oldWater[i] + rough * 0.22)) * smooth(0.25,0.68,noise(u * 37, v * 43, 631));
+    indigo += old * 0.05;
+    copper += old * 0.09;
+    ochre += old * 0.14;
+    copper += etched[i] * (1 - wetShape) * 0.49;
+    ochre += etched[i] * (1 - wetShape) * 0.46;
+    // Small paper flecks remain part of the pigment field, not an overlay.
+    const tooth = 0.88 + grain * 0.24;
+    const fleck = fine > 0.988 ? 0.84 + 0.12 * grain : 1;
+    fixed[0][i] = clamp(indigo * tooth * fleck, 0, 2.5);
+    fixed[1][i] = clamp(copper * tooth * fleck, 0, 2.5);
+    fixed[2][i] = clamp(ochre * tooth * fleck, 0, 2.5);
+    bed[i] = clamp(0.285 + 0.026 * (grain - 0.5) + bank * 0.036 - wetShape * (0.103 + depth * 0.060) + 0.011 * (u - v), 0.10, 0.45);
+    porosity[i] = clamp(0.60 + (grain - 0.5) * 0.27 + spread * 0.12 - wetShape * 0.08 + (fine - 0.5) * 0.06, 0.35, 0.90);
+  }
+  return { fixed, bed, porosity, water };
+}
+
+/* Second Shore: finite pigment, closed edges, water supplied only by the viewer.
+ * This is an authored material model, not a calibrated physical fluid solver.
+ * Coordinates and velocities use material-height units; x/y positions are 0..1.
+ * The public arrays are read-only views for the renderer. Only this model writes.
+ */
+function createShoreModel({width, height, seed = 1, seedPaper}) {
+  if (!Number.isInteger(width) || !Number.isInteger(height) || width < 8 || height < 8 ||
+      width > 1024 || height > 1024 || width * height > 262144) {
+    throw new RangeError('The paper grid must be 8–1024 cells per side and at most 262144 cells.');
+  }
+  if (typeof seedPaper !== 'function') throw new TypeError('A paper seed function is required.');
+  const initialStaining = [0.30, 0.20, 0.14];
+  const depositStaining = [0.12, 0.18, 0.24];
+  const count = width * height;
+  const channels = 3;
+  const TILE = 16;
+  const tilesX = Math.ceil(width / TILE), tilesY = Math.ceil(height / TILE);
+  const wetTiles = new Uint8Array(tilesX * tilesY);
+  const workTiles = new Uint8Array(tilesX * tilesY);
+  const dirtyTiles = new Uint8Array(tilesX * tilesY);
+  const activeCells = new Int32Array(count);
+  const spanStarts = new Int32Array(height * tilesX);
+  const spanEnds = new Int32Array(height * tilesX);
+  const cellX = new Uint16Array(count), cellY = new Uint16Array(count);
+  const cellTile = new Uint16Array(count);
+  for (let i = 0; i < count; i++) {
+    cellX[i] = i % width; cellY[i] = Math.floor(i / width);
+    cellTile[i] = (cellY[i] >> 4) * tilesX + (cellX[i] >> 4);
+  }
+  let activeCount = 0, spanCount = 0, fullTraversal = false;
+  const water = new Float32Array(count);
+  const fixed = Array.from({length: channels}, () => new Float32Array(count));
+  const mobile = Array.from({length: channels}, () => new Float32Array(count));
+  // Staining is a protected part of fixed pigment, never additional pigment.
+  const protectedPigment = Array.from({length: channels}, () => new Float32Array(count));
+  const bed = new Float32Array(count);
+  const porosity = new Float32Array(count);
+  const fiberPorosity = new Float32Array(count);
+  const permeability = new Float32Array(count);
+  const retention = new Float32Array(count);
+  const binding = new Float32Array(count);
+  // These coefficients depend only on the paper, not on the changing water.
+  // Double precision preserves the uncached expression's exact value.
+  const capacityCoefficient = new Float64Array(count);
+  const evaporationCoefficient = new Float64Array(count);
+  const entryCoefficient = new Float64Array(count);
+  const eastConductance = new Float64Array(count);
+  const southConductance = new Float64Array(count);
+  const fullRelease = new Float64Array(count);
+  const fullSettling = Array.from({length: channels}, () => new Float64Array(count));
+  const hydraulicLimit = new Float64Array(count);
+  const advectionLimit = new Float64Array(count);
+  const velocityX = new Float32Array(count);
+  const velocityY = new Float32Array(count);
+  const east = new Float32Array(count);
+  const south = new Float32Array(count);
+  const outgoing = new Float32Array(count);
+  const incoming = new Float32Array(count);
+  // Double precision sums keep a face's equal-and-opposite transfers together.
+  const waterDelta = new Float64Array(count);
+  const pigmentDelta = Array.from({length: channels}, () => new Float64Array(count));
+  const initialPigment = [0, 0, 0];
+  const MAX_WATER = 1.2;
+  const WATER_EPSILON = 0.00001;
+  const MAX_STEP = 1 / 30;
+  const MAX_ELAPSED = 0.25;
+  const bedScale = 0.22;
+  const diffusivity = 0.000075;
+  const DIFFUSION_BUDGET = 0.42;
+  const ADVECTION_BUDGET = 0.50;
+  const settling = [0.018, 0.027, 0.038];
+  let currentSeed = 0;
+  let elapsed = 0;
+  let steps = 0;
+  let initialWater = 0;
+  let injectedWater = 0;
+  let evaporatedWater = 0;
+  let active = false;
+  let drying = false;
+  let maxDiffusionRow = 0, maxAdvectionRow = 0;
+  let minX = width, minY = height, maxX = -1, maxY = -1;
+
+  const bounded = (value, low, high) => Math.max(low, Math.min(high, value));
+
+  function copyField(destination, source, name, maximum) {
+    if (!source || source.length !== count) throw new RangeError(name + ' must match the paper grid.');
+    for (let i = 0; i < count; i++) {
+      const value = source[i];
+      if (!Number.isFinite(value) || value < 0 || value > maximum) {
+        throw new RangeError(name + ' contains an invalid cell.');
+      }
+      destination[i] = value;
+    }
+  }
+
+  function reset(nextSeed = currentSeed) {
+    if (!Number.isFinite(nextSeed) || !Number.isInteger(nextSeed)) throw new TypeError('The paper seed must be an integer.');
+    const normalizedSeed = nextSeed >>> 0;
+    const paper = seedPaper({width, height, seed: normalizedSeed});
+    if (!paper || !Array.isArray(paper.fixed) || paper.fixed.length !== channels) {
+      throw new TypeError('The paper must provide exactly three fixed pigment fields.');
+    }
+    // Validate every input before mutating an existing, already-painted sheet.
+    const staged = {
+      fixed: Array.from({length: channels}, () => new Float32Array(count)),
+      bed: new Float32Array(count), porosity: new Float32Array(count), water: new Float32Array(count)
+    };
+    for (let c = 0; c < channels; c++) copyField(staged.fixed[c], paper.fixed[c], 'Pigment ' + c, 64);
+    copyField(staged.bed, paper.bed, 'Bed', 1);
+    copyField(staged.porosity, paper.porosity, 'Porosity', 1);
+    if (paper.water) copyField(staged.water, paper.water, 'Water', MAX_WATER);
+    currentSeed = normalizedSeed;
+    bed.set(staged.bed);
+    porosity.set(staged.porosity);
+    water.set(staged.water);
+    velocityX.fill(0);
+    velocityY.fill(0);
+    wetTiles.fill(0);
+    dirtyTiles.fill(1);
+    initialWater = injectedWater = evaporatedWater = elapsed = steps = 0;
+    drying = active = false;
+    maxDiffusionRow = maxAdvectionRow = 0;
+    minX = width; minY = height; maxX = maxY = -1;
+    for (let c = 0; c < channels; c++) {
+      fixed[c].set(staged.fixed[c]);
+      mobile[c].fill(0);
+      for (let i = 0; i < count; i++) protectedPigment[c][i] = fixed[c][i] * initialStaining[c];
+      initialPigment[c] = 0;
+    }
+    for (let i = 0; i < count; i++) {
+      initialWater += water[i];
+      const cellX = i % width, cellY = Math.floor(i / width);
+      let pore = 0;
+      // A fiber contact spans neighbouring pores. This small, fixed support
+      // suppresses a one-cell lattice imprint without inventing new texture.
+      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+        const xx = bounded(cellX + dx, 0, width - 1), yy = bounded(cellY + dy, 0, height - 1);
+        pore += porosity[yy * width + xx] * (dx === 0 ? 2 : 1) * (dy === 0 ? 2 : 1) / 16;
+      }
+      fiberPorosity[i] = pore;
+      // The same seeded paper that holds the print governs the wash. A cubic
+      // permeability response makes small fiber differences consequential;
+      // the harmonic face mean below preserves the less permeable barrier.
+      permeability[i] = Math.min(2.8, 0.04 + 0.72 * pore ** 3 / Math.max(0.04, (1 - pore) ** 2));
+      retention[i] = 0.006 + 0.034 * pore * pore;
+      binding[i] = 0.4 + 4 * pore ** 3;
+      const contact = fiberPorosity[i];
+      capacityCoefficient[i] = 0.85 + 1.5 * (1 - contact);
+      evaporationCoefficient[i] = 0.006 + 0.04 * contact * contact;
+      entryCoefficient[i] = 0.004 + 0.022 * (1 - contact) ** 2;
+      fullRelease[i] = 1 - Math.exp(-1.45 * MAX_STEP / Math.sqrt(binding[i]));
+      for (let c = 0; c < channels; c++) fullSettling[c][i] = Math.exp(-settling[c] * binding[i] * MAX_STEP);
+      if (water[i] > 0) {
+        active = true;
+        const x = i % width, y = Math.floor(i / width);
+        wetTiles[cellTile[i]] = 1;
+        minX = Math.min(minX, x); maxX = Math.max(maxX, x);
+        minY = Math.min(minY, y); maxY = Math.max(maxY, y);
+      }
+      for (let c = 0; c < channels; c++) initialPigment[c] += fixed[c][i];
+    }
+    for (let i = 0; i < count; i++) {
+      if (cellX[i] < width - 1) eastConductance[i] = 2 * permeability[i] * permeability[i + 1] / (permeability[i] + permeability[i + 1]);
+      if (cellY[i] < height - 1) southConductance[i] = 2 * permeability[i] * permeability[i + width] / (permeability[i] + permeability[i + width]);
+    }
+    const diffusionPerStep = diffusivity * MAX_STEP * height * height;
+    for (let i = 0; i < count; i++) {
+      const sum = eastConductance[i] + southConductance[i] +
+        (cellX[i] > 0 ? eastConductance[i - 1] : 0) +
+        (cellY[i] > 0 ? southConductance[i - width] : 0);
+      hydraulicLimit[i] = sum > 0 ? Math.min(1, DIFFUSION_BUDGET / (diffusionPerStep * sum)) : 1;
+    }
+    for (let i = 0; i < count; i++) {
+      if (cellX[i] < width - 1) eastConductance[i] *= Math.min(hydraulicLimit[i], hydraulicLimit[i + 1]);
+      if (cellY[i] < height - 1) southConductance[i] *= Math.min(hydraulicLimit[i], hydraulicLimit[i + width]);
+    }
+    for (let i = 0; i < count; i++) {
+      const sum = eastConductance[i] + southConductance[i] +
+        (cellX[i] > 0 ? eastConductance[i - 1] : 0) +
+        (cellY[i] > 0 ? southConductance[i - width] : 0);
+      maxDiffusionRow = Math.max(maxDiffusionRow, diffusionPerStep * sum);
+    }
+    return api;
+  }
+
+  function wet(x, y, radius, amount = 0.2, vx = 0, vy = 0) {
+    if (![x, y, radius, amount, vx, vy].every(Number.isFinite)) return 0;
+    if (radius <= 0 || amount <= 0) return 0;
+    x = bounded(x, 0, 1);
+    y = bounded(y, 0, 1);
+    radius = bounded(radius, 0.75 / height, 0.4);
+    amount = bounded(amount, 0, MAX_WATER);
+    vx = bounded(vx, -0.18, 0.18);
+    vy = bounded(vy, -0.18, 0.18);
+    const centerX = x * width - 0.5;
+    const centerY = y * height - 0.5;
+    const cells = radius * height;
+    const x0 = Math.max(0, Math.floor(centerX - cells));
+    const x1 = Math.min(width - 1, Math.ceil(centerX + cells));
+    const y0 = Math.max(0, Math.floor(centerY - cells));
+    const y1 = Math.min(height - 1, Math.ceil(centerY + cells));
+    let accepted = 0;
+    for (let yy = y0; yy <= y1; yy++) {
+      for (let xx = x0; xx <= x1; xx++) {
+        const r2 = ((xx - centerX) ** 2 + (yy - centerY) ** 2) / (cells * cells);
+        if (r2 >= 1) continue;
+        const i = yy * width + xx;
+        const falloff = (1 - r2) ** 2;
+        const before = water[i];
+        water[i] = Math.min(MAX_WATER, before + amount * falloff);
+        const addition = water[i] - before;
+        accepted += addition;
+        if (addition > 0) {
+          wetTiles[cellTile[i]] = 1;
+          const mix = addition / Math.max(water[i], WATER_EPSILON);
+          velocityX[i] += (vx - velocityX[i]) * mix;
+          velocityY[i] += (vy - velocityY[i]) * mix;
+        }
+      }
+    }
+    if (accepted > 0) {
+      injectedWater += accepted;
+      active = true;
+      drying = false;
+      minX = Math.min(minX, x0); maxX = Math.max(maxX, x1);
+      minY = Math.min(minY, y0); maxY = Math.max(maxY, y1);
+      markChanged(Math.max(0, x0 - 1), Math.max(0, y0 - 1), Math.min(width, x1 + 2), Math.min(height, y1 + 2));
+    }
+    return accepted;
+  }
+
+  function capacity(i, depth) {
+    return depth * capacityCoefficient[i];
+  }
+
+  function markChanged(x0, y0, x1, y1) {
+    if (x1 <= x0 || y1 <= y0) return;
+    for (let ty = y0 >> 4; ty <= (y1 - 1) >> 4; ty++) {
+      for (let tx = x0 >> 4; tx <= (x1 - 1) >> 4; tx++) dirtyTiles[ty * tilesX + tx] = 1;
+    }
+  }
+
+  function consumeDirtyTiles(visit) {
+    if (typeof visit !== 'function') throw new TypeError('A dirty-tile visitor is required.');
+    let visited = 0;
+    for (let ty = 0; ty < tilesY; ty++) for (let tx = 0; tx < tilesX; tx++) {
+      const tile = ty * tilesX + tx;
+      if (!dirtyTiles[tile]) continue;
+      dirtyTiles[tile] = 0;
+      try {
+        visit(tx * TILE, ty * TILE, Math.min(width, (tx + 1) * TILE), Math.min(height, (ty + 1) * TILE));
+      } catch (error) {
+        dirtyTiles[tile] = 1;
+        throw error;
+      }
+      visited++;
+    }
+    return visited;
+  }
+
+  function appendSpan(start, end) {
+    spanStarts[spanCount] = start; spanEnds[spanCount++] = end;
+    for (let i = start; i < end; i++) activeCells[activeCount++] = i;
+  }
+
+  function selectCells() {
+    // A wet tile and its neighbours contain every possible one-face recipient.
+    // The fixed index buffer is built in global row-major order, preserving the
+    // reference solver's floating-point transfer order across tile boundaries.
+    workTiles.fill(0);
+    let tileCells = 0;
+    for (let ty = 0; ty < tilesY; ty++) for (let tx = 0; tx < tilesX; tx++) {
+      if (!wetTiles[ty * tilesX + tx]) continue;
+      for (let yy = Math.max(0, ty - 1); yy <= Math.min(tilesY - 1, ty + 1); yy++) {
+        for (let xx = Math.max(0, tx - 1); xx <= Math.min(tilesX - 1, tx + 1); xx++) {
+          const t = yy * tilesX + xx;
+          if (workTiles[t]) continue;
+          workTiles[t] = 1;
+          dirtyTiles[t] = 1;
+          tileCells += Math.min(TILE, width - xx * TILE) * Math.min(TILE, height - yy * TILE);
+        }
+      }
+    }
+    const x0 = Math.max(0, minX - 1), x1 = Math.min(width - 1, maxX + 1);
+    const y0 = Math.max(0, minY - 1), y1 = Math.min(height - 1, maxY + 1);
+    const boxCells = (x1 - x0 + 1) * (y1 - y0 + 1);
+    activeCount = spanCount = 0;
+    fullTraversal = tileCells >= boxCells * 0.72 && boxCells === count;
+    if (fullTraversal) {
+      activeCount = count;
+      spanStarts[0] = 0; spanEnds[0] = count; spanCount = 1;
+    } else if (tileCells >= boxCells * 0.72) {
+      // A compact brush is cheaper as a small rectangle than as padded tiles.
+      for (let y = y0; y <= y1; y++) appendSpan(y * width + x0, y * width + x1 + 1);
+    } else {
+      for (let y = 0; y < height; y++) {
+        const tileRow = (y >> 4) * tilesX;
+        let tx = 0;
+        while (tx < tilesX) {
+          if (!workTiles[tileRow + tx]) { tx++; continue; }
+          const first = tx++;
+          while (tx < tilesX && workTiles[tileRow + tx]) tx++;
+          appendSpan(y * width + first * TILE, y * width + Math.min(width, tx * TILE));
+        }
+      }
+    }
+  }
+
+  function dissolve(dt) {
+    const ordinaryStep = dt === MAX_STEP;
+    for (let n = 0; n < activeCount; n++) {
+      const i = fullTraversal ? n : activeCells[n];
+      const depth = water[i];
+      if (depth <= WATER_EPSILON) continue;
+      const loose = mobile[0][i] + mobile[1][i] + mobile[2][i];
+      const releasable0 = Math.max(0, fixed[0][i] - protectedPigment[0][i]);
+      const releasable1 = Math.max(0, fixed[1][i] - protectedPigment[1][i]);
+      const releasable2 = Math.max(0, fixed[2][i] - protectedPigment[2][i]);
+      const bound = releasable0 + releasable1 + releasable2;
+      const room = Math.max(0, capacity(i, depth) - loose);
+      if (bound === 0 || room === 0) continue;
+      const releasedFraction = ordinaryStep && depth >= 0.09 ? fullRelease[i] :
+        1 - Math.exp(-1.45 * Math.min(1, depth / 0.09) * dt / Math.sqrt(binding[i]));
+      const fraction = Math.min(room / bound, releasedFraction);
+      for (let c = 0; c < channels; c++) {
+        const released = (c === 0 ? releasable0 : c === 1 ? releasable1 : releasable2) * fraction;
+        fixed[c][i] -= released;
+        mobile[c][i] += released;
+      }
+    }
+  }
+
+  function limitAdvection(dt) {
+    maxAdvectionRow = 0;
+    for (let n = 0; n < activeCount; n++) {
+      const i = fullTraversal ? n : activeCells[n];
+      if (water[i] === 0) { advectionLimit[i] = 1; continue; }
+      const x = cellX[i], y = cellY[i], vx = velocityX[i], vy = velocityY[i];
+      const outgoingVelocity =
+        (x < width - 1 ? Math.max(0, (vx + velocityX[i + 1]) * 0.5) : 0) +
+        (x > 0 ? Math.max(0, -(vx + velocityX[i - 1]) * 0.5) : 0) +
+        (y < height - 1 ? Math.max(0, (vy + velocityY[i + width]) * 0.5) : 0) +
+        (y > 0 ? Math.max(0, -(vy + velocityY[i - width]) * 0.5) : 0);
+      const coefficient = outgoingVelocity * dt * height;
+      advectionLimit[i] = coefficient > 0 ? Math.min(1, ADVECTION_BUDGET / coefficient) : 1;
+      maxAdvectionRow = Math.max(maxAdvectionRow, coefficient * advectionLimit[i]);
+    }
+  }
+
+  function propose(i, j, velocity, dt, diffusion, permeabilityAcrossFace) {
+    const a = water[i], b = water[j];
+    if (a + b <= WATER_EPSILON) return 0;
+    const surface = a - b + bedScale * (bed[i] - bed[j]);
+    const recipient = surface >= 0 ? j : i;
+    const recipientDepth = surface >= 0 ? b : a;
+    const entry = entryCoefficient[recipient] * Math.max(0, 1 - recipientDepth / 0.025);
+    // Entry resistance slows the meniscus continuously; retained pore water
+    // below the transport threshold then pins the front without a hard grid step.
+    const pressure = surface * Math.abs(surface) / (Math.abs(surface) + entry + 1e-12);
+    const conductance = permeabilityAcrossFace * Math.min(1, (a + b) * 5);
+    const donor = velocity >= 0 ? i : j;
+    return pressure * diffusion * conductance + velocity * dt * height * (velocity >= 0 ? a : b) * advectionLimit[donor];
+  }
+
+  function register(i, j, flow) {
+    if (flow >= 0) { outgoing[i] += flow; incoming[j] += flow; }
+    else { outgoing[j] -= flow; incoming[i] -= flow; }
+  }
+
+  function transfer(i, j, proposal) {
+    if (proposal === 0) return;
+    const from = proposal > 0 ? i : j;
+    const to = proposal > 0 ? j : i;
+    const flow = Math.abs(proposal) * Math.min(outgoing[from], incoming[to]);
+    if (flow === 0 || water[from] === 0) return;
+    const fraction = flow / water[from];
+    waterDelta[from] -= flow;
+    waterDelta[to] += flow;
+    for (let c = 0; c < channels; c++) {
+      const pigment = mobile[c][from] * fraction;
+      pigmentDelta[c][from] -= pigment;
+      pigmentDelta[c][to] += pigment;
+    }
+  }
+
+  function substep(dt) {
+    selectCells();
+    dissolve(dt);
+    // A donor-volume cap alone cannot stop checkerboard amplification of tiny
+    // surface perturbations. Hydraulic face sums and velocity outflow instead
+    // receive separate, combined budgets below one before any flux is formed.
+    limitAdvection(dt);
+    for (let span = 0; span < spanCount; span++) {
+      const start = spanStarts[span], end = spanEnds[span];
+      outgoing.fill(0, start, end);
+      incoming.fill(0, start, end);
+      waterDelta.fill(0, start, end);
+      for (let c = 0; c < channels; c++) pigmentDelta[c].fill(0, start, end);
+    }
+    const diffusion = diffusivity * dt * height * height;
+    // Each shared face is computed once, so equal and opposite transfers cannot disagree.
+    for (let n = 0; n < activeCount; n++) {
+        const i = fullTraversal ? n : activeCells[n];
+        if (cellX[i] < width - 1) {
+          const q = propose(i, i + 1, (velocityX[i] + velocityX[i + 1]) * 0.5, dt, diffusion, eastConductance[i]);
+          east[i] = q;
+          register(i, i + 1, q);
+        }
+        if (cellY[i] < height - 1) {
+          const q = propose(i, i + width, (velocityY[i] + velocityY[i + width]) * 0.5, dt, diffusion, southConductance[i]);
+          south[i] = q;
+          register(i, i + width, q);
+        }
+    }
+    for (let n = 0; n < activeCount; n++) {
+      const i = fullTraversal ? n : activeCells[n];
+      // Retain at least 45% of the donor's water in one step; receiver capacity is conservative.
+      outgoing[i] = outgoing[i] > 0 ? Math.min(1, Math.max(0, water[i] - retention[i]) * 0.55 / outgoing[i]) : 1;
+      incoming[i] = incoming[i] > 0 ? Math.min(1, Math.max(0, MAX_WATER - water[i]) / incoming[i]) : 1;
+    }
+    for (let n = 0; n < activeCount; n++) {
+        const i = fullTraversal ? n : activeCells[n];
+        if (cellX[i] < width - 1) transfer(i, i + 1, east[i]);
+        if (cellY[i] < height - 1) transfer(i, i + width, south[i]);
+    }
+    active = false;
+    wetTiles.fill(0);
+    minX = width; minY = height; maxX = maxY = -1;
+    const drag = Math.exp(-3.2 * dt);
+    const ordinaryStep = dt === MAX_STEP;
+    for (let n = 0; n < activeCount; n++) {
+      const i = fullTraversal ? n : activeCells[n];
+      const transported = Math.max(0, water[i] + waterDelta[i]);
+      const evaporationRate = evaporationCoefficient[i] * (drying ? 8 : 1);
+      let remainder = Math.max(0, transported - evaporationRate * dt);
+      if (remainder < WATER_EPSILON) remainder = 0;
+      water[i] = remainder;
+      evaporatedWater += transported - water[i];
+      velocityX[i] *= drag;
+      velocityY[i] *= drag;
+      const m0 = Math.max(0, mobile[0][i] + pigmentDelta[0][i]);
+      const m1 = Math.max(0, mobile[1][i] + pigmentDelta[1][i]);
+      const m2 = Math.max(0, mobile[2][i] + pigmentDelta[2][i]);
+      const loose = m0 + m1 + m2;
+      const carrying = loose > 0 ? Math.min(1, capacity(i, water[i]) / loose) : 1;
+      const margin = 1 - Math.min(1, water[i] / 0.18);
+      const poreContact = Math.max(0, 1 - Math.max(0, water[i] - retention[i]) / (retention[i] * 2));
+      // The drying rim leaves pigment on the sheet. No channel is created or discarded.
+      for (let c = 0; c < channels; c++) {
+        const available = c === 0 ? m0 : c === 1 ? m1 : m2;
+        let retained = 0;
+        if (water[i] > 0 && available > 0) {
+          const settlingFraction = ordinaryStep && water[i] >= 0.18 ? fullSettling[c][i] :
+            Math.exp(-(settling[c] * (1 + 8 * margin) + 1.5 * poreContact) * binding[i] * dt);
+          retained = available * carrying * settlingFraction;
+        }
+        const deposited = available - retained;
+        fixed[c][i] += deposited;
+        if (deposited > 0) protectedPigment[c][i] = Math.min(fixed[c][i], protectedPigment[c][i] + deposited * depositStaining[c]);
+        mobile[c][i] = retained;
+      }
+      if (water[i] === 0) {
+        velocityX[i] = velocityY[i] = 0;
+      } else {
+        active = true;
+        wetTiles[cellTile[i]] = 1;
+        const x = cellX[i], y = cellY[i];
+        minX = Math.min(minX, x); maxX = Math.max(maxX, x);
+        minY = Math.min(minY, y); maxY = Math.max(maxY, y);
+      }
+    }
+    elapsed += dt;
+    steps++;
+  }
+
+  function step(dt) {
+    if (!Number.isFinite(dt) || dt < 0) throw new RangeError('Elapsed time must be finite and nonnegative.');
+    if (!active || dt === 0) return active;
+    let remaining = Math.min(dt, MAX_ELAPSED);
+    while (remaining > 1e-10 && active) {
+      const part = Math.min(MAX_STEP, remaining);
+      substep(part);
+      remaining -= part;
+    }
+    return active;
+  }
+
+  function dry(immediate = false) {
+    if (!immediate) {
+      drying = true;
+      return active;
+    }
+    for (let i = 0; i < count; i++) {
+      evaporatedWater += water[i];
+      water[i] = velocityX[i] = velocityY[i] = 0;
+      for (let c = 0; c < channels; c++) {
+        fixed[c][i] += mobile[c][i];
+        if (mobile[c][i] > 0) protectedPigment[c][i] = Math.min(fixed[c][i], protectedPigment[c][i] + mobile[c][i] * depositStaining[c]);
+        mobile[c][i] = 0;
+      }
+    }
+    active = false;
+    drying = true;
+    wetTiles.fill(0);
+    dirtyTiles.fill(1);
+    minX = width; minY = height; maxX = maxY = -1;
+    return false;
+  }
+
+  function stats() {
+    const pigment = initialPigment.map(initial => ({initial, fixed: 0, mobile: 0, total: 0, error: 0}));
+    const protectedTotals = [0, 0, 0];
+    let minProtected = Infinity, maxProtectedExcess = 0;
+    let totalWater = 0, maxWater = 0, minValue = Infinity;
+    for (let i = 0; i < count; i++) {
+      totalWater += water[i];
+      maxWater = Math.max(maxWater, water[i]);
+      minValue = Math.min(minValue, water[i]);
+      for (let c = 0; c < channels; c++) {
+        pigment[c].fixed += fixed[c][i];
+        pigment[c].mobile += mobile[c][i];
+        protectedTotals[c] += protectedPigment[c][i];
+        minProtected = Math.min(minProtected, protectedPigment[c][i]);
+        maxProtectedExcess = Math.max(maxProtectedExcess, protectedPigment[c][i] - fixed[c][i]);
+        minValue = Math.min(minValue, fixed[c][i], mobile[c][i]);
+      }
+    }
+    for (const p of pigment) { p.total = p.fixed + p.mobile; p.error = p.total - p.initial; }
+    return {
+      seed: currentSeed, elapsed, steps, active, drying, pigment, minValue,
+      staining: {initial: initialStaining.slice(), deposit: depositStaining.slice(),
+        protected: protectedTotals, minProtected, maxProtectedExcess},
+      transport: {diffusionBudget: DIFFUSION_BUDGET, advectionBudget: ADVECTION_BUDGET,
+        maxDiffusionRow, maxAdvectionRow},
+      water: {total: totalWater, max: maxWater, initial: initialWater, injected: injectedWater,
+        evaporated: evaporatedWater, error: totalWater + evaporatedWater - initialWater - injectedWater}
+    };
+  }
+
+  const api = {width, height, water, fixed, mobile, bed, porosity, step, wet, dry, reset,
+    isActive: () => active, stats, consumeDirtyTiles};
+  reset(seed);
+  return api;
+}
+
+
+
+// Inline interaction layer for Second Shore. The renderer owns all scheduling.
+// Coordinates passed to waterSegment are normalized material coordinates.
+function wireInteraction(api) {
+  'use strict';
+  const field = api.field;
+  const buttons = api.buttons;
+  const doc = field.ownerDocument;
+  const win = doc.defaultView;
+  const listeners = new AbortController();
+  const signal = listeners.signal;
+  const motion = win.matchMedia('(prefers-reduced-motion: reduce)');
+  let pointer = null;
+  let lastPoint = null;
+  let cursor = {x: .5, y: .5};
+  let waterKeyDown = false;
+  let saving = false;
+  let destroyed = false;
+
+  const clamp = n => Math.max(0, Math.min(1, n));
+  const copy = p => ({x: p.x, y: p.y});
+  const finite = p => p && Number.isFinite(p.x) && Number.isFinite(p.y);
+  const distance = (a, b) => Math.abs(a.x - b.x) + Math.abs(a.y - b.y);
+  const modified = e => e.altKey || e.ctrlKey || e.metaKey;
+
+  function sync() {
+    if (destroyed) return;
+    const state = api.getState();
+    if (buttons.hold) {
+      const label = buttons.hold.querySelector('[data-label]') || buttons.hold;
+      label.textContent = state.held ? 'Let flow' : 'Hold';
+      buttons.hold.dataset.held = String(Boolean(state.held));
+      buttons.hold.removeAttribute('aria-pressed');
+      buttons.hold.setAttribute('aria-label', state.held ? 'Let flow' : 'Hold');
+    }
+    if (buttons.save) {
+      buttons.save.disabled = saving;
+      buttons.save.setAttribute('aria-busy', String(saving));
+    }
+  }
+
+  function showCursor(point, source, visible = true) {
+    cursor = {x: clamp(point.x), y: clamp(point.y)};
+    api.setCursor({...cursor, source, visible});
+  }
+
+  function water(from, to, phase, source, reason) {
+    api.waterSegment(copy(from), copy(to), {phase, source, reason});
+  }
+
+  function finishStroke(reason = 'release', hide = true) {
+    const captured = pointer;
+    const keyboardStroke = waterKeyDown;
+    pointer = null;
+    waterKeyDown = false;
+    if (lastPoint) water(lastPoint, lastPoint, 'end', 'pointer', reason);
+    if (keyboardStroke) water(cursor, cursor, 'end', 'keyboard', reason);
+    lastPoint = null;
+    if (captured !== null && field.hasPointerCapture(captured)) {
+      field.releasePointerCapture(captured);
+    }
+    if (hide) api.setCursor({...cursor, source: 'pointer', visible: false});
+  }
+
+  // Stop at the actual plate boundary once. Do not keep adding water along an
+  // edge while a captured pointer travels outside the image.
+  function edgeIntersection(from, to) {
+    let t = 1;
+    for (const axis of ['x', 'y']) {
+      const delta = to[axis] - from[axis];
+      if (to[axis] < 0 && delta < 0) t = Math.min(t, -from[axis] / delta);
+      if (to[axis] > 1 && delta > 0) t = Math.min(t, (1 - from[axis]) / delta);
+    }
+    return {x: clamp(from.x + (to.x - from.x) * t),
+            y: clamp(from.y + (to.y - from.y) * t)};
+  }
+
+  function followPointer(event) {
+    const point = api.toMaterial(event.clientX, event.clientY);
+    if (!finite(point)) return;
+    const inside = point.inside !== false && point.x >= 0 && point.x <= 1 &&
+                   point.y >= 0 && point.y <= 1;
+    if (!inside) {
+      if (lastPoint) {
+        const edge = edgeIntersection(lastPoint, point);
+        if (distance(lastPoint, edge) > 1e-8) water(lastPoint, edge, 'move', 'pointer');
+        water(edge, edge, 'end', 'pointer', 'outside');
+        lastPoint = null;
+        showCursor(edge, 'pointer', false);
+      }
+      return;
+    }
+    const here = {x: point.x, y: point.y};
+    if (!lastPoint) water(here, here, 'start', 'pointer');
+    else if (distance(lastPoint, here) > 1e-8) water(lastPoint, here, 'move', 'pointer');
+    lastPoint = here;
+    showCursor(here, 'pointer');
+  }
+
+  field.addEventListener('pointerdown', event => {
+    if (pointer !== null || event.isPrimary === false || event.button !== 0 || modified(event)) return;
+    const point = api.toMaterial(event.clientX, event.clientY);
+    if (!finite(point) || point.inside === false || point.x < 0 || point.x > 1 ||
+        point.y < 0 || point.y > 1) return;
+    event.preventDefault();
+    if (waterKeyDown) finishStroke('pointer');
+    field.focus({preventScroll: true});
+    pointer = event.pointerId;
+    try { field.setPointerCapture(pointer); }
+    catch (_) { pointer = null; return; }
+    followPointer(event);
+  }, {signal});
+
+  field.addEventListener('pointermove', event => {
+    if (pointer !== event.pointerId) return;
+    event.preventDefault();
+    const coalesced = typeof event.getCoalescedEvents === 'function' ? event.getCoalescedEvents() : [];
+    if (coalesced.length) {
+      for (const point of coalesced) followPointer(point);
+    } else followPointer(event);
+  }, {signal});
+
+  field.addEventListener('pointerup', event => {
+    if (pointer !== event.pointerId) return;
+    event.preventDefault();
+    followPointer(event);
+    finishStroke();
+    sync();
+  }, {signal});
+  field.addEventListener('pointercancel', event => {
+    if (pointer === event.pointerId) finishStroke('cancel');
+  }, {signal});
+  field.addEventListener('lostpointercapture', event => {
+    if (pointer === event.pointerId) finishStroke('lostcapture');
+  }, {signal});
+
+  function keyboardPoint(key, large) {
+    const rect = field.getBoundingClientRect();
+    const step = Math.min(rect.width, rect.height) * (large ? .072 : .018);
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    const a = api.toMaterial(cx, cy);
+    const b = api.toMaterial(cx + (key === 'ArrowRight' ? step : key === 'ArrowLeft' ? -step : 0),
+                             cy + (key === 'ArrowDown' ? step : key === 'ArrowUp' ? -step : 0));
+    if (!finite(a) || !finite(b)) return cursor;
+    return {x: clamp(cursor.x + b.x - a.x), y: clamp(cursor.y + b.y - a.y)};
+  }
+
+  function announcePosition() {
+    if (!api.positionStatus) return;
+    const rect = field.getBoundingClientRect();
+    const origin = api.toMaterial(rect.left, rect.top);
+    const across = api.toMaterial(rect.right, rect.top);
+    const down = api.toMaterial(rect.left, rect.bottom);
+    if (!finite(origin) || !finite(across) || !finite(down)) return;
+    const ax = across.x - origin.x, ay = across.y - origin.y;
+    const bx = down.x - origin.x, by = down.y - origin.y;
+    const determinant = ax * by - ay * bx;
+    if (Math.abs(determinant) < 1e-12) return;
+    const x = cursor.x - origin.x, y = cursor.y - origin.y;
+    const column = Math.round(clamp((x * by - y * bx) / determinant) * 100);
+    const row = Math.round(clamp((ax * y - ay * x) / determinant) * 100);
+    let text = `Hand: ${column}% from the left, ${row}% from the top.`;
+    if (typeof api.describePoint === 'function') {
+      const description = String(api.describePoint(copy(cursor)) || '').trim();
+      if (description) text += ' ' + description + (/[.!?]$/.test(description) ? '' : '.');
+    }
+    if (api.positionStatus.textContent !== text) api.positionStatus.textContent = text;
+  }
+
+  field.addEventListener('keydown', event => {
+    if (event.target !== field || modified(event) || event.defaultPrevented) return;
+    if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(event.key)) {
+      event.preventDefault();
+      if (pointer !== null) finishStroke('keyboard', false);
+      const next = keyboardPoint(event.key, event.shiftKey);
+      if (waterKeyDown && distance(cursor, next) > 1e-8) water(cursor, next, 'move', 'keyboard');
+      showCursor(next, 'keyboard');
+      announcePosition();
+    } else if (event.key === ' ' || event.key === 'Enter') {
+      event.preventDefault();
+      if (event.repeat) return;
+      if (pointer !== null) finishStroke('keyboard');
+      if (event.key === ' ') waterKeyDown = true;
+      showCursor(cursor, 'keyboard');
+      water(cursor, cursor, 'start', 'keyboard');
+      if (event.key === 'Enter') water(cursor, cursor, 'end', 'keyboard', 'release');
+      announcePosition();
+      sync();
+    } else if (event.key === 'Escape') {
+      event.preventDefault();
+      finishStroke('escape');
+    }
+  }, {signal});
+  field.addEventListener('keyup', event => {
+    if (event.key !== ' ' || !waterKeyDown) return;
+    event.preventDefault();
+    waterKeyDown = false;
+    water(cursor, cursor, 'end', 'keyboard', 'release');
+    announcePosition();
+    sync();
+  }, {signal});
+  field.addEventListener('blur', () => finishStroke('blur'), {signal});
+
+  function invoke(action) {
+    finishStroke('action');
+    action();
+    sync();
+  }
+  async function save() {
+    if (saving || !buttons.save || destroyed) return;
+    finishStroke('save');
+    saving = true;
+    sync();
+    try { await api.save(); }
+    catch (error) {
+      if (typeof api.onError === 'function') api.onError(error);
+      else console.error('Unable to save the print.', error);
+    } finally {
+      saving = false;
+      sync();
+    }
+  }
+  const actions = {
+    hold: () => invoke(() => api.setHeld(!api.getState().held)),
+    dry: () => invoke(() => api.dry()),
+    newSheet: () => invoke(() => { api.newSheet(); cursor = {x: .5, y: .5}; }),
+    save
+  };
+  for (const [name, button] of Object.entries(buttons)) {
+    if (button && actions[name]) button.addEventListener('click', actions[name], {signal});
+  }
+
+  const nativeControl = 'button,input,textarea,select,a[href],summary,' +
+    '[contenteditable]:not([contenteditable="false"]),[role="textbox"],' +
+    '[role="combobox"],[role="slider"],[role="button"]';
+  doc.addEventListener('keydown', event => {
+    if (modified(event) || event.defaultPrevented || event.repeat) return;
+    if (event.target instanceof win.Element && event.target.closest(nativeControl)) return;
+    const action = {h: actions.hold, d: actions.dry, n: actions.newSheet, s: actions.save}[event.key.toLowerCase()];
+    if (action) { event.preventDefault(); action(); }
+  }, {signal});
+
+  function updateMotion() {
+    finishStroke('preference');
+    api.setReducedMotion(motion.matches);
+    sync();
+  }
+  function updateVisibility() {
+    if (doc.hidden) finishStroke('hidden');
+    api.setVisible(!doc.hidden);
+    sync();
+  }
+  motion.addEventListener('change', updateMotion, {signal});
+  doc.addEventListener('visibilitychange', updateVisibility, {signal});
+  win.addEventListener('blur', () => finishStroke('windowblur'), {signal});
+  updateMotion();
+  updateVisibility();
+
+  return {
+    sync,
+    cancel(reason = 'cancel') {
+      if (destroyed) return;
+      finishStroke(reason);
+      sync();
+    },
+    destroy() {
+      if (destroyed) return;
+      finishStroke('destroy');
+      destroyed = true;
+      listeners.abort();
+    }
+  };
+}
+
+// The material exists in one landscape coordinate system. Resizing only turns
+// and scales the sheet; it never resamples the material or resets its history.
+const FIELD_WIDTH = 480;
+const FIELD_HEIGHT = 320;
+const MATERIAL_SEED = 417;
+const STEP = 1 / 30;
+const BRUSH_RADIUS = .044;
+const STROKE_SPACING = .014;
+const FIRST_WATER = .58;
+const STROKE_WATER = .16;
+const HAND_IMPULSE = .035;
+const field = document.getElementById('field');
+const cursorCanvas = document.getElementById('cursor');
+const stage = document.getElementById('stage');
+const sheet = document.getElementById('sheet');
+const status = document.getElementById('status');
+const context = field.getContext('2d', {alpha:false});
+const cursorContext = cursorCanvas.getContext('2d');
+const materialCanvas = document.createElement('canvas');
+materialCanvas.width = FIELD_WIDTH;
+materialCanvas.height = FIELD_HEIGHT;
+const materialContext = materialCanvas.getContext('2d', {alpha:false});
+const materialImage = materialContext.createImageData(FIELD_WIDTH, FIELD_HEIGHT);
+// Fresh always returns to this one authored sheet. The model copies and
+// validates these private seed fields; it never writes to the cached paper.
+const authoredPaper = seedPaper({width:FIELD_WIDTH, height:FIELD_HEIGHT,
+  seed:MATERIAL_SEED});
+const model = createShoreModel({width:FIELD_WIDTH, height:FIELD_HEIGHT,
+  seed:MATERIAL_SEED, seedPaper:()=>authoredPaper});
+const aspect = FIELD_WIDTH / FIELD_HEIGHT;
+const motionQuery = matchMedia('(prefers-reduced-motion: reduce)');
+let reduced = motionQuery.matches;
+let held = reduced;
+let visible = !document.hidden;
+let raf = 0;
+let previousTime = 0;
+let accumulator = 0;
+let dirty = true;
+let changed = false;
+let drying = false;
+let controls = null;
+let downloadURL = null;
+let printNumber = 0;
+let strokeRemainder = 0;
+let pendingStillSteps = 0;
+let cursorState = {x:.5, y:.5, visible:false, source:'pointer'};
+let view = {width:1, height:1, ratio:1, rotated:false};
+
+// A fixed paper grain is independent of simulation time and display size.
+// It is part of the sheet, not an accumulating trail or a postprocess clock.
+const grainCanvas = document.createElement('canvas');
+grainCanvas.width = 1536;
+grainCanvas.height = 1024;
+const grainContext = grainCanvas.getContext('2d');
+const grainImage = grainContext.createImageData(1536,1024);
+let grainSeed = 0x70617065;
+for (let i=0; i<1536*1024; i++) {
+  grainSeed ^= grainSeed << 13; grainSeed ^= grainSeed >>> 17; grainSeed ^= grainSeed << 5;
+  const tone = (grainSeed >>> 0) / 4294967296;
+  const j = i*4;
+  grainImage.data[j] = grainImage.data[j+1] = grainImage.data[j+2] = tone > .48 ? 255 : 44;
+  grainImage.data[j+3] = Math.round(3 + Math.abs(tone-.5)*9);
+}
+grainContext.putImageData(grainImage,0,0);
+
+function announce(text) {
+  if (status.textContent !== text) status.textContent = text;
+}
+
+function updateStatus() {
+  const active = model.isActive();
+  if (!active) announce(changed ? 'The water has gone. This shore remains.' : 'Dry paper. The first shore.');
+  else if (held) announce(reduced ? 'Flow is held. Your gestures can still move colour.' : 'Water held. The sheet keeps its place.');
+  else if (drying) announce('The water is receding into the paper.');
+  else announce('Colour is travelling. Give it a little time.');
+}
+
+function writeMaterialRect(x0,y0,x1,y1) {
+  const data = materialImage.data;
+  const a = model.fixed[0], b = model.fixed[1], c = model.fixed[2];
+  const ma = model.mobile[0], mb = model.mobile[1], mc = model.mobile[2];
+  const water = model.water;
+  for (let y=y0;y<y1;y++) {
+    const row=y*FIELD_WIDTH;
+    const above=Math.max(0,y-1)*FIELD_WIDTH;
+    const below=Math.min(FIELD_HEIGHT-1,y+1)*FIELD_WIDTH;
+    for (let x=x0;x<x1;x++) {
+    const i=row+x, j=i*4;
+    const w = water[i];
+    const dilution = 1 / (1 + .38*w);
+    const indigo = a[i] + ma[i]*dilution;
+    const copper = b[i] + mb[i]*dilution;
+    const ochre = c[i] + mc[i]*dilution;
+    const wet = 1 - Math.exp(-w*.9);
+    const dx = water[row + Math.min(FIELD_WIDTH-1,x+1)] -
+               water[row + Math.max(0,x-1)];
+    const dy = water[below+x] - water[above+x];
+    const light = Math.max(-.025,Math.min(.025,(dy-dx)*.018));
+    const sheen = wet*.018 + light;
+    data[j] = Math.min(255, 239 * Math.exp(-(2.13*indigo+.39*copper+.18*ochre)) * (1-.026*wet) + 255*sheen);
+    data[j+1] = Math.min(255, 232 * Math.exp(-(1.31*indigo+1.05*copper+.47*ochre)) * (1-.017*wet) + 250*sheen);
+    data[j+2] = Math.min(255, 211 * Math.exp(-(.88*indigo+1.48*copper+1.16*ochre)) + 240*sheen);
+    data[j+3] = 255;
+    }
+  }
+}
+
+function updateMaterialImage() {
+  // Mutations accumulate a bounded tile mask until this conversion consumes it.
+  // Unchanged paper keeps its exact pixels, including between simulation steps.
+  model.consumeDirtyTiles(writeMaterialRect);
+  materialContext.putImageData(materialImage,0,0);
+  dirty = false;
+}
+
+function paintPrint(target, width, height, refresh = true) {
+  if (dirty && refresh) updateMaterialImage();
+  target.save();
+  target.imageSmoothingEnabled = true;
+  target.imageSmoothingQuality = 'high';
+  target.fillStyle = '#efe8d3';
+  target.fillRect(0,0,width,height);
+  target.drawImage(materialCanvas,0,0,width,height);
+  target.drawImage(grainCanvas,0,0,width,height);
+  target.restore();
+}
+
+function draw() {
+  // Resize may repaint the canvas while a held response is being calculated.
+  // Keep the last completed print visible until that response is ready.
+  const refresh = pendingStillSteps === 0;
+  context.setTransform(view.ratio,0,0,view.ratio,0,0);
+  context.save();
+  if (view.rotated) {
+    context.translate(view.width,0);
+    context.rotate(Math.PI/2);
+    paintPrint(context,view.height,view.width,refresh);
+  } else paintPrint(context,view.width,view.height,refresh);
+  context.restore();
+}
+
+function drawCursor() {
+  cursorContext.setTransform(1,0,0,1,0,0);
+  cursorContext.clearRect(0,0,cursorCanvas.width,cursorCanvas.height);
+  if (!cursorState.visible) return;
+  const radius = BRUSH_RADIUS * (view.rotated ? view.width : view.height);
+  const x = view.rotated ? (1-cursorState.y)*view.width : cursorState.x*view.width;
+  const y = view.rotated ? cursorState.x*view.height : cursorState.y*view.height;
+  cursorContext.setTransform(view.ratio,0,0,view.ratio,0,0);
+  cursorContext.strokeStyle = '#f4eedc';
+  cursorContext.lineWidth = 3;
+  cursorContext.beginPath(); cursorContext.arc(x,y,radius,0,Math.PI*2); cursorContext.stroke();
+  cursorContext.strokeStyle = '#305264';
+  cursorContext.lineWidth = 1;
+  cursorContext.stroke();
+  if (cursorState.source === 'keyboard') {
+    cursorContext.beginPath();
+    cursorContext.moveTo(x-4,y); cursorContext.lineTo(x+4,y);
+    cursorContext.moveTo(x,y-4); cursorContext.lineTo(x,y+4);
+    cursorContext.stroke();
+  }
+}
+
+function resize() {
+  const box = stage.getBoundingClientRect();
+  const rotated = box.width < box.height;
+  const displayAspect = rotated ? 1/aspect : aspect;
+  const width = Math.max(1,Math.floor(Math.min(box.width,box.height*displayAspect)));
+  const height = Math.max(1,Math.floor(width/displayAspect));
+  const ratio = Math.min(devicePixelRatio || 1,1.7,
+    Math.sqrt(3000000/(width*height)));
+  if (controls && (view.width!==width || view.height!==height || view.rotated!==rotated)) {
+    controls.cancel('resize');
+  }
+  view = {width,height,ratio,rotated};
+  sheet.style.width = width+'px'; sheet.style.height = height+'px';
+  for (const canvas of [field,cursorCanvas]) {
+    canvas.width = Math.round(width*ratio); canvas.height = Math.round(height*ratio);
+    canvas.style.width = width+'px'; canvas.style.height = height+'px';
+  }
+  draw();
+  drawCursor();
+}
+
+function toMaterial(clientX,clientY) {
+  const box = field.getBoundingClientRect();
+  const px = (clientX-box.left)/box.width;
+  const py = (clientY-box.top)/box.height;
+  return {x:view.rotated ? py : px, y:view.rotated ? 1-px : py,
+    inside:px>=0 && px<=1 && py>=0 && py<=1};
+}
+
+function describePoint(point) {
+  const x=Math.max(0,Math.min(FIELD_WIDTH-1,Math.floor(point.x*FIELD_WIDTH)));
+  const y=Math.max(0,Math.min(FIELD_HEIGHT-1,Math.floor(point.y*FIELD_HEIGHT)));
+  const i=y*FIELD_WIDTH+x;
+  const amounts=model.fixed.map((channel,c)=>channel[i]+model.mobile[c][i]);
+  const total=amounts[0]+amounts[1]+amounts[2];
+  const names=['indigo','copper','ochre'];
+  const present=names.filter((_,c)=>amounts[c]>total*.18);
+  const colour=total<.05 ? 'Pale paper' : present.join(' and ')+' pigment';
+  return colour+'; '+(model.water[i]>.00001 ? 'wet' : 'dry')+'.';
+}
+
+function stopClock() {
+  if (raf) cancelAnimationFrame(raf);
+  raf = 0; previousTime = 0; accumulator = 0;
+}
+
+function clearStillSteps() {
+  pendingStillSteps=0;
+  field.setAttribute('aria-busy','false');
+}
+
+function requestFrame() {
+  if (!raf && visible) raf = requestAnimationFrame(frame);
+}
+
+function frame(time) {
+  raf = 0;
+  if (!visible) { previousTime = 0; return; }
+  if (held && pendingStillSteps>0) {
+    const started=performance.now();
+    let steps=0;
+    do {
+      model.step(STEP); pendingStillSteps--; dirty=true; steps++;
+    } while (pendingStillSteps>0 && model.isActive() && steps<3 && performance.now()-started<6);
+    if (!model.isActive()) pendingStillSteps=0;
+    if (pendingStillSteps>0) requestFrame();
+    else { clearStillSteps(); draw(); updateStatus(); }
+    return;
+  }
+  if (!held && model.isActive()) {
+    const elapsed = previousTime ? Math.min(.1,(time-previousTime)/1000) : STEP;
+    accumulator += elapsed;
+    let steps = 0;
+    const started = performance.now();
+    // Preserve fixed material steps, while allowing material time to slow when
+    // the sheet is expensive. A step is indivisible; check between steps.
+    while (accumulator >= STEP && steps < 3 &&
+           (steps === 0 || performance.now()-started < 8)) {
+      model.step(STEP);
+      accumulator -= STEP;
+      steps++;
+      dirty = true;
+    }
+    previousTime = time;
+    accumulator = Math.min(accumulator,STEP);
+  } else { previousTime = 0; accumulator = 0; }
+  if (dirty) draw();
+  if (!held && model.isActive()) requestFrame();
+  else { previousTime=0; accumulator=0; updateStatus(); }
+}
+
+function wetAt(point, amount, vx, vy) {
+  model.wet(point.x,point.y,BRUSH_RADIUS,amount,vx,vy);
+  dirty = true; changed = true; drying = false;
+}
+
+function waterSegment(from,to,options) {
+  if (options.phase === 'end') {
+    strokeRemainder = 0;
+    // Calculate a bounded response to explicit gestures without blocking the
+    // next input. Paint only its completed still state, not intermediate frames.
+    if (held && model.isActive()) {
+      pendingStillSteps=Math.min(24,pendingStillSteps+12);
+      field.setAttribute('aria-busy','true');
+    }
+    requestFrame(); updateStatus();
+    return;
+  }
+  if (options.phase === 'start') {
+    strokeRemainder = 0;
+    wetAt(to,FIRST_WATER,0,0);
+  } else {
+    const dx=(to.x-from.x)*aspect, dy=to.y-from.y;
+    const distance=Math.hypot(dx,dy);
+    if (distance>0) {
+      const vx=dx/distance*HAND_IMPULSE, vy=dy/distance*HAND_IMPULSE;
+      let along=STROKE_SPACING-strokeRemainder;
+      for (;along<=distance;along+=STROKE_SPACING) {
+        const t=along/distance;
+        wetAt({x:from.x+(to.x-from.x)*t,y:from.y+(to.y-from.y)*t},STROKE_WATER,vx,vy);
+      }
+      strokeRemainder=(strokeRemainder+distance)%STROKE_SPACING;
+    }
+  }
+  updateStatus();
+  requestFrame();
+}
+
+function setHeld(value) {
+  held=Boolean(value);
+  clearStillSteps();
+  if (held) { stopClock(); draw(); }
+  else if (model.isActive()) requestFrame();
+  updateStatus();
+  if (controls) controls.sync();
+}
+
+function setReducedMotion(value) {
+  const entering=Boolean(value) && !reduced;
+  reduced=Boolean(value);
+  if (entering || (reduced && controls===null)) setHeld(true);
+  // Leaving the OS preference does not revoke a viewer's decision to hold.
+  updateStatus();
+}
+
+function setVisible(value) {
+  visible=Boolean(value);
+  if (!visible) stopClock();
+  else if ((!held && model.isActive()) || pendingStillSteps>0) requestFrame();
+}
+
+function drySheet() {
+  const active=model.isActive();
+  if (!active) { updateStatus(); return; }
+  clearStillSteps();
+  model.dry(held);
+  drying=!held;
+  dirty=true;
+  if (held) draw(); else requestFrame();
+  updateStatus();
+}
+
+function newSheet() {
+  stopClock();
+  clearStillSteps();
+  model.reset(MATERIAL_SEED);
+  dirty=true; changed=false; drying=false; strokeRemainder=0;
+  cursorState.visible=false;
+  draw(); drawCursor(); updateStatus();
+}
+
+async function savePrint() {
+  // Keep the last presented print, even while a still response is calculating.
+  // Saving never advances the water. This separate canvas owns the snapshot
+  // while the viewer continues working and the browser encodes the PNG.
+  const print=document.createElement('canvas');
+  print.width=1536; print.height=1024;
+  paintPrint(print.getContext('2d',{alpha:false}),print.width,print.height,false);
+  const blob=await new Promise(resolve=>print.toBlob(resolve,'image/png'));
+  if (!blob) throw new Error('The browser could not make this print. Please try again.');
+  if (downloadURL) URL.revokeObjectURL(downloadURL);
+  downloadURL=URL.createObjectURL(blob);
+  const link=document.createElement('a');
+  link.href=downloadURL;
+  printNumber=(printNumber%999)+1;
+  link.download='autoart-0041-second-shore-'+String(printNumber).padStart(3,'0')+'.png';
+  link.hidden=true;
+  document.body.append(link); link.click(); link.remove();
+  announce('A PNG of the visible print is ready.');
+}
+
+resize();
+controls=wireInteraction({
+  field,
+  buttons:{hold:document.getElementById('hold'),dry:document.getElementById('dry'),
+    newSheet:document.getElementById('new'),save:document.getElementById('save')},
+  positionStatus:document.getElementById('position-status'),
+  toMaterial, waterSegment, describePoint,
+  setCursor(value) { cursorState={...value}; drawCursor(); },
+  getState:()=>({held,reduced}),
+  setHeld,setReducedMotion,setVisible,dry:drySheet,newSheet,save:savePrint,
+  onError() { announce('This print could not be saved. Please try again.'); }
+});
+controls.sync();
+const instructions=document.getElementById('instructions');
+instructions.addEventListener('keydown',event=>{
+  if (event.key==='Escape' && instructions.open && !event.altKey && !event.ctrlKey && !event.metaKey) {
+    event.preventDefault();
+    instructions.open=false;
+    instructions.querySelector('summary').focus();
+  }
+});
+field.addEventListener('pointerdown',()=>{ instructions.open=false; });
+const resizeObserver=new ResizeObserver(resize);
+resizeObserver.observe(stage);
+window.addEventListener('pagehide',()=>{
+  controls.cancel('pagehide');
+  stopClock();
+  if (downloadURL) { URL.revokeObjectURL(downloadURL); downloadURL=null; }
+});
+window.addEventListener('pageshow',()=>{
+  visible=!document.hidden;
+  if (visible && ((!held && model.isActive()) || pendingStillSteps>0)) requestFrame();
+});
+
+})();
+</script>
+</body>
+</html>
