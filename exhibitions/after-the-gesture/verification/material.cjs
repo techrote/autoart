@@ -203,7 +203,8 @@ module.exports = [
       soilConservation(s, check, 'scored storm');
       check(s.erodedMass > unscored.erodedMass, 'a scored section produces a different erosion history',
         { unscored: unscored.erodedMass, scored: s.erodedMass });
-      check(s.surface.some((h, i) => Math.abs(h - unscored.surface[i]) > .001), 'the score changes the resulting geography');
+      check(s.surface.some((h, i) => Math.abs(h - unscored.surface[i]) > 2), 'a wet scored cap changes geography by a visible material depth',
+        { minDifference: Math.min(...s.surface.map((h, i) => h - unscored.surface[i])), maxDifference: Math.max(...s.surface.map((h, i) => h - unscored.surface[i])) });
       check(s.surface.some((h, i) => h < opening.surface[i] - .01), 'weather removes exposed material');
       check(s.surface.some((h, i) => h > opening.surface[i] + .01), 'the removed material creates a deposit elsewhere');
       await snapshot('sediment-scored-aftermath');
@@ -218,6 +219,10 @@ module.exports = [
       check((await inspect(page)).rainX < movedRain, 'left bracket moves rain left');
       await page.keyboard.press(']');
       check(close((await inspect(page)).rainX, movedRain), 'right bracket returns the rain placement');
+      // The later critical image asks what continued weather does to the scored shoulder.
+      await page.mouse.click(currentBox.x + geom.x + geom.w * opening.rainX, currentBox.y + geom.y + geom.h * .07);
+      check(close((await inspect(page)).rainX, opening.rainX), 'rain can return to the previously weakened shoulder');
+      await page.locator('#work').focus();
       await page.keyboard.press('R');
       await page.keyboard.press('R');
       s = await inspect(page);
