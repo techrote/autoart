@@ -42,13 +42,17 @@ function step(){ticks++;phase+=DT;
   if(water[x]<.002&&storm===0){water[x]=0;let remaining=0;for(let c=0;c<C;c++)remaining+=sediment[c][x];deposit(x,remaining);}
   waterTotal+=water[x];for(let c=0;c<C;c++)sedTotal+=sediment[c][x];
  }
- // Wet weaknesses can slump a small amount downhill after transport is complete.
- // Delaying this phase avoids depositing mineral that an earlier flux still owns.
+ // Water can reach a scored plane just beneath the exposed cap. A deep dry
+ // incision waits; a shallow wet one reduces that layer's angle of repose.
+ // Slump runs only after advection, preserving ownership of every mineral.
  for(let x=1;x<W-1;x++){
   if(water[x]<=.015)continue;
-  const z=Math.max(0,Math.ceil(surface[x]-1e-9)-1),weak=weakness[z*W+x];
-  const to=surface[x-1]<surface[x+1]?x-1:x+1,difference=surface[x]-surface[to];
-  if(weak>.12&&difference>1.1){const previous=sediment.map(a=>a[x]);erode(x,Math.min(.16,(difference-1.1)*.12*weak));let carried=0;for(let c=0;c<C;c++){const m=sediment[c][x]-previous[c];sediment[c][x]-=m;sediment[c][to]+=m;carried+=m;}deposit(to,carried);}
+  const z=Math.max(0,Math.ceil(surface[x]-1e-9)-1);
+  let cut=0;
+  for(let depth=0;depth<6&&z-depth>=9;depth++)cut=Math.max(cut,weakness[(z-depth)*W+x]*Math.exp(-depth*.14));
+  if(cut<=.12)continue;
+  const to=surface[x-1]<surface[x+1]?x-1:x+1,difference=surface[x]-surface[to],repose=.04+1.15*(1-cut)*(1-cut);
+  if(difference>repose){const previous=sediment.map(a=>a[x]);erode(x,Math.min(.20,(difference-repose)*.20*cut));let carried=0;for(let c=0;c<C;c++){const m=sediment[c][x]-previous[c];sediment[c][x]-=m;sediment[c][to]+=m;carried+=m;}deposit(to,carried);}
  }
  sedTotal=0;for(let x=0;x<W;x++)for(let c=0;c<C;c++)sedTotal+=sediment[c][x];
  if(storm===0&&waterTotal<.005&&sedTotal<.0001){running=false;announce('After storm '+storms+'. The removed layers are still here, lower down.');}
@@ -61,10 +65,11 @@ function colourField(){const p=pixels.data;for(let y=0;y<H;y++)for(let x=0;x<W;x
 function draw(){if(fieldDirty)colourField();ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle='#ddd9ce';ctx.fillRect(0,0,width,height);const margin=width<600?6:20;box={x:margin,y:24,w:width-margin*2,h:height-50};ctx.drawImage(field,box.x,box.y,box.w,box.h);
  const sx=box.w/(W-1),sy=box.h/H,toY=h=>box.y+box.h-h*sy;
  ctx.save();ctx.beginPath();ctx.rect(box.x,box.y,box.w,box.h);ctx.clip();
- // Every coloured cell below is material; the hairline above is the former surface.
- ctx.strokeStyle='#72534565';ctx.lineWidth=.8;ctx.setLineDash([3,5]);ctx.beginPath();for(let x=0;x<W;x++){let y=toY(original[x]);if(x===0)ctx.moveTo(box.x+x*sx,y);else ctx.lineTo(box.x+x*sx,y);}ctx.stroke();ctx.setLineDash([]);
  ctx.beginPath();for(let x=0;x<W;x++){const y=toY(surface[x]+Math.min(45,water[x]));if(x===0)ctx.moveTo(box.x,y);else ctx.lineTo(box.x+x*sx,y);}for(let x=W-1;x>=0;x--)ctx.lineTo(box.x+x*sx,toY(surface[x]));ctx.closePath();ctx.fillStyle='rgba(39,104,118,.49)';ctx.fill();ctx.strokeStyle='rgba(206,232,222,.75)';ctx.lineWidth=.7;ctx.beginPath();for(let x=0;x<W;x++){const y=toY(surface[x]+Math.min(45,water[x]));if(x===0)ctx.moveTo(box.x,y);else ctx.lineTo(box.x+x*sx,y);}ctx.stroke();
  ctx.strokeStyle='#57463b';ctx.lineWidth=1.1;ctx.beginPath();for(let x=0;x<W;x++){let y=toY(surface[x]);if(x===0)ctx.moveTo(box.x,y);else ctx.lineTo(box.x+x*sx,y);}ctx.stroke();
+ // The former surface stays legible above water and fresh deposits.
+ // Its position is exact; no displacement is exaggerated for the picture.
+ if(storms>0){ctx.save();ctx.strokeStyle='#805644';ctx.lineWidth=1.35;ctx.lineCap='round';ctx.setLineDash([1.5,4.5]);ctx.beginPath();for(let x=0;x<W;x++){const y=toY(original[x]);if(x===0)ctx.moveTo(box.x,y);else ctx.lineTo(box.x+x*sx,y);}ctx.stroke();ctx.restore();}
  if(storm>0){ctx.strokeStyle='#577f8380';ctx.lineWidth=.8;for(let k=0;k<45;k++){const x=clamp(rainX+((hash(k,9)-.5)*.1))*box.w+box.x,ix=clamp(Math.round((x-box.x)/sx),0,W-1),fall=((phase*.9+hash(k,3))%1),top=box.y+9,bottom=toY(surface[ix]+water[ix])-4,y=top+fall*Math.max(0,bottom-top);ctx.beginPath();ctx.moveTo(x-2,y-5);ctx.lineTo(x+1,y+3);ctx.stroke();}}
  ctx.restore();
  const rx=box.x+rainX*box.w;ctx.strokeStyle='#4a7174';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(rx-17,box.y-9);ctx.lineTo(rx+17,box.y-9);ctx.moveTo(rx,box.y-14);ctx.lineTo(rx,box.y-4);ctx.stroke();ctx.fillStyle='#557071';ctx.font='10px ui-monospace,monospace';ctx.textAlign='center';ctx.fillText('RAIN',rx,box.y-18);ctx.textAlign='left';
