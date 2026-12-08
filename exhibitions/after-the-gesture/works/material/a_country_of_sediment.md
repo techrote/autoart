@@ -63,7 +63,11 @@ Both comparisons use an unscored baseline of 60.2747 units. Cumulative erosion i
 
 In eight storms of the revised exact source (5,440 steps), all 773 scored cells remained recorded, inspected values remained finite and nonnegative, and maximum observed mineral error was about 4.4 × 10^-11 units. The largest surface change after the eighth storm was about 14.12 cells lower and 3.37 higher. An intermediate draft incorrectly mixed local deposition with pending transport; moving the slump phase after transport removed the measured approximately 10^-6-unit discrepancy. That uncommitted draft was rejected before delivery.
 
-These are numerical and lifecycle-state checks, not visual or browser qualification. Actual direct-file execution, screenshots, narrow layout, all controls and browser resource behavior remain pending at this checkpoint after the shared execution host went offline. The source was checkpointed on an isolated specialist branch so this work could continue without changing the serial programme.
+These are numerical and lifecycle-state checks, not visual or browser qualification. The parent subsequently ran an actual direct-file Chromium/Firefox opening survey at [workflow run 48188422909](https://github.com/techrote/autoart/actions/runs/48188422909), frozen exhibition source 963e8df9d7bd07aa78db192fb97f7ce1ff7fd9ae. This survey preceded the local-slump revision. Page-error, external-request and 280-pixel overflow checks passed.
+
+The specialist independently viewed the desktop and mobile opening images, and the living direction's Dividing Ridge as a contrast. The horizontal cut's broad pale sky was retained provisionally: the quiet reference field distinguishes it from that work's dense plan-view drainage. The taller mobile section gives the descending exposed strata a different, convincing emphasis. Whether the restrained erosion makes a compelling altered image still requires actual scored-aftermath and later-weather screenshots. No such visual pass is claimed at this checkpoint.
+
+The browser replay tests an unscored baseline and a newly restored scored section, then compares erosion and changed geography. It also exercises rain relocation, native controls/help, held and moving storms, exact resize preservation and explicit reset. The current revised source awaits that functional browser pass.
 
 ## Deliberate limits
 
