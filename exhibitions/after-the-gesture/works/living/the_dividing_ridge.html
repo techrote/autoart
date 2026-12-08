@@ -89,7 +89,7 @@ function makeRidge(){
     for(const a of archive)if(a>0)scarCount++;
     return{width:W,height:H,cells:N,edits,changed,routeHash:h>>>0,catchments:totals.slice(),rain:N,discharge:totals.reduce((a,b)=>a+b,0),scarCount,minHeight:min,maxHeight:max,finite,acyclic:strict};
   }
-  reset();return{W,H,N,height,filled,parent,basin,flux,archive,mouths,dx,dy,hash,point,reset,edit,inspect};
+  reset();return{W,H,N,height,filled,parent,basin,flux,archive,mouths,dx,dy,hash,point,reset,edit,totals:()=>totals.slice(),inspect};
 }
 // RIDGE_MODEL_END
 const model=makeRidge(),canvas=document.getElementById('land'),ctx=canvas.getContext('2d',{alpha:false}),status=document.getElementById('status');
@@ -156,7 +156,7 @@ function render(g,w,h,mark=true){
     const x=e.x+hand.x*e.w,y=e.y+hand.y*e.h;g.strokeStyle='#f5edc9';g.lineWidth=1.2;g.beginPath();g.moveTo(x-8,y);g.lineTo(x-3,y);g.moveTo(x+3,y);g.lineTo(x+8,y);g.moveTo(x,y-8);g.lineTo(x,y-3);g.moveTo(x,y+3);g.lineTo(x,y+8);g.stroke();
   }
   g.restore();
-  const shares=model.inspect().catchments,labels=['WEST','SOUTH','EAST'];let x=e.x;
+  const shares=model.totals(),labels=['WEST','SOUTH','EAST'];let x=e.x;
   const by=e.y+e.h+25,bh=Math.max(3,Math.min(8,h*.01));
   for(let k=0;k<3;k++){
     const width=e.w*shares[k]/model.N;g.fillStyle=colours[k];g.fillRect(x,by,width-1,bh);x+=width;
