@@ -45,9 +45,13 @@ One animation frame chain runs only when a redraw or the short reveal needs it. 
 
 ## Validation record
 
-The exact initial authored inline script passed a V8 syntax compile on 8 December 2026. Browser qualification, screenshots, pointer/touch behavior, actual offline navigation and visual review remain pending at this source checkpoint. A local browser wrapper lacked its actual Chromium executable; a second located Chromium was rejected before page execution by the host's socket restriction, after which the shared host went offline. These are environment observations, not passes for the artwork.
+The exact authored inline script passed a V8 syntax compile on 8 December 2026. Initial local browser attempts stopped before page execution because of missing binaries and host restrictions. Those environment failures were never counted as artwork passes.
 
-The file was then checkpointed directly into the isolated specialist branch. Later qualification and curatorial revisions should replace this provisional validation section with their actual evidence.
+The parent then ran an actual direct-file Chromium/Firefox survey at [workflow run 48188422909](https://github.com/techrote/autoart/actions/runs/48188422909), frozen exhibition source 963e8df9d7bd07aa78db192fb97f7ce1ff7fd9ae. Its page-error, external-request and 280-pixel overflow checks passed. The specialist independently viewed this work's Chromium desktop and Firefox mobile opening images.
+
+That visual review rejected the mobile result despite the automated pass. In Firefox's narrow flex layout, the canvas resolved at its intrinsic height and displayed a miniature plate, overlapping labels and excessive unused stage. The source and receiving paper were therefore not credible usable surfaces. The canvas now fills the relative stage absolutely, and a ResizeObserver follows the final stage size without rebuilding material. Read-only geometry and a real-browser replay assertion require adequate plate width and distinct source/paper space.
+
+The desktop composition was retained: source, receiving paper and four empty archive positions establish transfer before any explanation. The responsive revision and full pressure/lift/edition/hold/resize/reset replay still await the next actual browser pass at this checkpoint. The exhibition replay also exercises native help and pointer selection of a retained proof.
 
 ## Deliberate limits
 
