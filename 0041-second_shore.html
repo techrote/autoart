@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#e2ded0">
 <title>Second Shore — AUTOART 0041</title>
 <style>
-  :root { color-scheme: light; --ink:#243d43; --muted:#65716d; --paper:#eee6ce; --edge:#bdb9a8; }
+  :root { color-scheme: light; --ink:#243d43; --muted:#52635b; --paper:#eee6ce; --edge:#bdb9a8; }
   * { box-sizing: border-box; }
   html, body { margin:0; min-width:280px; min-height:100%; background:#e2ded0; color:var(--ink); }
   body { font-family:Georgia, 'Times New Roman', serif; }
@@ -14,7 +14,7 @@
   header { display:flex; align-items:baseline; gap:22px; padding:20px 30px 15px; }
   h1 { margin:0; font-size:clamp(26px,2.6vw,36px); font-weight:normal; line-height:1.1; letter-spacing:-.04em; }
   .opening { margin:0; color:var(--muted); font-size:14px; font-style:italic; line-height:1.45; }
-  .serial { margin-left:auto; white-space:nowrap; color:#6a756e; font:10px/1.6 ui-monospace,monospace; letter-spacing:.16em; }
+  .serial { margin-left:auto; white-space:nowrap; color:var(--muted); font:10px/1.6 ui-monospace,monospace; letter-spacing:.16em; }
   #stage { min-height:0; min-width:0; margin:0 22px; display:flex; align-items:center; justify-content:center; }
   #sheet { position:relative; flex:none; box-shadow:0 1px 2px #494e3d24,0 9px 30px #494e3d0c; }
   #field { display:block; touch-action:none; cursor:crosshair; outline:none; }
@@ -22,7 +22,7 @@
   #cursor { position:absolute; inset:0; pointer-events:none; }
   footer { padding:15px 30px 19px; display:flex; gap:12px 24px; flex-wrap:wrap; align-items:center; }
   .reading { flex:1 1 200px; min-width:0; }
-  #status { margin:0; font:italic 14px/1.5 Georgia,serif; color:#53665f; }
+  #status { margin:0; min-height:3em; font:italic 14px/1.5 Georgia,serif; color:#53665f; }
   .actions { display:flex; flex-wrap:wrap; align-items:center; gap:7px; }
   button, summary { color:var(--ink); font:12px/1.3 ui-sans-serif,system-ui,sans-serif; }
   button { min-height:40px; padding:9px 13px; background:#eeebe1; border:1px solid #bfc3b3; border-radius:3px; cursor:pointer; }
@@ -68,7 +68,7 @@
 <main>
   <header>
     <h1>Second Shore</h1>
-    <p class="opening">Bring a little water to the printed shore.</p>
+    <p class="opening">Follow a coloured edge with a little water.</p>
     <div class="serial">AUTOART / 0041</div>
   </header>
   <section id="stage" aria-label="The print">
@@ -79,7 +79,7 @@
     </div>
   </section>
   <footer>
-    <div class="reading"><p id="status" role="status" aria-live="polite" aria-atomic="true">Dry paper. An unfinished shore.</p></div>
+    <div class="reading"><p id="status" role="status" aria-live="polite" aria-atomic="true">Dry paper. The first shore.</p></div>
     <div class="actions" aria-label="Print actions">
       <button type="button" id="hold" data-held="false" aria-keyshortcuts="H"><span data-label>Hold</span></button>
       <button type="button" id="dry" aria-keyshortcuts="D">Dry the sheet</button>
@@ -89,7 +89,7 @@
     <details id="instructions">
       <summary aria-label="How to touch the print">How to touch</summary>
       <div class="help" id="interaction-hint" tabindex="0" role="region" aria-label="Instructions">
-        <p>Drag a little water through the colour. It loosens pigment already in the paper, carrying it into pools and drying edges. Later gestures meet the shore you have changed.</p>
+        <p>Drag a little water through the colour. It loosens some pigment already in the paper, carrying it into pools and drying edges. Older marks remain in the fibres. Later gestures meet the shore you have changed.</p>
         <p>Focus the print and use <kbd>←</kbd> <kbd>↑</kbd> <kbd>↓</kbd> <kbd>→</kbd> to move your hand. <kbd>Space</kbd> or <kbd>Enter</kbd> adds water. Hold <kbd>Space</kbd> while moving to wet a passage, or <kbd>Shift</kbd> for a larger step.</p>
         <p><kbd>H</kbd> pauses or resumes automatic flow. Completed gestures still change a held print. <kbd>D</kbd> dries the sheet. <kbd>N</kbd> begins with fresh paper. <kbd>S</kbd> keeps the visible print as a PNG without the controls.</p>
         <p>Reduced motion begins held. Your gestures still alter the print in still steps; let it flow only when you choose.</p>
@@ -183,12 +183,7 @@ function seedPaper({ width, height, seed = 417 } = {}) {
       }
     }
   }
-  cut([
-    [-0.10, 0.94, 0.130], [0.08, 0.86, 0.115], [0.24, 0.68, 0.113],
-    [0.38, 0.71, 0.067], [0.49, 0.57, 0.076], [0.56, 0.39, 0.098],
-    [0.69, 0.44, 0.087], [0.82, 0.29, 0.080], [0.96, 0.18, 0.091],
-    [1.10, 0.12, 0.102]
-  ]);
+  cut([[1.11, 0.12, 0.187], [0.96, 0.22, 0.171], [0.81, 0.31, 0.145], [0.71, 0.36, 0.128], [0.63, 0.48, 0.089], [0.53, 0.55, 0.047], [0.43, 0.6, 0.009], [0.38, 0.63, 0.001]]);
   const mainDistance = channel.slice();
   const creekPaths = [];
   // A small shared cost surface guides the fine creeks. Every mark
@@ -238,10 +233,10 @@ function seedPaper({ width, height, seed = 417 } = {}) {
     const d = mainDistance[si];
     dryCell[i] = d > -0.002 ? 1 : 0;
     terrain[i] = 0.30 + Math.exp((noise(u * 11,v * 13,482) * 0.64 + noise(u * 29,v * 31,921) * 0.36) * 6.0);
-    const east = Math.pow((u - 0.790) * aspect / 0.340,2) + Math.pow((v - 0.650) / 0.230,2);
-    const west = Math.pow((u - 0.265) * aspect / 0.215,2) + Math.pow((v - 0.475) / 0.150,2);
-    const north = Math.pow((u - 0.742) * aspect / 0.125,2) + Math.pow((v - 0.120) / 0.160,2);
-    const south = Math.pow((u - 0.100) * aspect / 0.130,2) + Math.pow((v - 0.980) / 0.120,2);
+    const east = Math.pow((u - 0.41) * aspect / 0.345,2) + Math.pow((v - 0.74) / 0.2,2);
+    const west = Math.pow((u - 0.355) * aspect / 0.22,2) + Math.pow((v - 0.41) / 0.165,2);
+    const north = Math.pow((u - 0.677) * aspect / 0.15,2) + Math.pow((v - 0.086) / 0.105,2);
+    const south = Math.pow((u - 0.86) * aspect / 0.18,2) + Math.pow((v - 0.57) / 0.145,2);
     const catchment = Math.max(1 - smooth(0.70,1.0,east),0.55 * (1 - smooth(0.70,1.0,west)),0.60 * (1 - smooth(0.65,1.0,north)),0.45 * (1 - smooth(0.70,1.0,south)));
     flux[i] = dryCell[i] ? catchment * (0.45 + noise(u * 29,v * 31,619) * 0.55) : 0;
     if (!dryCell[i]) { level[i] = 0; heapPush(i); }
@@ -290,13 +285,9 @@ function seedPaper({ width, height, seed = 417 } = {}) {
       cut(points,creeks,0.025); creekPaths.push(points);
     }
   }
-  // Three unequal islands interrupt the big diagonal. Their outlines are
+  // Three unequal islands interrupt the broad water. Their outlines are
   // shaped rather than punched out as clean ellipses.
-  const islands = [
-    { x:0.236, y:0.688, rx:0.081, ry:0.038, angle:-0.67, phase:1.2 },
-    { x:0.571, y:0.400, rx:0.059, ry:0.032, angle:0.36, phase:3.7 },
-    { x:0.853, y:0.262, rx:0.042, ry:0.022, angle:-0.48, phase:2.4 }
-  ];
+  const islands = [{"x": 0.852, "y": 0.286, "rx": 0.087, "ry": 0.039, "angle": -0.46, "phase": 1.2}, {"x": 0.672, "y": 0.431, "rx": 0.063, "ry": 0.028, "angle": -0.88, "phase": 3.7}, {"x": 0.543, "y": 0.538, "rx": 0.026, "ry": 0.012, "angle": -0.48, "phase": 2.4}];
   for (const island of islands) {
     const cx = island.x * aspect, cy = island.y;
     const cs = Math.cos(island.angle), sn = Math.sin(island.angle);
@@ -316,11 +307,11 @@ function seedPaper({ width, height, seed = 417 } = {}) {
     }
   }
   // A former reach stays on the dry sheet as a broken copper/blue echo.
-  cut([[0.40,0.44,0.004],[0.36,0.40,0.008],[0.33,0.33,0.009],[0.37,0.28,0.006],[0.43,0.30,0.003],[0.44,0.35,0.001]], oldWater, 0.032);
-  cut([[0.065,0.865,0.001],[0.125,0.810,0.003],[0.18,0.757,0.004],[0.205,0.745,0.001]], shoalMarks, 0.018);
-  cut([[0.22,0.755,0.001],[0.27,0.755,0.002],[0.31,0.734,0.001]], shoalMarks, 0.018);
-  cut([[0.47,0.60,0.001],[0.50,0.52,0.003],[0.523,0.45,0.001]], shoalMarks, 0.018);
-  cut([[0.90,0.205,0.001],[0.97,0.17,0.002],[1.05,0.14,0.001]], shoalMarks, 0.018);
+  cut([[0.35, 0.26, 0.003], [0.4, 0.23, 0.006], [0.45, 0.27, 0.008], [0.44, 0.34, 0.005], [0.4, 0.36, 0.001]], oldWater, 0.032);
+  cut([[0.982, 0.236, 0.001], [0.92, 0.286, 0.003], [0.89, 0.329, 0.001]], shoalMarks, 0.018);
+  cut([[0.74, 0.334, 0.001], [0.7, 0.394, 0.002], [0.676, 0.46, 0.001]], shoalMarks, 0.018);
+  cut([[0.58, 0.514, 0.001], [0.55, 0.556, 0.002], [0.52, 0.578, 0.001]], shoalMarks, 0.018);
+
 
   // Short connected engraving strokes run out of the channel shoulders.
   // Their fan directions answer the watercourse; they are not a global noise.
@@ -345,7 +336,7 @@ function seedPaper({ width, height, seed = 417 } = {}) {
     const path = creekPaths[k];
     for (let j = 2; j < path.length - 1; j += 2) {
       const a = path[j], b = path[j + 1];
-      if (a[0] < 0.60 || a[1] < 0.47 || hash(k,j) < 0.27) continue;
+      if (a[0] > 0.65 || a[1] < 0.48 || hash(k,j) < 0.27) continue;
       const angle = Math.atan2(b[1] - a[1],(b[0] - a[0]) * aspect);
       const direction = angle + (hash(k,j + 71) > 0.5 ? -1 : 1) * 1.14;
       const reach = 0.011 + hash(k,j + 19) * 0.026;
@@ -381,14 +372,14 @@ function seedPaper({ width, height, seed = 417 } = {}) {
     const inkAmount = 1.04 + (grain - 0.5) * 0.25 + wash * 0.20 + edgeInk * 0.12;
     let indigo = mainShape * inkAmount + (1 - mainShape) * creekShape * inkAmount * (u < 0.45 ? 0.60 : 0.85);
     // The shallow silt band interrupts blue density without erasing the channel.
-    const shoal = Math.exp(-Math.pow((u - 0.30) / 0.11, 2) - Math.pow((v - 0.72) / 0.11, 2));
+    const shoal = Math.exp(-Math.pow((u - 0.57) / 0.1,2) - Math.pow((v - 0.54) / 0.1,2));
     indigo *= 1 - shoal * 0.32;
     indigo += bank * 0.025 * grain;
     let copper = bank * (0.12 + 0.60 * deposit) + tideLine * 0.09;
     let ochre = spread * 0.032 + bank * (0.34 + 0.26 * grain) + tideLine * 0.18;
     // The warm plate is concentrated in one irregular tidal flat, rather than
     // tracing every creek with the same shaded contour.
-    const mx = (u - 0.790) * aspect, my = v - 0.660;
+    const mx = (u - 0.41) * aspect, my = v - 0.73;
     const mu = (mx * 0.88 + my * 0.475) / 0.325;
     const mv = (-mx * 0.475 + my * 0.88) / 0.180;
     const ma = Math.atan2(mv,mu);
@@ -1264,8 +1255,12 @@ materialCanvas.width = FIELD_WIDTH;
 materialCanvas.height = FIELD_HEIGHT;
 const materialContext = materialCanvas.getContext('2d', {alpha:false});
 const materialImage = materialContext.createImageData(FIELD_WIDTH, FIELD_HEIGHT);
+// Fresh always returns to this one authored sheet. The model copies and
+// validates these private seed fields; it never writes to the cached paper.
+const authoredPaper = seedPaper({width:FIELD_WIDTH, height:FIELD_HEIGHT,
+  seed:MATERIAL_SEED});
 const model = createShoreModel({width:FIELD_WIDTH, height:FIELD_HEIGHT,
-  seed:MATERIAL_SEED, seedPaper});
+  seed:MATERIAL_SEED, seedPaper:()=>authoredPaper});
 const aspect = FIELD_WIDTH / FIELD_HEIGHT;
 const motionQuery = matchMedia('(prefers-reduced-motion: reduce)');
 let reduced = motionQuery.matches;
@@ -1308,8 +1303,8 @@ function announce(text) {
 
 function updateStatus() {
   const active = model.isActive();
-  if (!active) announce(changed ? 'The water has gone. This shore remains.' : 'Dry paper. An unfinished shore.');
-  else if (held) announce(reduced ? 'Held still. Each touch leaves a new shore.' : 'Water held. The sheet keeps its place.');
+  if (!active) announce(changed ? 'The water has gone. This shore remains.' : 'Dry paper. The first shore.');
+  else if (held) announce(reduced ? 'Flow is held. Your gestures can still move colour.' : 'Water held. The sheet keeps its place.');
   else if (drying) announce('The water is receding into the paper.');
   else announce('Colour is travelling. Give it a little time.');
 }
@@ -1402,7 +1397,7 @@ function drawCursor() {
 
 function resize() {
   const box = stage.getBoundingClientRect();
-  const rotated = box.width < box.height*.9;
+  const rotated = box.width < box.height;
   const displayAspect = rotated ? 1/aspect : aspect;
   const width = Math.max(1,Math.floor(Math.min(box.width,box.height*displayAspect)));
   const height = Math.max(1,Math.floor(width/displayAspect));
@@ -1473,14 +1468,18 @@ function frame(time) {
     const elapsed = previousTime ? Math.min(.1,(time-previousTime)/1000) : STEP;
     accumulator += elapsed;
     let steps = 0;
-    while (accumulator >= STEP && steps < 3) {
+    const started = performance.now();
+    // Preserve fixed material steps, while allowing material time to slow when
+    // the sheet is expensive. A step is indivisible; check between steps.
+    while (accumulator >= STEP && steps < 3 &&
+           (steps === 0 || performance.now()-started < 8)) {
       model.step(STEP);
       accumulator -= STEP;
       steps++;
       dirty = true;
     }
     previousTime = time;
-    if (steps === 3) accumulator = Math.min(accumulator,STEP);
+    accumulator = Math.min(accumulator,STEP);
   } else { previousTime = 0; accumulator = 0; }
   if (dirty) draw();
   if (!held && model.isActive()) requestFrame();
@@ -1597,7 +1596,7 @@ controls=wireInteraction({
   setCursor(value) { cursorState={...value}; drawCursor(); },
   getState:()=>({held,reduced}),
   setHeld,setReducedMotion,setVisible,dry:drySheet,newSheet,save:savePrint,
-  onError(error) { announce(error.message || 'This print could not be saved. Please try again.'); }
+  onError() { announce('This print could not be saved. Please try again.'); }
 });
 controls.sync();
 const instructions=document.getElementById('instructions');
