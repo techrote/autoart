@@ -210,10 +210,10 @@ module.exports=[
       await reducedMotion(page,check);
 
       await nativeButton(page,'#cut','Space',check,s=>s.mode==='cut'&&s.edits===0,'native Space selects Cut without making terrain');
-      await drag(page,'#land','ridge',[.20,.93],[.35,.75]);
+      await drag(page,'#land','ridge',[.85,.98],[.61,.75]);
       s=await read(page);
       check(s.edits===1&&s.routeHash!==initial.routeHash,'real cut changes drainage connectivity',s);
-      check(s.catchments[0]>initial.catchments[0]+1200&&s.catchments[1]<initial.catchments[1]-1200,'a low divide transfers a substantial upstream catchment',{before:initial.catchments,after:s.catchments});
+      check(s.catchments[2]>initial.catchments[2]+1500&&s.catchments[1]<initial.catchments[1]-1500,'a low divide transfers a substantial upstream catchment',{before:initial.catchments,after:s.catchments});
       check(s.scarCount>0,'abandoned channels are retained',s);
       check(s.acyclic&&s.discharge===10560&&s.finite,'rerouted landscape preserves drainage invariants',s);
       await snapshot('ridge-catchment-captured');
