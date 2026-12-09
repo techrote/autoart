@@ -130,17 +130,50 @@ async function paintSettled(page) {
 }
 
 async function decodeGalleryImages(page) {
-  await page.locator('.plate img').evaluateAll(async images => {
-    if (images.length !== 9) throw new Error('The built gallery must expose nine image plates');
-    await Promise.all(images.map(async image => {
-      if (!image.src.startsWith('data:image/jpeg;base64,')) {
-        throw new Error('A gallery plate is not an embedded capture');
+  const images = page.locator('.plate img');
+  if (await images.count() !== 9) throw new Error('The built gallery must expose nine image plates');
+  const originalScroll = await page.evaluate(() => ({x: window.scrollX, y: window.scrollY}));
+  const deadline = Date.now() + 20000;
+  function remaining() {
+    const milliseconds = deadline - Date.now();
+    if (milliseconds <= 0) throw new Error('Timed out waiting for the gallery captures to decode');
+    return milliseconds;
+  }
+  try {
+    for (let i = 0; i < 9; i++) {
+      const image = images.nth(i);
+      const state = await image.evaluate(element => ({
+        embedded: element.src.startsWith('data:image/jpeg;base64,'),
+        loaded: element.complete && element.naturalWidth > 0 && element.naturalHeight > 0,
+      }));
+      if (!state.embedded) throw new Error('A gallery plate is not an embedded capture');
+      // Scrolling lets the browser start any pending lazy image naturally.
+      // Already loaded images keep the visitor's viewport where it is.
+      if (!state.loaded) {
+        await image.scrollIntoViewIfNeeded({timeout: Math.min(5000, remaining())});
       }
-      await image.decode();
-      if (!image.naturalWidth || !image.naturalHeight) throw new Error('A gallery plate did not decode');
-    }));
-  });
-  await paintSettled(page);
+      await image.evaluate(async (element, timeoutMilliseconds) => {
+        let timeout;
+        try {
+          await Promise.race([
+            element.decode(),
+            new Promise((resolve, reject) => {
+              timeout = setTimeout(() => reject(new Error('A gallery capture did not decode in time')),
+                timeoutMilliseconds);
+            }),
+          ]);
+          if (!element.naturalWidth || !element.naturalHeight) {
+            throw new Error('A gallery plate did not decode');
+          }
+        } finally {
+          clearTimeout(timeout);
+        }
+      }, remaining());
+    }
+  } finally {
+    await page.evaluate(position => window.scrollTo(position.x, position.y), originalScroll);
+    await paintSettled(page);
+  }
 }
 
 async function jpeg(page, target, options = {}) {
@@ -242,9 +275,9 @@ async function reviewCatalogue(browser, root) {
         const score = page.locator('details.score').first();
         await score.locator('summary').click();
         await score.scrollIntoViewIfNeeded();
-        await capture('score-expanded-mobile', 'First native state disclosure, opened with a browser click');
+        await capture('score-expanded-mobile', 'First native second-encounter disclosure, opened with a browser click');
         manifest.images[manifest.images.length - 1].disclosure =
-          await score.getAttribute('aria-label');
+          await score.locator('summary').getAttribute('aria-label');
       }
       if (pageErrors.length) throw new Error('Gallery capture page error: ' + pageErrors.join('\n'));
     } finally {
