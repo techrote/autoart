@@ -105,7 +105,7 @@ Each artwork includes its own control instructions. The following is a compact g
 | A Country of Sediment | On the section: arrows move the tool; Shift moves farther; Enter or Space scores; holding Space with arrows draws. [ / ] move rain; R passes a storm; H holds time. |
 | The Mending Line | On the panel: arrows choose a neighbouring piece; Shift + arrows pulls it; Enter or Space pulls down; M mends; H holds time. |
 | The Unsaid | Tab reaches native word buttons; Enter carries one. H holds word motion. Seal this reading is an ordinary button. |
-| Parallax Commons | 1–6 select a band; left / right adjust its view; K keeps it; N unbinds all. The native slider and buttons are also available. |
+| Parallax Commons | On the print or a band button: 1–6 select a band; left / right adjust its view; K keeps it; N unbinds all. On the native slider, arrows adjust; Tab to Keep this band and press Enter. |
 | Rooms for Leaving | Native door buttons name their destinations; 1–4 cross the currently offered doors. S chooses to stay; H holds the transition. |
 
 Reduced-motion preference starts the animated works held. Choices remain available as still changes. Parallax Commons is already still between gestures.

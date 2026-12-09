@@ -67,3 +67,8 @@ Following this review, the animation button's wording was clarified to **Let wal
 ## Limits
 
 The territories implement a finite allocation fiction, not a model of housing policy. Minimum shares and the thirty-six-room capacity are explicit limits of the work. Area equality is numerical to a small tolerance. The darkest and palest roof planes may be read as convex or concave relief; neither interpretation is prescribed. Session history disappears when the file is closed or reloaded.
+
+
+### Final retained labels
+
+The final source changes the hold controls to **Hold walls / Let walls move** so that stopping motion cannot be confused with giving area back. The exact retained source was replayed in [run 48209009348](https://github.com/techrote/autoart/actions/runs/48209009348): four Chromium/Firefox desktop and mobile functional cases passed 225 checks; one actual-clock motion encounter passed 19 checks; and two curated desktop/mobile encounters passed 16 checks each. The selected gallery plate comes from this final source. These are browser witnesses, separate from the extracted-model stress investigations described above.

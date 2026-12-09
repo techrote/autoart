@@ -1,84 +1,101 @@
 # After the Gesture
 
-**Nine independent HTML artworks. Three artistic directions. One exhibition about a changed future.**
+**AUTOART — INTERACTIVE-EXHIBITION-RENAISSANCE-001**
 
-A room borrows space. A print takes ink. A word leaves a letter. In each work, the visitor encounters an existing composition and changes what can happen next. The remainder is part of the work.
+Nine independent browser artworks in three conversations: living structures, material consequences, and language and passage. Each begins with a legible situation. Your gesture alters what another gesture can do.
 
-This is **INTERACTIVE-EXHIBITION-RENAISSANCE-001**, an independent, noncanonical exhibition alongside the AUTOART serial anthology. The source branch is [`exhibition/interactive-renaissance-001`](https://github.com/techrote/autoart/tree/exhibition/interactive-renaissance-001). The exhibition remains in critical refinement at this checkpoint.
+A room gains space at its neighbours’ expense. A printing plate gives away pigment it cannot give twice. A word enters a public claim and leaves a private sentence incomplete. The exhibition asks you to stay long enough to meet the consequences.
 
-## Enter the exhibition
+![Nine observed states from the finished artworks](evidence/exhibition-overview.jpg)
 
-Open [`exhibition.html`](exhibition.html) in a browser for the **portable exhibition**. That one HTML contains all nine works, their individual downloads and the catalogue's downloadable notes. Each work opens as its own complete document in a new tab.
+These are captured states reached through interaction with the retained sources. Every work opens afresh. The pictured arrangements are particular encounters, not presets or targets.
 
-Open [`index.html`](index.html) when using this complete source directory. Its ordinary links open the same independent artwork files below. A work can be copied into an otherwise empty folder and opened directly; the artwork has inline style, script and locally drawn assets.
+## Open the exhibition
 
-Use **Save HTML** to keep an individual work for a new encounter. Changes last while that artwork remains open. Reloading or its fresh-start control begins again. The three living works also provide an image export of the current composition.
+Download [after-the-gesture.zip](after-the-gesture.zip), extract it, and open **index.html** in a browser. Keep its neighbouring folders together.
 
-Every animated work can be held. Native controls and the instructions inside each work explain pointer, touch and keyboard actions. Reduced-motion preference starts the relevant works held; choices remain available as still changes. Parallax Commons is deliberately still between gestures.
+For a portable edition, use **[exhibition.html](exhibition.html)**. This single HTML contains the catalogue, all nine exact artwork sources, and the exhibition notes, curatorial review and second-encounter guide. Download the file and open it locally; GitHub’s source view does not execute HTML. Keep the portable catalogue open while visiting its artwork tabs. Its **Save HTML** links give you separate files that you can reopen independently.
+
+Each artwork also runs independently when copied out of the exhibition into an otherwise empty folder. It needs no internet connection, account, server, installation, external font or neighbouring asset. A browser is its only runtime.
+
+**Saving an HTML keeps the work for a new encounter. It does not save the current interaction state.** Choices last while the artwork remains open. Reloading or using its explicit fresh-start control begins again. The three living works also offer PNG exports of their current views.
 
 ## The works
 
-| Direction | Work | An action and its consequence |
-|---|---|---|
-| Living systems | [Borrowed Rooms](works/living/borrowed_rooms.html) | Grant space to one room and the rest of the house shares the cost. Division introduces another claim to the same finite floor. |
-| Living systems | [The Dividing Ridge](works/living/the_dividing_ridge.html) | Raise or cut the land and distant catchments change their routes. Old channels remain visible on the map. |
-| Living systems | [The Unfinished Canopy](works/living/the_unfinished_canopy.html) | Move light or prune a connected limb. New growth meets old wood, missing branches and spent opportunities. |
-| Material consequence | [The Plate Remembers](works/material/the_plate_remembers.html) | Rub a plate, then lift a reversed impression. Every proof consumes ink from the source that the next sheet will encounter. |
-| Material consequence | [A Country of Sediment](works/material/a_country_of_sediment.html) | Score a weakness and place the rain. Weather can loosen the marked layer and build another ground from its material. |
-| Material consequence | [The Mending Line](works/material/the_mending_line.html) | Pull an enamel panel until its joints open. Copper keeps the changed relationship and redirects later strain. |
-| Readings and objects | [The Unsaid](works/narrative/the_unsaid.html) | Take words from a private letter to compose a public sentence. The selected order and the remaining holes become two readings. |
-| Readings and objects | [Parallax Commons](works/narrative/parallax_commons.html) | Shift one band of an optical sheet while other unbound bands share the displacement. Keeping a view limits subsequent negotiation. |
-| Readings and objects | [Rooms for Leaving](works/narrative/rooms_for_leaving.html) | Cross into another room and the one left behind becomes carried history. Intact rooms can become unreachable. |
+### Living structures
 
-Each artwork has a matching Markdown note beside it. Those notes describe its artistic priority, relation to the anthology, controls, mechanism, finite resource bounds, observed validation and limits. None is a serial predecessor critique.
-
-## Curatorial decisions
-
-The exhibition requires an action to do more than ornament the pointer. A local decision must have an authored consequence, the opening must be worth disturbing, and a settled remainder must still be worth looking at.
-
-[CURATORIAL_REVIEW.md](CURATORIAL_REVIEW.md) is the parent curator's independent critical record for all nine works. It distinguishes source-model checks, actual browser encounters and image judgment. It also preserves rejected directions and adverse evidence.
-
-The first material wash proposal was rejected as too close to the published Second Shore and became a finite-ink monotype. Later review rejected shallow mobile canvas layouts, transiently vanishing room territories, an insufficiently visible sediment response, and prose that confused a chosen stay with a forced dead end. These were revised before the corresponding works could be retained.
-
-The catalogue's initial small illustrations are explicitly labeled gesture studies. They will be replaced by observed states once the final compositions are selected.
-
-## Team and scope
-
-The supervising **Astra parent** acts as curator, independent critic and integration engineer. Exactly three actual specialist agents developed three works each:
-
-| Specialist | Direction |
+| Work | Action and consequence |
 |---|---|
-| `/root/living` | Living mathematical environments and generative spatial structures |
-| `/root/material` | Pigment, erosion, finite matter, fracture and repair |
-| `/root/narrative` | Interactive narrative, kinetic type and optical objects |
+| [Borrowed Rooms](works/living/borrowed_rooms.html) | Grant one cell more of a shared floor. Every grant moves other walls; dividing a room adds another claimant to the same finite area. |
+| [The Dividing Ridge](works/living/the_dividing_ridge.html) | Cut and raise terrain. Changed heights redirect the catchments; abandoned channels remain visible as a separate archive. |
+| [The Unfinished Canopy](works/living/the_unfinished_canopy.html) | Move the light or remove an outer limb. Old wood stays fixed, pruned descendants leave a faint ghost, and subsequent growth works with the opportunities that remain. |
 
-This owner-requested exhibition is a separate project from the routine one-work publication cycle in the repository's root instructions. It takes no numbered slot and nominates no canonical predecessor.
+### Material consequences
 
-## Anthology preservation
+| Work | Action and consequence |
+|---|---|
+| [The Plate Remembers](works/material/the_plate_remembers.html) | Rub a finite three-pigment plate and lift a proof. Transfer removes pigment from the source. Four impressions form an edition whose later sheets cannot repeat the first. |
+| [A Country of Sediment](works/material/a_country_of_sediment.html) | Score a layered bank and bring a finite spell of rain. Water transports and settles material. The old contour and scar give the altered ground a remembered place. |
+| [The Mending Line](works/material/the_mending_line.html) | Load, tear and mend a suspended sheet. Copper repairs retain displaced rest lengths and cannot break again in this model; the next load encounters a different structure. |
 
-The frozen published source at intake on **8 December 2026** is commit `79f8ce21884125179d5106976edf2714322e5920`, tree `4a1419e6d9ce986d29784c997e31a8faead3e512`.
+### Language and passage
 
-All **144 historical files** are preserved by their exact Git blobs: 48 artworks, 48 companion notes, 46 critique identities, the root README and AGENTS. The numbered frontier remains **0041 — Second Shore**. The separate Carbon Copy edition, draft PR #30, is untouched.
+| Work | Action and consequence |
+|---|---|
+| [The Unsaid](works/narrative/the_unsaid.html) | Select up to nine words from a private letter to form a public poster. Each selection becomes unavailable at its source. Seal an incomplete claim or use the full allowance. |
+| [Parallax Commons](works/narrative/parallax_commons.html) | Adjust six bands between competing voices. Keeping a band fixes its registration; subsequent movement is redistributed among the bands still free. |
+| [Rooms for Leaving](works/narrative/rooms_for_leaving.html) | Cross rooms that fold into carried history when left. Routes disappear, including routes to rooms never entered. Stay while a door remains open, or reach a forced ending. |
 
-Source changes on the delivery branch stay under `exhibitions/after-the-gesture/`. Existing publication workers are unchanged. A separate `qa/interactive-exhibition-001` branch carries a bounded, read-only browser workflow with no schedule or publication action. That workflow is absent from the exhibition delivery branch.
+## Enter again
 
-## Browser evidence at this checkpoint
+The catalogue offers one optional **Another way in** for each work. These invitations explore a consequence; they are not instructions for reproducing a screenshot.
 
-The files have been opened directly from disk in **Chromium 151** and **Firefox 153**, at desktop 1440 × 900 and mobile-sized 390 × 844 viewports, with additional 280-pixel layouts. These are browser viewports and emulated touch encounters, not physical-device certification.
+[ENCOUNTERS.md](ENCOUNTERS.md) collects those invitations, the actual keyboard controls, and three routes that connect works across the exhibition. You can compare the common floor in Borrowed Rooms with the common registration in Parallax Commons, the finite plate with the private letter, or a pruned canopy with an itinerary that cannot retrace its doors.
 
-The first survey passed its opening checks but visual review found and rejected collapsed canvas stages. The first full encounter run exposed further source and witness defects. The revised run [48192529629](https://github.com/techrote/autoart/actions/runs/48192529629), at `bfaddef477111e5abf3830c02bde363b98e3d561`, passed 38 of 40 cases. Its two remaining Firefox checks were a rain-position tolerance smaller than the actual subpixel click difference. The affected rain placement itself was correct.
+There is no required order, winning state or obligation to exhaust a work. An early seal and a voluntary stay are complete decisions.
 
-The next qualification includes the corrected narrow print layout, literal one-file-directory execution, complete portable-file downloads, a comparative Ridge study, and a separate real-time review of temporal composition. No result is inferred before that encounter has run.
+## Criticism and authorship
 
-## Build the portable edition
+Exactly three specialist agents developed three works each, with independent artistic responsibility for the living, material and narrative directions. The supervising parent acted as curator, critic and integration engineer. Cross-reviews and the parent’s separate image and interaction reviews informed revision.
 
-The artworks themselves require only a browser. Rebuilding the catalogue package uses Python's standard library:
+The [curatorial review](CURATORIAL_REVIEW.md) records a verdict and a reservation for every retained work. It explains why the early wash became a depleted monotype, why the Ridge’s troughs and regular combs were softened, why Sediment needed a legible altered bank, and why Mending needed damage that remained visible after fragments reclosed. It also distinguishes improvements to the artworks from corrections to the test witnesses.
+
+Each HTML has a companion Markdown note beside it. Those notes describe its formal proposal, mechanisms, controls, model limits, source investigations, browser evidence and revisions. They are new exhibition notes; none replaces or impersonates an existing serial critique.
+
+## Verification and its limits
+
+The [verification record](VALIDATION.md) matches evidence to exact retained source hashes. It includes:
+
+- 36 functional artwork encounters: nine works, two browser engines, desktop and mobile-sized layouts, with additional narrow layouts.
+- Eight actual-clock motion encounters covering every moving work. Parallax Commons is intentionally still between gestures.
+- Eighteen curated second encounters, including emulated dense mobile screens.
+- Eight final catalogue encounters covering the ordinary and single-file portable editions in both engines and layouts.
+- Exact preservation of all 144 files in the frozen anthology baseline.
+
+The [source manifest](source_manifest.json), [qualification record](evidence/qualification.json), [gallery selection record](evidence/selection.json) and compressed original manifests make the claims inspectable. Selected JPEGs retain their original captured bytes. Other historical screenshots remain in time-limited Actions artifacts.
+
+These are browser replays and critical reviews, not physical-device certification or a frame-rate benchmark. Canvas geometry and image recognition still require judgment. The models have deliberate limits: an old river is a visual archive, a sediment scar belongs to a grid place, and a copper mend cannot break again within this particular model.
+
+## Anthology boundary
+
+This exhibition lives only under **exhibitions/after-the-gesture/** on **exhibition/interactive-renaissance-001**. Its frozen baseline is **79f8ce21884125179d5106976edf2714322e5920**.
+
+All 48 historical artwork files, 48 companion notes, 46 critique identities, and the root README and AGENTS remain byte-for-byte unchanged. The numbered serial frontier, the existing draft publication and the publication programme are not consumed or rewritten. No exhibition workflow is included in the delivery tree.
+
+Qualification runs on a separate QA branch. Packaging stages generated files on a fresh build branch for the parent’s inspection before integration into this isolated exhibition. No merge to main, release or Pages deployment is part of this edition.
+
+## Rebuild
+
+The delivered files are ready to open. Rebuilding is optional.
+
+With Python 3 and the committed selection record and JPEGs, run:
 
 ```sh
-cd exhibitions/after-the-gesture
+python3 tools/build_gallery.py
+python3 tools/build_gallery.py --check
 python3 tools/build_exhibition.py
 ```
 
-The script produces `exhibition.html`, `source_manifest.json` and `after-the-gesture.zip`. It verifies the nine expected artwork sources, embeds their exact UTF-8 contents, escapes the containing JSON safely, and creates a deterministic archive. The manifest records source sizes, SHA-256 hashes and Git blob identities.
+Run these from this exhibition directory. The scripts also resolve their own directory if invoked by full path. They verify the nine source and image identities, rebuild the observed-state catalogue and its portable edition, and produce a deterministic ZIP. Temporary QA output and installed test dependencies are excluded from the archive.
 
-The optional `verification/` scripts require Playwright in the separate test environment. They are not runtime dependencies of the artworks or portable exhibition.
+The optional overview renderer and browser replay scripts require Playwright 1.62.1 in a separate development environment. They are never required by an artwork. Artifact collection is a build-time provenance step, not a runtime request made by the catalogue.

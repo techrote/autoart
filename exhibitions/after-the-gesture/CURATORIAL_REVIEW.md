@@ -8,7 +8,7 @@ This review belongs to the separate exhibition. It does not take a place in AUTO
 
 ## The proposition
 
-An action in this exhibition changes what can happen next. A room acquires a larger share of a finite floor. A sheet takes pigment that a later sheet cannot take again. A word becomes unavailable to the next public sentence. The visitor meets a composition that already has a character, then becomes responsible for a particular alteration.
+An action in this exhibition changes what can happen next. A room acquires a larger share of a finite floor. A sheet takes pigment that a later sheet cannot take again. A selected word becomes unavailable for another selection. The visitor meets a composition that already has a character, then becomes responsible for a particular alteration.
 
 That requirement shaped both the selection and the criticism. The opening had to be worth disturbing. A gesture had to produce an intelligible consequence. The altered work had to remain worth looking at after the hand stopped. Correct arithmetic was necessary where a work promised conservation, but arithmetic alone could not establish artistic success.
 
@@ -88,7 +88,7 @@ The weakness belongs to a place in the grid, not to the identity of transported 
 
 **Retain: repair becomes a changed structural relationship.**
 
-Two pins suspend a patterned enamel panel. Pulling develops strain in its joins; broken joins change how subsequent loads pass through the pieces. Copper records the displaced relationship at repair as a new rest constraint. Within this model it is stronger than an original join, so a later load encounters a different structure.
+Two pins suspend a patterned enamel panel. Pulling develops strain in its joins; broken joins change how subsequent loads pass through the pieces. Copper records the displaced relationship at repair as a new rest constraint. Within this model it is stiffer than an original join and cannot break again, so a later load encounters a different structure.
 
 The longer repaired-and-pulled composition is the gallery choice. Its absent centre, hanging and fallen fragments, and narrow copper connection are clear. The printed curve breaks with the object, carrying the loss through the glaze. The space below the opening panel is justified by that later material. Enlarging the intact object to fill the phone stage would consume its room to fall. [Observed retained composition](https://github.com/techrote/autoart/actions/runs/48201038596)
 
@@ -108,7 +108,7 @@ The visitor selects words from a private letter, in chosen order, to make a publ
 
 The recorded short reading **YOU COULD STILL BE EXPECTED** already established the contrast between the private serif voice and public declaration. The chosen gallery encounter extends it: **WE KEPT A PLACE WHERE SOMEONE COULD STILL LEAVE**. Taking the second “a” leaves “You called it a home” intact while removing the other speaker's “a place.” The whole departure line becomes dark impressions. The public assertion grows more assured as its private source becomes fragmented. [Recorded second reading](https://github.com/techrote/autoart/actions/runs/48206000210)
 
-The kinetic passage is justified by this exchange. Actual sampled frames connect the fixed source mark, the moving word, and its larger receiving register. The destination is recomputed while layout changes. The settled word remains without a moving duplicate. The compact phone composition keeps the complete letter and the beginning of the poster in one continuous encounter.
+The kinetic passage is justified by this exchange. Actual sampled frames connect the fixed source mark, the moving word, and its larger receiving register. During travel, the destination follows the current text layout; a window resize settles outstanding flights immediately. The settled word remains without a moving duplicate. The compact phone composition keeps the complete letter and the beginning of the poster in one continuous encounter.
 
 Keyboard focus originally moved away when a selected native button was disabled. Capturing its state before that mutation corrected the next-word sequence. A separate resize failure belonged to a witness that had requested the existing viewport size; correcting that witness did not excuse the source's focus defect.
 
@@ -120,7 +120,7 @@ The vocabulary strongly directs interpretation toward home, departure and belong
 
 Six bands share one registration allowance between incompatible voices. Moving one band redistributes offset among unbound bands. Keeping a view fixes it and reduces what can answer the next gesture. The conserved allowance is an authored rule; it is not a claim about physical optical energy.
 
-The print has a distinct form: broad horizontal bands, vertical interruptions, curved architecture and an oblique road. In the selected sheet, parts of “I kept” and “through me” emerge while room/road and the final address remain disputed. Keeping all six bands does not make the voices agree. The wide registration windows remain legible in the dense narrow image. [Actual kept sheet](https://github.com/techrote/autoart/actions/runs/48206000210)
+The print has a distinct form: broad horizontal bands, vertical interruptions, curved architecture and an oblique road. In the selected sheet, parts of “I kept” and “through me” emerge while room/road and the last word remain disputed. Keeping all six bands does not make the voices agree. The wide registration windows remain legible in the dense narrow image. [Actual kept sheet](https://github.com/techrote/autoart/actions/runs/48206000210)
 
 Stillness is essential here. There is no automatic optical drift between gestures, and no moving effect is needed to certify that the work is interactive. A visitor must be able to look at a chosen interference pattern and decide whether to keep it.
 

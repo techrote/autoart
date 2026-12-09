@@ -1,0 +1,98 @@
+{
+  "archives": [
+    {
+      "artifact_id": 16229977080,
+      "archive_sha256": "255cc1bf426479597c1368f3306eb6bc8e2c11659f5b6bad0e4a81ae6f06a2a5",
+      "manifests": [
+        {
+          "path": "manifest.json",
+          "kind": "survey"
+        }
+      ]
+    },
+    {
+      "artifact_id": 16230962646,
+      "archive_sha256": "6a4b04a0c6298b5674069245e1bc0e65255848c4bed4ca333cf0cdf6e8c1ec24",
+      "manifests": [
+        {
+          "path": "manifest.json",
+          "kind": "functional"
+        }
+      ]
+    },
+    {
+      "artifact_id": 16231319163,
+      "archive_sha256": "3da246f0d8472d050a41e4c50446f1cb284ce86ec451d7973a4712c10751e4a7",
+      "manifests": [
+        {
+          "path": "manifest.json",
+          "kind": "functional"
+        }
+      ]
+    },
+    {
+      "artifact_id": 16234945756,
+      "archive_sha256": "13679f7893b9037c5937f3ab037dc2041b18812f40e96727d9797c0758245e5c",
+      "manifests": [
+        {
+          "path": "manifest.json",
+          "kind": "functional"
+        },
+        {
+          "path": "motion/manifest.json",
+          "kind": "motion"
+        }
+      ]
+    },
+    {
+      "artifact_id": 16236187155,
+      "archive_sha256": "a5141cc8d0cbbf79cc6d0af36a1793240696dc1bdd76a0239d50a0541d12738a",
+      "manifests": [
+        {
+          "path": "manifest.json",
+          "kind": "functional"
+        },
+        {
+          "path": "motion/manifest.json",
+          "kind": "motion"
+        }
+      ]
+    },
+    {
+      "artifact_id": 16238017304,
+      "archive_sha256": "3ea27ba54a496e21420cfb8499543a0423813a10706fe3113db2e2c03cb21f31",
+      "manifests": [
+        {
+          "path": "manifest.json",
+          "kind": "functional"
+        },
+        {
+          "path": "motion/manifest.json",
+          "kind": "motion"
+        },
+        {
+          "path": "curated/manifest.json",
+          "kind": "curated"
+        }
+      ]
+    },
+    {
+      "artifact_id": 16240086086,
+      "archive_sha256": "881bb4f48f6821f29247c49e7c1b3d63268ecba8ef47429d8d36650b2926b871",
+      "manifests": [
+        {
+          "path": "manifest.json",
+          "kind": "functional"
+        },
+        {
+          "path": "motion/manifest.json",
+          "kind": "motion"
+        },
+        {
+          "path": "curated/manifest.json",
+          "kind": "curated"
+        }
+      ]
+    }
+  ]
+}

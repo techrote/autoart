@@ -21,6 +21,16 @@ function encounter(portable){
   for(let i=0;i<9;i++){
    const card=cards.nth(i),enter=card.locator('a.open'),save=card.locator('a.save');
    const file=portable?await enter.getAttribute('data-file'):await enter.getAttribute('href');
+   await card.scrollIntoViewIfNeeded();
+   const picture=card.locator('.plate img');
+   check(await picture.count()===1,'Each catalogue plate contains its captured image',{file});
+   await picture.evaluate(image=>image.decode());
+   check(await picture.evaluate(image=>image.naturalWidth>0&&image.naturalHeight>0),'Captured image decodes offline',{file});
+   const score=card.locator('details.score'),summary=score.locator('summary');
+   await summary.focus();await summary.press('Enter');
+   check(await score.getAttribute('open')!==null,'The second encounter opens with a native keyboard action',{file});
+   check(await score.locator('.invitation').isVisible(),'The optional invitation is readable',{file});
+   await summary.press('Enter');
    const bytes=fs.readFileSync(path.join(root,file));
    const title=bytes.toString('utf8').match(/<title>(.*?)<\/title>/s)[1];
    const opening=page.context().waitForEvent('page');
@@ -49,6 +59,7 @@ function encounter(portable){
    const about=page.locator('summary').filter({hasText:'About this exhibition'});
    await about.click();
    const notes=page.locator('.archive-links a');
+   check(await notes.count()===3,'The portable edition contains the notes, review and encounter guide');
    for(let i=0;i<await notes.count();i++){
     const link=notes.nth(i),file=await link.getAttribute('data-file');
     const saved=await download(()=>link.click(),'saved-notes-'+i);
