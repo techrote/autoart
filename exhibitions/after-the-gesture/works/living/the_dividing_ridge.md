@@ -22,9 +22,9 @@ No real landscape, scientific dataset, external image or borrowed artwork asset 
 
 ## Mechanism
 
-A 120 × 88 heightfield defines 10,560 cells. A priority flood from three fixed outlets constructs an acyclic parent tree. Each upstream node lies at a strictly greater filled height than its parent. Uniform unit rain is accumulated in reverse traversal order, so the outlet totals sum to the same 10,560 units after every change.
+A 120 × 88 heightfield defines 10,560 cells. Two authored sinuous divides, broad shoulders and several quieter terrain frequencies establish its initial geography. A priority flood from three fixed outlets constructs a strictly draining filled surface. Each cell then chooses the steepest descent among its lower neighbours. Catchment identity follows that parent in ascending filled-height order; unit rainfall accumulates in reverse order. Every upstream node is higher than its parent and the outlet totals sum to the same 10,560 units after every change.
 
-A stroke creates a bounded Gaussian ridge or cut. Taking the maximum brush influence along the stroke avoids making dense pointer-event sampling deposit more terrain than sparse sampling of the same path. Heights remain between -0.6 and 2.25. The routing is recomputed from the modified terrain after release.
+A stroke creates a Gaussian ridge or cut with peak height change 0.42. Taking the maximum brush influence along the stroke avoids making dense pointer-event sampling deposit more terrain than sparse sampling of the same path. Heights remain between -0.6 and 2.25. The routing is recomputed from the modified terrain after release.
 
 The filled routing surface permits enclosed depressions to escape at a spill height. This is a drainage construction, not time-resolved water flow, sediment transport or a calibrated hydraulic solver. The moving accents show current route direction; holding them does not prohibit a deliberate terrain edit.
 
@@ -44,13 +44,15 @@ An unfinished pointer stroke is discarded on cancellation, blur, hiding or page 
 
 ## Validation record
 
-The exact inline JavaScript compiled in the code-mode V8 runtime; the pure terrain/routing model extracted from that HTML executed there.
+The exact inline JavaScript compiled in the code-mode V8 runtime; the pure terrain/routing model extracted from that HTML executed in V8 and Node.
 
-A seventeen-edit mixed raise/cut witness retained finite heights, the stated height bounds, strictly descending parent routes and outlet discharge equal to total rain. Restoring the original land reproduced its exact route hash, catchment totals and zero archived edges.
+Actual browser opening and acted images of the first checkpoint established that the capture of a catchment and its change of colour were legible. They also exposed two formal weaknesses: long parallel combs of tributaries and large almost-black relief troughs. The reviewed study therefore separates flood filling from steepest-descent routing, adds finer terrain articulation and softens the relief lighting and contour contrast. Those changes are held on a separate study branch until actual browser comparison accepts them.
 
-A separate causal witness cut from normalized (0.20, 0.93) to (0.35, 0.75). It changed the west/south/east catchments from **3292 / 4495 / 2773** to **5542 / 2245 / 2773**: 2,250 upstream cells changed receiving outfall. This distinguishes a real nonlocal routing change from an aesthetic line overlay. Other tested strokes changed hundreds of local reaches while retaining broadly similar catchment shares; not every ridge crosses a watershed divide.
+An eighteen-edit witness, beginning with catchment capture and followed by mixed raises/cuts, retained finite heights, strictly descending routes and outlet discharge equal to all 10,560 rainfall units. A separate 110-edit concentrated raise/cut sequence retained the same flow invariants. Reset restored the exact initial route hash, catchment totals and zero archived edges.
 
-At this note checkpoint, direct browser rendering, screenshot critique, actual pointer and keyboard dispatch, PNG decoding and display performance remain to be qualified. The model witnesses do not establish those paths. This section will be updated after the actual exhibition browser review.
+The explicit capture witness cut from normalized **(0.85, 0.98) to (0.61, 0.75)**. It changed west/south/east catchments from **3307 / 4491 / 2762** to **3307 / 1925 / 5328**: 2,566 upstream cells changed from the south outfall to the east outfall, and 564 reaches changed their immediate downstream neighbour. Perturbing both stroke endpoints by up to 0.004 in each axis still transferred 2,467–2,579 cells. Other strokes can move local reaches while retaining broadly similar catchment shares.
+
+The actual mobile survey exposed an intrinsic-canvas sizing defect shared by the first living-work layout. The canvas now fills its stage explicitly and redraws when that stage changes size. The isolated browser study plan records the opening, catchment capture and a raised cross-ridge, and checks conservation, acyclicity, responsive extent and pixel-identical held state. At this note checkpoint that revised browser comparison remains pending; the source-model witnesses do not establish rendering or input-dispatch success.
 
 ## Limits
 
