@@ -32,15 +32,17 @@ jobs:
       - name: Encounter exact standalone files
         if: ${{ !contains(github.event.head_commit.message, '[curated-only]') }}
         env:
-          ART_ONLY: ${{ contains(github.event.head_commit.message, '[catalogue-only]') && 'index.html,exhibition.html' || contains(github.event.head_commit.message, '[ridge-and-catalogue]') && 'index.html,exhibition.html,works/living/the_dividing_ridge.html' || '' }}
+          ART_ONLY: ${{ contains(github.event.head_commit.message, '[catalogue-only]') && 'index.html,exhibition.html' || contains(github.event.head_commit.message, '[ridge-and-catalogue]') && 'index.html,exhibition.html,works/living/the_dividing_ridge.html' || contains(github.event.head_commit.message, '[rooms-only]') && 'works/living/borrowed_rooms.html' || '' }}
         run: node exhibitions/after-the-gesture/verification/browser_encounters.cjs
       - name: Review real-time temporal composition
         if: always() && contains(github.event.head_commit.message, '[motion]')
         env:
-          ART_MOTION_ONLY: ${{ contains(github.event.head_commit.message, '[mending-only]') && 'works/material/the_mending_line.html' || contains(github.event.head_commit.message, '[revised-motion]') && 'works/living/the_dividing_ridge.html,works/material/a_country_of_sediment.html' || '' }}
+          ART_MOTION_ONLY: ${{ contains(github.event.head_commit.message, '[rooms-only]') && 'works/living/borrowed_rooms.html' || contains(github.event.head_commit.message, '[mending-only]') && 'works/material/the_mending_line.html' || contains(github.event.head_commit.message, '[revised-motion]') && 'works/living/the_dividing_ridge.html,works/material/a_country_of_sediment.html' || '' }}
         run: node exhibitions/after-the-gesture/verification/motion_review.cjs
       - name: Review particular second encounters
         if: always() && contains(github.event.head_commit.message, '[curated]')
+        env:
+          ART_CURATED_ONLY: ${{ contains(github.event.head_commit.message, '[rooms-only]') && 'works/living/borrowed_rooms.html' || '' }}
         run: node exhibitions/after-the-gesture/verification/curated_review.cjs
       - name: Preserve images, state, exports and source identity
         if: always()

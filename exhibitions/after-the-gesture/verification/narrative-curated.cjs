@@ -43,7 +43,7 @@ module.exports=[
    // removing "a place" from the other speaker's private definition.
    const order=[0,1,18,19,20,21,22,25,23];
    const reading=['We','kept','a','place','where','someone','could','still','leave'];
-   const invitation='Try making a promise that leaves room for departure. Notice what the private letter must give up to say it in public.';
+   const invitation='Make a public claim that leaves room for departure. Notice what the private letter gives up to say it.';
    await heldStart(page);
    check((await inspect(page)).taken.length===0,'the second reading begins with a complete letter');
    await snapshot('unsaid-curated-00-private-letter');
@@ -83,7 +83,7 @@ module.exports=[
    // The room/road and you/first bands are held at equal registration, so the
    // chosen reading remains disputed after the sheet is completely kept.
    const target=[-.8,-.4,0,.4,.8,0],order=[0,4,1,3,2,5];
-   const invitation='Let “I kept” and “through me” share one sheet. Leave the room, the road and the final address in dispute, even after every band is kept.';
+   const invitation='Let parts of “I kept” and “through me” share a sheet. Leave the room, the road and the last word in dispute, even after every band is kept.';
    await page.locator('#fresh').click();
    let state=await inspect(page);
    check(state.fixed.every(v=>!v)&&!state.complete,'the second optical reading starts unbound',state);
@@ -130,7 +130,7 @@ module.exports=[
    // Hall -> Music room -> Window room -> Roof garden, then a voluntary Stay.
    // Entering the garden cuts off the untouched Vestibule. The Archive remains
    // reachable: this sacrifices welcome rather than the long route's dates.
-   const invitation='Go toward daylight through music and distance. Stay in the roof garden with a door still open, and notice which untouched room can no longer receive you.';
+   const invitation='Carry silence and distance into the open air. Stay while a door remains open, and notice where welcome has become unreachable.';
    await heldStart(page);
    let state=await inspect(page);
    check(state.current===7&&same(state.path,[7]),'the second walk begins in the Hall',state);

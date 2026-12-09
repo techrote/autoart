@@ -54,7 +54,22 @@ The explicit capture witness cut from normalized **(0.85, 0.98) to (0.61, 0.75)*
 
 The actual mobile survey exposed an intrinsic-canvas sizing defect shared by the first living-work layout. The canvas now fills its stage explicitly and redraws when that stage changes size. The isolated browser study plan records the opening, catchment capture and a raised cross-ridge, and checks conservation, acyclicity, responsive extent and pixel-identical held state. The exact revised HTML, blob `969f3abd0adfdaa130fee70491279bc36c461aab`, passed all four Chromium/Firefox × desktop/mobile study encounters in [browser run 48201038596](https://github.com/techrote/autoart/actions/runs/48201038596). Those encounters included native terrain actions, keyboard and focused-button behavior, reduced-motion changes, conservation and acyclicity after edits, stable held pixels, responsive extent, resize preservation, exact reset and valid PNG exports. The desktop opening and two-intervention image and the Firefox mobile capture were independently inspected by the specialist and curator. The new routing, relief and action consequence were retained after that review.
 
-A second encounter has been authored through the same native controls: an eastern capture, a raised lower cross-ridge and a western cut. Its source-model witness conserves all rainfall through three distinct catchments and keeps increasing the archive of abandoned edges. Sixteen small endpoint perturbations retained each intended large transfer. Its actual high-density browser encounter is still a separate pending review; a source-model result is not evidence of browser dispatch or composition.
+A second encounter through the same native controls subsequently passed in Chromium at desktop 1440 × 900 and at an emulated 390 × 844 viewport with device scale factor 2 in [browser run 48206000210](https://github.com/techrote/autoart/actions/runs/48206000210). Three browser-dispatched pointer drags produced an eastern capture, a raised lower cross-ridge and a western cut. Time remained held. Both layouts produced the following catchments and archived-edge counts:
+
+| Stage | West | South | East | Archived edges |
+|---|---:|---:|---:|---:|
+| Opening | 3,307 | 4,491 | 2,762 | 0 |
+| Eastern capture | 3,307 | 1,925 | 5,328 | 176 |
+| Lower cross-ridge | 3,307 | 3,975 | 3,278 | 553 |
+| Western capture | 6,319 | 963 | 3,278 | 668 |
+
+The native sampled strokes changed 565, 1,107 and 407 immediate downstream connections respectively. Every recorded state remained finite and strictly draining, and discharge remained exactly **10,560**. Sixteen source-model endpoint perturbations had independently retained each intended large transfer before the actual replay.
+
+All three full-size stages were independently inspected in both layouts. The final **ridge-curated-three-histories** state is the recommended gallery plate. Its raised lower band and later western cut read together; the small surviving southern system makes the unequal redistribution clear. The old central route remains a faint trace in the ground. The intermediate cross-ridge state has a more even three-colour balance, while the final geography carries the stronger consequence of successive decisions. Both encounters completed without page exceptions, console errors or network requests, with the single HTML file isolated in its directory.
+
+The same retained HTML also passed four standard Chromium/Firefox × desktop/mobile encounters in that run. A separate normal-motion Chromium encounter used the actual page clock: four samples over approximately 1.13 seconds had distinct current pixels while retaining route hash **3036865290**, opening catchments **3307 / 4491 / 2762**, and discharge **10,560**. The native hold control then stopped the frame chain and left pixel-identical held images. The first and last actual motion frames were inspected; they preserve the map's quiet hierarchy. Individual stills establish changed accents, with downstream movement better judged in the running work.
+
+**Optional visitor invitation:** Cut near an outfall, then raise a ridge across the new river. Follow its abandoned channels.
 
 ## Limits
 

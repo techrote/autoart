@@ -33,7 +33,7 @@ details{grid-column:1/-1;border-top:1px solid #3d5862;padding-top:10px;max-width
 <div class="controls" aria-label="House controls">
 <button id="grant" type="button" aria-pressed="true">Grant space</button>
 <button id="divide" type="button" aria-pressed="false">Divide</button>
-<button id="hold" type="button" aria-pressed="false">Hold</button>
+<button id="hold" type="button" aria-pressed="false">Hold walls</button>
 <button id="fresh" type="button" class="subtle">New house</button>
 <button id="save" type="button" class="subtle">Keep image</button>
 </div>
@@ -229,7 +229,7 @@ function frame(now){
   if(changing&&!held)raf=requestAnimationFrame(frame);
 }
 function wake(){needs=true;if(!raf&&!document.hidden){last=performance.now();raf=requestAnimationFrame(frame)}}
-function setHeld(value){held=value;document.getElementById('hold').textContent=held?'Release':'Hold';document.getElementById('hold').setAttribute('aria-pressed',String(held));accumulator=0;wake()}
+function setHeld(value){held=value;document.getElementById('hold').textContent=held?'Let walls move':'Hold walls';document.getElementById('hold').setAttribute('aria-pressed',String(held));accumulator=0;wake()}
 function setMode(value){mode=value;for(const id of ['grant','divide'])document.getElementById(id).setAttribute('aria-pressed',String(id===mode));announce(mode==='grant'?'Choose a room to receive a larger share.':'Choose a room to leave a new wall.');canvas.setAttribute('aria-label','Living house. '+(mode==='grant'?'Grant space':'Divide')+' selected. Arrow keys choose a room; Enter acts.')}
 function act(){
   const result=mode==='grant'?model.grant(selected):model.divide(selected);

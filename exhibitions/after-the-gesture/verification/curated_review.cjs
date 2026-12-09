@@ -18,6 +18,9 @@ for(const direction of ['living','material','narrative']){
  plans.push(...own);
 }
 assert.equal(new Set(plans.map(p=>p.file)).size,9,'Nine distinct artwork encounters');
+const requested=(process.env.ART_CURATED_ONLY||'').split(',').map(s=>s.trim()).filter(Boolean);
+for(const file of requested)assert(plans.some(p=>p.file===file),'Unknown requested second encounter: '+file);
+const selectedPlans=requested.length?plans.filter(p=>requested.includes(p.file)):plans;
 const isolationRoot=fs.mkdtempSync(path.join(os.tmpdir(),'after-the-gesture-curated-'));
 const isolated=new Map();
 for(const plan of plans){
@@ -32,6 +35,7 @@ fs.mkdirSync(out,{recursive:true});
 const manifest={
  commit:process.env.GITHUB_SHA||execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),
  phase:'curated second encounters',started:new Date().toISOString(),sources,
+ testedFiles:selectedPlans.map(p=>p.file),scope:requested.length?'explicit subset':'all nine artworks',
  purpose:'Assess particular chosen forms and consequences after the functional and real-time encounters.',
  limits:'Desktop Chromium and an emulated narrow touchscreen layout at two physical pixels per CSS pixel. Pointer replays use browser mouse events; this is not a physical-device touch test. Time is held through each work’s native control or reduced-motion preference. No internal model state is written.',
  results:[]
@@ -47,7 +51,7 @@ save();
  let browser,failures=0;
  try{
   browser=await chromium.launch({headless:true});
-  for(const viewport of viewports)for(const plan of plans){
+  for(const viewport of viewports)for(const plan of selectedPlans){
    const dir=path.join(out,viewport.name,clean(path.basename(plan.file,'.html')));
    fs.mkdirSync(dir,{recursive:true});
    const row={file:plan.file,sha256:sources[plan.file].sha256,engine:'chromium',version:browser.version(),viewport,

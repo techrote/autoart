@@ -6,9 +6,9 @@
     {
       "file": "works/living/borrowed_rooms.html",
       "title": "Borrowed Rooms — After the Gesture",
-      "bytes": 20774,
-      "sha256": "cd6b55d8aa44bc9e40e321e323ef7ec2bfbea22ff9cfeba659a08be60b850c6d",
-      "git_blob": "06862a18189c119120ea6a32984a75a16af2281a"
+      "bytes": 20793,
+      "sha256": "ba2d918a9307a31357a249b4980e15a7256718a35fbdfe6d928627a9f1a50d8b",
+      "git_blob": "d92bda8cceec4661a7c674c0978ef4b6cd2a6907"
     },
     {
       "file": "works/living/the_dividing_ridge.html",
@@ -74,9 +74,9 @@
       "git_blob": "ab980966f95be0de98699535b577ef88cf295f61"
     },
     "exhibition.html": {
-      "bytes": 243462,
-      "sha256": "fff5591f028a83cfb07717d51b08c99a7ca06fe35c4234ed1d1a1b209c430c7b",
-      "git_blob": "577d96c51287a0e76718b5cf6e348fcbdf110344"
+      "bytes": 243481,
+      "sha256": "23424732704a9d415510ed280c249dbcd36cfae72e446961f58c246b3a13fc4c",
+      "git_blob": "898235c9005f04551f73c040dbe15298ffe307cd"
     }
   },
   "rebuild": "python3 tools/build_exhibition.py"

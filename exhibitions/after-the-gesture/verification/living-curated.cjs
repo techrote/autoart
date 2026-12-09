@@ -37,7 +37,7 @@ async function ridgeStroke(page,tool,a,b){
 module.exports=[
  {
   file:'works/living/borrowed_rooms.html',
-  invitation:'Enlarge an edge room, then divide it. Follow the changes across the rest of the floor.',
+  invitation:'Grant a room space, then divide it. Follow the walls that move elsewhere.',
   // First concentrate the floor in two unequal centres. Then leave new walls
   // inside the larger claim and at its distant edge, keeping every room inhabitable.
   async exercise({page,check,snapshot}){
@@ -65,7 +65,7 @@ module.exports=[
  },
  {
   file:'works/living/the_unfinished_canopy.html',
-  invitation:'Leave the pale gap untouched. Offer the next light somewhere the old crown never reached.',
+  invitation:'Prune an outer limb. Move the light away from its ghost and give the tree a little time.',
   // Cut a smaller upper limb, then place the new opportunity near the lower-left
   // base. The old gap remains part of the image while a second centre develops.
   async exercise({page,check,snapshot}){
@@ -92,7 +92,7 @@ module.exports=[
  },
  {
   file:'works/living/the_dividing_ridge.html',
-  invitation:'Give the rain another exit. Follow the pale channels it leaves behind.',
+  invitation:'Cut near an outfall, then raise a ridge across the new river. Follow its abandoned channels.',
   // First capture the central river eastward. Raise a cross-ridge below it to
   // restore much of the southern catchment, then open the western divide.
   // The final unequal geography carries the abandoned routes of both earlier claims.
