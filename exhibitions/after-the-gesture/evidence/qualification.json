@@ -941,6 +941,30 @@
       "finished": "2026-12-09T01:57:49.787Z",
       "reported_failures": 0,
       "recorded_cases": 2
+    },
+    {
+      "kind": "counter",
+      "artifact_id": 16245557248,
+      "archive_sha256": "a1dc691c3c23bce93e7f137a538f19a84af1bb1e3db981ca8d4e3f9c1a4cd948",
+      "workflow_run": {
+        "id": 48221404167,
+        "repository_id": 1385312975,
+        "head_repository_id": 1385312975,
+        "head_branch": "qa/interactive-exhibition-001",
+        "head_sha": "f5f7662948af0922d46ec6446963be0fda794000"
+      },
+      "run_url": "https://github.com/techrote/autoart/actions/runs/48221404167",
+      "member": "manifest.json",
+      "raw_sha256": "b6c253d396e4967af6f6a6e6bd2f06dfb2edadf9094af56bc0f61e10b320c8ec",
+      "raw_bytes": 59831,
+      "preserved": "evidence/manifests/16245557248-manifest.json.gz",
+      "preserved_sha256": "028de138ce48aeae11169daf67f5f417ead4d9dab3219f71f4428fb1d11f373d",
+      "commit": "f5f7662948af0922d46ec6446963be0fda794000",
+      "phase": "curated counter-readings",
+      "started": "2026-12-09T03:31:08.127Z",
+      "finished": "2026-12-09T03:31:10.837Z",
+      "reported_failures": 0,
+      "recorded_cases": 3
     }
   ],
   "coverage": {
@@ -13461,10 +13485,321 @@
         }
       }
     ],
+    "counter": [
+      {
+        "file": "works/narrative/parallax_commons.html",
+        "sha256": "de41f7d363dc5e05c6b3e7f05027b4fbb8ef6fa839dbdf68bc66296296bc6bc7",
+        "engine": "chromium",
+        "version": "151.0.7922.34",
+        "viewport": {
+          "name": "desktop",
+          "width": 1440,
+          "height": 900
+        },
+        "status": "passed",
+        "isolated": null,
+        "functional_replay": null,
+        "checks": [
+          {
+            "label": "the loaded artwork is the sole file in its directory and matches source_manifest",
+            "pass": true
+          },
+          {
+            "label": "the six initial views are unshifted and unbound",
+            "pass": true
+          },
+          {
+            "label": "the next initial band is selected",
+            "pass": true
+          },
+          {
+            "label": "keeping band 1 leaves every initial registration unchanged",
+            "pass": true
+          },
+          {
+            "label": "the next initial band is selected",
+            "pass": true
+          },
+          {
+            "label": "keeping band 2 leaves every initial registration unchanged",
+            "pass": true
+          },
+          {
+            "label": "the next initial band is selected",
+            "pass": true
+          },
+          {
+            "label": "keeping band 3 leaves every initial registration unchanged",
+            "pass": true
+          },
+          {
+            "label": "the next initial band is selected",
+            "pass": true
+          },
+          {
+            "label": "keeping band 4 leaves every initial registration unchanged",
+            "pass": true
+          },
+          {
+            "label": "the next initial band is selected",
+            "pass": true
+          },
+          {
+            "label": "keeping band 5 leaves every initial registration unchanged",
+            "pass": true
+          },
+          {
+            "label": "the next initial band is selected",
+            "pass": true
+          },
+          {
+            "label": "keeping band 6 leaves every initial registration unchanged",
+            "pass": true
+          },
+          {
+            "label": "all six initial views are committed without a single shift",
+            "pass": true
+          },
+          {
+            "label": "the completed sheet remains mixed and has no autonomous motion",
+            "pass": true
+          },
+          {
+            "label": "the native controls and kept marks acknowledge the completed unresolved sheet",
+            "pass": true
+          },
+          {
+            "label": "no page exception",
+            "pass": true
+          },
+          {
+            "label": "no console error",
+            "pass": true
+          },
+          {
+            "label": "no HTTP or HTTPS request attempted",
+            "pass": true
+          },
+          {
+            "label": "the source is unchanged after the encounter",
+            "pass": true
+          }
+        ],
+        "snapshots": [
+          {
+            "label": "parallax-counter-kept-unresolved",
+            "path": "parallax-counter-kept-unresolved.jpg",
+            "artPath": "parallax-counter-kept-unresolved-art.jpg"
+          }
+        ],
+        "evidence": {
+          "kind": "counter",
+          "artifact_id": 16245557248,
+          "archive_sha256": "a1dc691c3c23bce93e7f137a538f19a84af1bb1e3db981ca8d4e3f9c1a4cd948",
+          "workflow_run": {
+            "id": 48221404167,
+            "repository_id": 1385312975,
+            "head_repository_id": 1385312975,
+            "head_branch": "qa/interactive-exhibition-001",
+            "head_sha": "f5f7662948af0922d46ec6446963be0fda794000"
+          },
+          "run_url": "https://github.com/techrote/autoart/actions/runs/48221404167",
+          "member": "manifest.json",
+          "raw_sha256": "b6c253d396e4967af6f6a6e6bd2f06dfb2edadf9094af56bc0f61e10b320c8ec",
+          "raw_bytes": 59831,
+          "preserved": "evidence/manifests/16245557248-manifest.json.gz",
+          "preserved_sha256": "028de138ce48aeae11169daf67f5f417ead4d9dab3219f71f4428fb1d11f373d",
+          "commit": "f5f7662948af0922d46ec6446963be0fda794000",
+          "phase": "curated counter-readings",
+          "started": "2026-12-09T03:31:08.127Z",
+          "finished": "2026-12-09T03:31:10.837Z",
+          "reported_failures": 0,
+          "recorded_cases": 3
+        }
+      },
+      {
+        "file": "works/narrative/rooms_for_leaving.html",
+        "sha256": "2282d322b38516bcf5465fe7deebd94a29ee80a75cc31507ac077ee2dd728fa1",
+        "engine": "chromium",
+        "version": "151.0.7922.34",
+        "viewport": {
+          "name": "desktop",
+          "width": 1440,
+          "height": 900
+        },
+        "status": "passed",
+        "isolated": null,
+        "functional_replay": null,
+        "checks": [
+          {
+            "label": "the loaded artwork is the sole file in its directory and matches source_manifest",
+            "pass": true
+          },
+          {
+            "label": "the initial Hall offers three doors in a whole reachable house",
+            "pass": true
+          },
+          {
+            "label": "staying ends the walk without departure, loss or disconnection",
+            "pass": true
+          },
+          {
+            "label": "the actual text identifies voluntary staying while all three thresholds remain",
+            "pass": true
+          },
+          {
+            "label": "the ending closes interaction without claiming that the house lost its doors",
+            "pass": true
+          },
+          {
+            "label": "the full-page evidence includes the ordinary text account",
+            "pass": true
+          },
+          {
+            "label": "no page exception",
+            "pass": true
+          },
+          {
+            "label": "no console error",
+            "pass": true
+          },
+          {
+            "label": "no HTTP or HTTPS request attempted",
+            "pass": true
+          },
+          {
+            "label": "the source is unchanged after the encounter",
+            "pass": true
+          }
+        ],
+        "snapshots": [
+          {
+            "label": "leaving-counter-stay-before-departure",
+            "path": "leaving-counter-stay-before-departure.jpg",
+            "artPath": "leaving-counter-stay-before-departure-art.jpg"
+          }
+        ],
+        "evidence": {
+          "kind": "counter",
+          "artifact_id": 16245557248,
+          "archive_sha256": "a1dc691c3c23bce93e7f137a538f19a84af1bb1e3db981ca8d4e3f9c1a4cd948",
+          "workflow_run": {
+            "id": 48221404167,
+            "repository_id": 1385312975,
+            "head_repository_id": 1385312975,
+            "head_branch": "qa/interactive-exhibition-001",
+            "head_sha": "f5f7662948af0922d46ec6446963be0fda794000"
+          },
+          "run_url": "https://github.com/techrote/autoart/actions/runs/48221404167",
+          "member": "manifest.json",
+          "raw_sha256": "b6c253d396e4967af6f6a6e6bd2f06dfb2edadf9094af56bc0f61e10b320c8ec",
+          "raw_bytes": 59831,
+          "preserved": "evidence/manifests/16245557248-manifest.json.gz",
+          "preserved_sha256": "028de138ce48aeae11169daf67f5f417ead4d9dab3219f71f4428fb1d11f373d",
+          "commit": "f5f7662948af0922d46ec6446963be0fda794000",
+          "phase": "curated counter-readings",
+          "started": "2026-12-09T03:31:08.127Z",
+          "finished": "2026-12-09T03:31:10.837Z",
+          "reported_failures": 0,
+          "recorded_cases": 3
+        }
+      },
+      {
+        "file": "works/narrative/the_unsaid.html",
+        "sha256": "2e7ad3e77b832a4d46e6fcb17ba7f55549d9a1caccf515e15eb6ce66598ef92f",
+        "engine": "chromium",
+        "version": "151.0.7922.34",
+        "viewport": {
+          "name": "desktop",
+          "width": 1440,
+          "height": 900
+        },
+        "status": "passed",
+        "isolated": null,
+        "functional_replay": null,
+        "checks": [
+          {
+            "label": "the loaded artwork is the sole file in its directory and matches source_manifest",
+            "pass": true
+          },
+          {
+            "label": "the complete private letter begins held and unsealed",
+            "pass": true
+          },
+          {
+            "label": "the chosen objects form WE EXPECTED YOU in that order",
+            "pass": true
+          },
+          {
+            "label": "three words still allow an explicit early seal",
+            "pass": true
+          },
+          {
+            "label": "early sealing retains twenty-five unextracted words and no flight",
+            "pass": true
+          },
+          {
+            "label": "the visible tokens and three private impressions match the chosen reading",
+            "pass": true
+          },
+          {
+            "label": "all three public words are visible and sealing closes further extraction",
+            "pass": true
+          },
+          {
+            "label": "no page exception",
+            "pass": true
+          },
+          {
+            "label": "no console error",
+            "pass": true
+          },
+          {
+            "label": "no HTTP or HTTPS request attempted",
+            "pass": true
+          },
+          {
+            "label": "the source is unchanged after the encounter",
+            "pass": true
+          }
+        ],
+        "snapshots": [
+          {
+            "label": "unsaid-counter-we-expected-you",
+            "path": "unsaid-counter-we-expected-you.jpg",
+            "artPath": "unsaid-counter-we-expected-you-art.jpg"
+          }
+        ],
+        "evidence": {
+          "kind": "counter",
+          "artifact_id": 16245557248,
+          "archive_sha256": "a1dc691c3c23bce93e7f137a538f19a84af1bb1e3db981ca8d4e3f9c1a4cd948",
+          "workflow_run": {
+            "id": 48221404167,
+            "repository_id": 1385312975,
+            "head_repository_id": 1385312975,
+            "head_branch": "qa/interactive-exhibition-001",
+            "head_sha": "f5f7662948af0922d46ec6446963be0fda794000"
+          },
+          "run_url": "https://github.com/techrote/autoart/actions/runs/48221404167",
+          "member": "manifest.json",
+          "raw_sha256": "b6c253d396e4967af6f6a6e6bd2f06dfb2edadf9094af56bc0f61e10b320c8ec",
+          "raw_bytes": 59831,
+          "preserved": "evidence/manifests/16245557248-manifest.json.gz",
+          "preserved_sha256": "028de138ce48aeae11169daf67f5f417ead4d9dab3219f71f4428fb1d11f373d",
+          "commit": "f5f7662948af0922d46ec6446963be0fda794000",
+          "phase": "curated counter-readings",
+          "started": "2026-12-09T03:31:08.127Z",
+          "finished": "2026-12-09T03:31:10.837Z",
+          "reported_failures": 0,
+          "recorded_cases": 3
+        }
+      }
+    ],
     "catalogue": [
       {
         "file": "exhibition.html",
-        "sha256": "de20290d763318441bcae43bd63939c749ba0f09c964334fd3b399cff8c2163d",
+        "sha256": "fa4b5f9653a52475e5288e3c682a1439ce720e080cae653099e4654742f84831",
         "engine": "chromium",
         "version": "151.0.7922.34",
         "viewport": {
@@ -14094,16 +14429,16 @@
         "evidence": {
           "kind": "functional",
           "member": "manifest.json",
-          "raw_sha256": "74e6028c1b5d18d779658e1abed7dd08e464c0490256f90ed9f84f46c8f98c24",
-          "workflow_commit": "eaab37754042a57530c8fc5179bf1e72c94c80bb",
-          "checkout_commit": "44ebc8798e3e545d6505c3be97856fcd99517cc8",
+          "raw_sha256": "d8a51999975c81b076db9ea38532805cbc428a36463aaaad7183ab5b7eb3e0c3",
+          "workflow_commit": "345ce81b8857107bc5a487a41eee5a3281381b35",
+          "checkout_commit": "49383c58b22753bb4a4c2ae3a15dd7bd18d6ff4f",
           "note": "Generated catalogue checked before its build commit; actual source hashes identify the tested bytes.",
           "preserved": "evidence/manifests/generated-catalogue.json.gz"
         }
       },
       {
         "file": "exhibition.html",
-        "sha256": "de20290d763318441bcae43bd63939c749ba0f09c964334fd3b399cff8c2163d",
+        "sha256": "fa4b5f9653a52475e5288e3c682a1439ce720e080cae653099e4654742f84831",
         "engine": "chromium",
         "version": "151.0.7922.34",
         "viewport": {
@@ -14720,16 +15055,16 @@
         "evidence": {
           "kind": "functional",
           "member": "manifest.json",
-          "raw_sha256": "74e6028c1b5d18d779658e1abed7dd08e464c0490256f90ed9f84f46c8f98c24",
-          "workflow_commit": "eaab37754042a57530c8fc5179bf1e72c94c80bb",
-          "checkout_commit": "44ebc8798e3e545d6505c3be97856fcd99517cc8",
+          "raw_sha256": "d8a51999975c81b076db9ea38532805cbc428a36463aaaad7183ab5b7eb3e0c3",
+          "workflow_commit": "345ce81b8857107bc5a487a41eee5a3281381b35",
+          "checkout_commit": "49383c58b22753bb4a4c2ae3a15dd7bd18d6ff4f",
           "note": "Generated catalogue checked before its build commit; actual source hashes identify the tested bytes.",
           "preserved": "evidence/manifests/generated-catalogue.json.gz"
         }
       },
       {
         "file": "exhibition.html",
-        "sha256": "de20290d763318441bcae43bd63939c749ba0f09c964334fd3b399cff8c2163d",
+        "sha256": "fa4b5f9653a52475e5288e3c682a1439ce720e080cae653099e4654742f84831",
         "engine": "firefox",
         "version": "153.0",
         "viewport": {
@@ -15359,16 +15694,16 @@
         "evidence": {
           "kind": "functional",
           "member": "manifest.json",
-          "raw_sha256": "74e6028c1b5d18d779658e1abed7dd08e464c0490256f90ed9f84f46c8f98c24",
-          "workflow_commit": "eaab37754042a57530c8fc5179bf1e72c94c80bb",
-          "checkout_commit": "44ebc8798e3e545d6505c3be97856fcd99517cc8",
+          "raw_sha256": "d8a51999975c81b076db9ea38532805cbc428a36463aaaad7183ab5b7eb3e0c3",
+          "workflow_commit": "345ce81b8857107bc5a487a41eee5a3281381b35",
+          "checkout_commit": "49383c58b22753bb4a4c2ae3a15dd7bd18d6ff4f",
           "note": "Generated catalogue checked before its build commit; actual source hashes identify the tested bytes.",
           "preserved": "evidence/manifests/generated-catalogue.json.gz"
         }
       },
       {
         "file": "exhibition.html",
-        "sha256": "de20290d763318441bcae43bd63939c749ba0f09c964334fd3b399cff8c2163d",
+        "sha256": "fa4b5f9653a52475e5288e3c682a1439ce720e080cae653099e4654742f84831",
         "engine": "firefox",
         "version": "153.0",
         "viewport": {
@@ -15985,16 +16320,16 @@
         "evidence": {
           "kind": "functional",
           "member": "manifest.json",
-          "raw_sha256": "74e6028c1b5d18d779658e1abed7dd08e464c0490256f90ed9f84f46c8f98c24",
-          "workflow_commit": "eaab37754042a57530c8fc5179bf1e72c94c80bb",
-          "checkout_commit": "44ebc8798e3e545d6505c3be97856fcd99517cc8",
+          "raw_sha256": "d8a51999975c81b076db9ea38532805cbc428a36463aaaad7183ab5b7eb3e0c3",
+          "workflow_commit": "345ce81b8857107bc5a487a41eee5a3281381b35",
+          "checkout_commit": "49383c58b22753bb4a4c2ae3a15dd7bd18d6ff4f",
           "note": "Generated catalogue checked before its build commit; actual source hashes identify the tested bytes.",
           "preserved": "evidence/manifests/generated-catalogue.json.gz"
         }
       },
       {
         "file": "index.html",
-        "sha256": "7522354c8fac9212d91abc9665f57569dfa358c45e81aabedc6e7170803f988e",
+        "sha256": "cdd470f0a1de42fa9aa7bfe096b25fea5a4695276a61394e9040d14047eee9ad",
         "engine": "chromium",
         "version": "151.0.7922.34",
         "viewport": {
@@ -16380,16 +16715,16 @@
         "evidence": {
           "kind": "functional",
           "member": "manifest.json",
-          "raw_sha256": "74e6028c1b5d18d779658e1abed7dd08e464c0490256f90ed9f84f46c8f98c24",
-          "workflow_commit": "eaab37754042a57530c8fc5179bf1e72c94c80bb",
-          "checkout_commit": "44ebc8798e3e545d6505c3be97856fcd99517cc8",
+          "raw_sha256": "d8a51999975c81b076db9ea38532805cbc428a36463aaaad7183ab5b7eb3e0c3",
+          "workflow_commit": "345ce81b8857107bc5a487a41eee5a3281381b35",
+          "checkout_commit": "49383c58b22753bb4a4c2ae3a15dd7bd18d6ff4f",
           "note": "Generated catalogue checked before its build commit; actual source hashes identify the tested bytes.",
           "preserved": "evidence/manifests/generated-catalogue.json.gz"
         }
       },
       {
         "file": "index.html",
-        "sha256": "7522354c8fac9212d91abc9665f57569dfa358c45e81aabedc6e7170803f988e",
+        "sha256": "cdd470f0a1de42fa9aa7bfe096b25fea5a4695276a61394e9040d14047eee9ad",
         "engine": "chromium",
         "version": "151.0.7922.34",
         "viewport": {
@@ -16762,16 +17097,16 @@
         "evidence": {
           "kind": "functional",
           "member": "manifest.json",
-          "raw_sha256": "74e6028c1b5d18d779658e1abed7dd08e464c0490256f90ed9f84f46c8f98c24",
-          "workflow_commit": "eaab37754042a57530c8fc5179bf1e72c94c80bb",
-          "checkout_commit": "44ebc8798e3e545d6505c3be97856fcd99517cc8",
+          "raw_sha256": "d8a51999975c81b076db9ea38532805cbc428a36463aaaad7183ab5b7eb3e0c3",
+          "workflow_commit": "345ce81b8857107bc5a487a41eee5a3281381b35",
+          "checkout_commit": "49383c58b22753bb4a4c2ae3a15dd7bd18d6ff4f",
           "note": "Generated catalogue checked before its build commit; actual source hashes identify the tested bytes.",
           "preserved": "evidence/manifests/generated-catalogue.json.gz"
         }
       },
       {
         "file": "index.html",
-        "sha256": "7522354c8fac9212d91abc9665f57569dfa358c45e81aabedc6e7170803f988e",
+        "sha256": "cdd470f0a1de42fa9aa7bfe096b25fea5a4695276a61394e9040d14047eee9ad",
         "engine": "firefox",
         "version": "153.0",
         "viewport": {
@@ -17157,16 +17492,16 @@
         "evidence": {
           "kind": "functional",
           "member": "manifest.json",
-          "raw_sha256": "74e6028c1b5d18d779658e1abed7dd08e464c0490256f90ed9f84f46c8f98c24",
-          "workflow_commit": "eaab37754042a57530c8fc5179bf1e72c94c80bb",
-          "checkout_commit": "44ebc8798e3e545d6505c3be97856fcd99517cc8",
+          "raw_sha256": "d8a51999975c81b076db9ea38532805cbc428a36463aaaad7183ab5b7eb3e0c3",
+          "workflow_commit": "345ce81b8857107bc5a487a41eee5a3281381b35",
+          "checkout_commit": "49383c58b22753bb4a4c2ae3a15dd7bd18d6ff4f",
           "note": "Generated catalogue checked before its build commit; actual source hashes identify the tested bytes.",
           "preserved": "evidence/manifests/generated-catalogue.json.gz"
         }
       },
       {
         "file": "index.html",
-        "sha256": "7522354c8fac9212d91abc9665f57569dfa358c45e81aabedc6e7170803f988e",
+        "sha256": "cdd470f0a1de42fa9aa7bfe096b25fea5a4695276a61394e9040d14047eee9ad",
         "engine": "firefox",
         "version": "153.0",
         "viewport": {
@@ -17539,9 +17874,9 @@
         "evidence": {
           "kind": "functional",
           "member": "manifest.json",
-          "raw_sha256": "74e6028c1b5d18d779658e1abed7dd08e464c0490256f90ed9f84f46c8f98c24",
-          "workflow_commit": "eaab37754042a57530c8fc5179bf1e72c94c80bb",
-          "checkout_commit": "44ebc8798e3e545d6505c3be97856fcd99517cc8",
+          "raw_sha256": "d8a51999975c81b076db9ea38532805cbc428a36463aaaad7183ab5b7eb3e0c3",
+          "workflow_commit": "345ce81b8857107bc5a487a41eee5a3281381b35",
+          "checkout_commit": "49383c58b22753bb4a4c2ae3a15dd7bd18d6ff4f",
           "note": "Generated catalogue checked before its build commit; actual source hashes identify the tested bytes.",
           "preserved": "evidence/manifests/generated-catalogue.json.gz"
         }
@@ -17552,10 +17887,12 @@
     "functional_cases": 36,
     "motion_cases": 8,
     "curated_cases": 18,
+    "counter_cases": 3,
     "catalogue_cases": 8,
     "functional_checks": 1575,
     "motion_checks": 134,
     "curated_checks": 380,
+    "counter_checks": 42,
     "catalogue_checks": 932
   },
   "limits": [
