@@ -1,0 +1,2382 @@
+{
+  "commit": "f5f7662948af0922d46ec6446963be0fda794000",
+  "phase": "curated counter-readings",
+  "purpose": "Three alternative narrative encounters; separate from the eighteen curated qualification cases.",
+  "started": "2026-12-09T03:31:08.127Z",
+  "conditions": {
+    "engine": "chromium",
+    "viewport": {
+      "name": "desktop",
+      "width": 1440,
+      "height": 900
+    },
+    "deviceScaleFactor": 1,
+    "reducedMotion": "reduce",
+    "offline": true,
+    "transport": "file://"
+  },
+  "limits": "Desktop Chromium only. Native button actions and direct browser JPEG captures; no artwork state writes, source changes, fake clock or image retouching. These encounters do not replace the full qualification.",
+  "sources": {
+    "works/living/borrowed_rooms.html": {
+      "bytes": 20793,
+      "sha256": "ba2d918a9307a31357a249b4980e15a7256718a35fbdfe6d928627a9f1a50d8b",
+      "git_blob": "d92bda8cceec4661a7c674c0978ef4b6cd2a6907"
+    },
+    "works/living/the_dividing_ridge.html": {
+      "bytes": 20801,
+      "sha256": "27b2dc8d63dd3b6ec3e8e9991895d467279e52bbd11e690c16ec3c4805c0401b",
+      "git_blob": "969f3abd0adfdaa130fee70491279bc36c461aab"
+    },
+    "works/living/the_unfinished_canopy.html": {
+      "bytes": 21792,
+      "sha256": "e696c6ad9f0a281e740bb0b0583ed43f28df357519228cfd64c65b6a0cc33573",
+      "git_blob": "7627350bef7674a3036e575c5ef14c7b3982efce"
+    },
+    "works/material/the_plate_remembers.html": {
+      "bytes": 21475,
+      "sha256": "715ce96e256aa8a977436e5100d5437310e29c2869bdb711bbc213b1c436392d",
+      "git_blob": "c6b80e2a52adf83b74fea757aa350b299a6dae7c"
+    },
+    "works/material/a_country_of_sediment.html": {
+      "bytes": 21290,
+      "sha256": "b19e0276dff524d76fa139a88b39b0575e0debc722e4a518b0096245d3adf189",
+      "git_blob": "ac045e73a2d4ba366d5204fe9ad9ab2fb1a7035f"
+    },
+    "works/material/the_mending_line.html": {
+      "bytes": 24878,
+      "sha256": "8594a8fbe509df83932c1e6729fa7dd2cb371aa19a2cae9c23be72a3230f5a02",
+      "git_blob": "d9688f6619891e1787f15fae83b685e2aba188c2"
+    },
+    "works/narrative/the_unsaid.html": {
+      "bytes": 16526,
+      "sha256": "2e7ad3e77b832a4d46e6fcb17ba7f55549d9a1caccf515e15eb6ce66598ef92f",
+      "git_blob": "3fa0d4c132f04f781acbe331b24adfb83c534836"
+    },
+    "works/narrative/parallax_commons.html": {
+      "bytes": 15958,
+      "sha256": "de41f7d363dc5e05c6b3e7f05027b4fbb8ef6fa839dbdf68bc66296296bc6bc7",
+      "git_blob": "f437f5e5726728b6187d6c3b73e67dab37aaf476"
+    },
+    "works/narrative/rooms_for_leaving.html": {
+      "bytes": 25568,
+      "sha256": "2282d322b38516bcf5465fe7deebd94a29ee80a75cc31507ac077ee2dd728fa1",
+      "git_blob": "97f279214c0be289fa46ca77f529266ae966b485"
+    }
+  },
+  "checks": [
+    {
+      "label": "source manifest names exactly the nine retained works",
+      "pass": true
+    },
+    {
+      "label": "retained source matches its manifest: works/living/borrowed_rooms.html",
+      "pass": true,
+      "details": {
+        "bytes": 20793,
+        "sha256": "ba2d918a9307a31357a249b4980e15a7256718a35fbdfe6d928627a9f1a50d8b",
+        "git_blob": "d92bda8cceec4661a7c674c0978ef4b6cd2a6907"
+      }
+    },
+    {
+      "label": "retained source matches its manifest: works/living/the_dividing_ridge.html",
+      "pass": true,
+      "details": {
+        "bytes": 20801,
+        "sha256": "27b2dc8d63dd3b6ec3e8e9991895d467279e52bbd11e690c16ec3c4805c0401b",
+        "git_blob": "969f3abd0adfdaa130fee70491279bc36c461aab"
+      }
+    },
+    {
+      "label": "retained source matches its manifest: works/living/the_unfinished_canopy.html",
+      "pass": true,
+      "details": {
+        "bytes": 21792,
+        "sha256": "e696c6ad9f0a281e740bb0b0583ed43f28df357519228cfd64c65b6a0cc33573",
+        "git_blob": "7627350bef7674a3036e575c5ef14c7b3982efce"
+      }
+    },
+    {
+      "label": "retained source matches its manifest: works/material/the_plate_remembers.html",
+      "pass": true,
+      "details": {
+        "bytes": 21475,
+        "sha256": "715ce96e256aa8a977436e5100d5437310e29c2869bdb711bbc213b1c436392d",
+        "git_blob": "c6b80e2a52adf83b74fea757aa350b299a6dae7c"
+      }
+    },
+    {
+      "label": "retained source matches its manifest: works/material/a_country_of_sediment.html",
+      "pass": true,
+      "details": {
+        "bytes": 21290,
+        "sha256": "b19e0276dff524d76fa139a88b39b0575e0debc722e4a518b0096245d3adf189",
+        "git_blob": "ac045e73a2d4ba366d5204fe9ad9ab2fb1a7035f"
+      }
+    },
+    {
+      "label": "retained source matches its manifest: works/material/the_mending_line.html",
+      "pass": true,
+      "details": {
+        "bytes": 24878,
+        "sha256": "8594a8fbe509df83932c1e6729fa7dd2cb371aa19a2cae9c23be72a3230f5a02",
+        "git_blob": "d9688f6619891e1787f15fae83b685e2aba188c2"
+      }
+    },
+    {
+      "label": "retained source matches its manifest: works/narrative/the_unsaid.html",
+      "pass": true,
+      "details": {
+        "bytes": 16526,
+        "sha256": "2e7ad3e77b832a4d46e6fcb17ba7f55549d9a1caccf515e15eb6ce66598ef92f",
+        "git_blob": "3fa0d4c132f04f781acbe331b24adfb83c534836"
+      }
+    },
+    {
+      "label": "retained source matches its manifest: works/narrative/parallax_commons.html",
+      "pass": true,
+      "details": {
+        "bytes": 15958,
+        "sha256": "de41f7d363dc5e05c6b3e7f05027b4fbb8ef6fa839dbdf68bc66296296bc6bc7",
+        "git_blob": "f437f5e5726728b6187d6c3b73e67dab37aaf476"
+      }
+    },
+    {
+      "label": "retained source matches its manifest: works/narrative/rooms_for_leaving.html",
+      "pass": true,
+      "details": {
+        "bytes": 25568,
+        "sha256": "2282d322b38516bcf5465fe7deebd94a29ee80a75cc31507ac077ee2dd728fa1",
+        "git_blob": "97f279214c0be289fa46ca77f529266ae966b485"
+      }
+    },
+    {
+      "label": "retained source remains unchanged: works/living/borrowed_rooms.html",
+      "pass": true
+    },
+    {
+      "label": "retained source remains unchanged: works/living/the_dividing_ridge.html",
+      "pass": true
+    },
+    {
+      "label": "retained source remains unchanged: works/living/the_unfinished_canopy.html",
+      "pass": true
+    },
+    {
+      "label": "retained source remains unchanged: works/material/the_plate_remembers.html",
+      "pass": true
+    },
+    {
+      "label": "retained source remains unchanged: works/material/a_country_of_sediment.html",
+      "pass": true
+    },
+    {
+      "label": "retained source remains unchanged: works/material/the_mending_line.html",
+      "pass": true
+    },
+    {
+      "label": "retained source remains unchanged: works/narrative/the_unsaid.html",
+      "pass": true
+    },
+    {
+      "label": "retained source remains unchanged: works/narrative/parallax_commons.html",
+      "pass": true
+    },
+    {
+      "label": "retained source remains unchanged: works/narrative/rooms_for_leaving.html",
+      "pass": true
+    }
+  ],
+  "results": [
+    {
+      "file": "works/narrative/the_unsaid.html",
+      "engine": "chromium",
+      "version": "151.0.7922.34",
+      "viewport": {
+        "name": "desktop",
+        "width": 1440,
+        "height": 900
+      },
+      "sha256": "2e7ad3e77b832a4d46e6fcb17ba7f55549d9a1caccf515e15eb6ce66598ef92f",
+      "intention": "An early three-word declaration. Expectation may sound welcoming or accusatory; the encounter does not decide for the reader.",
+      "status": "passed",
+      "checks": [
+        {
+          "label": "the loaded artwork is the sole file in its directory and matches source_manifest",
+          "pass": true
+        },
+        {
+          "label": "the complete private letter begins held and unsealed",
+          "pass": true,
+          "details": {
+            "title": "The Unsaid",
+            "taken": [],
+            "publicWords": [],
+            "remaining": 28,
+            "wordCount": 28,
+            "sealed": false,
+            "paused": true,
+            "flights": 0,
+            "pendingFrame": false,
+            "frames": 0
+          }
+        },
+        {
+          "label": "the chosen objects form WE EXPECTED YOU in that order",
+          "pass": true,
+          "details": {
+            "title": "The Unsaid",
+            "taken": [
+              0,
+              27,
+              10
+            ],
+            "publicWords": [
+              "We",
+              "expected",
+              "You"
+            ],
+            "remaining": 25,
+            "wordCount": 28,
+            "sealed": false,
+            "paused": true,
+            "flights": 0,
+            "pendingFrame": false,
+            "frames": 0
+          }
+        },
+        {
+          "label": "three words still allow an explicit early seal",
+          "pass": true
+        },
+        {
+          "label": "early sealing retains twenty-five unextracted words and no flight",
+          "pass": true,
+          "details": {
+            "title": "The Unsaid",
+            "taken": [
+              0,
+              27,
+              10
+            ],
+            "publicWords": [
+              "We",
+              "expected",
+              "You"
+            ],
+            "remaining": 25,
+            "wordCount": 28,
+            "sealed": true,
+            "paused": true,
+            "flights": 0,
+            "pendingFrame": false,
+            "frames": 0
+          }
+        },
+        {
+          "label": "the visible tokens and three private impressions match the chosen reading",
+          "pass": true,
+          "details": {
+            "publicWords": [
+              "We",
+              "expected",
+              "You"
+            ],
+            "sourceHoles": [
+              0,
+              10,
+              27
+            ]
+          }
+        },
+        {
+          "label": "all three public words are visible and sealing closes further extraction",
+          "pass": true
+        },
+        {
+          "label": "no page exception",
+          "pass": true,
+          "details": []
+        },
+        {
+          "label": "no console error",
+          "pass": true,
+          "details": []
+        },
+        {
+          "label": "no HTTP or HTTPS request attempted",
+          "pass": true,
+          "details": []
+        },
+        {
+          "label": "the source is unchanged after the encounter",
+          "pass": true
+        }
+      ],
+      "actions": [
+        {
+          "kind": "native-click",
+          "selector": ".word[data-index=\"0\"]",
+          "label": "Carry source word 0",
+          "before": {
+            "title": "The Unsaid",
+            "taken": [],
+            "publicWords": [],
+            "remaining": 28,
+            "wordCount": 28,
+            "sealed": false,
+            "paused": true,
+            "flights": 0,
+            "pendingFrame": false,
+            "frames": 0
+          },
+          "after": {
+            "title": "The Unsaid",
+            "taken": [
+              0
+            ],
+            "publicWords": [
+              "We"
+            ],
+            "remaining": 27,
+            "wordCount": 28,
+            "sealed": false,
+            "paused": true,
+            "flights": 0,
+            "pendingFrame": false,
+            "frames": 0
+          }
+        },
+        {
+          "kind": "native-click",
+          "selector": ".word[data-index=\"27\"]",
+          "label": "Carry source word 27",
+          "before": {
+            "title": "The Unsaid",
+            "taken": [
+              0
+            ],
+            "publicWords": [
+              "We"
+            ],
+            "remaining": 27,
+            "wordCount": 28,
+            "sealed": false,
+            "paused": true,
+            "flights": 0,
+            "pendingFrame": false,
+            "frames": 0
+          },
+          "after": {
+            "title": "The Unsaid",
+            "taken": [
+              0,
+              27
+            ],
+            "publicWords": [
+              "We",
+              "expected"
+            ],
+            "remaining": 26,
+            "wordCount": 28,
+            "sealed": false,
+            "paused": true,
+            "flights": 0,
+            "pendingFrame": false,
+            "frames": 0
+          }
+        },
+        {
+          "kind": "native-click",
+          "selector": ".word[data-index=\"10\"]",
+          "label": "Carry source word 10",
+          "before": {
+            "title": "The Unsaid",
+            "taken": [
+              0,
+              27
+            ],
+            "publicWords": [
+              "We",
+              "expected"
+            ],
+            "remaining": 26,
+            "wordCount": 28,
+            "sealed": false,
+            "paused": true,
+            "flights": 0,
+            "pendingFrame": false,
+            "frames": 0
+          },
+          "after": {
+            "title": "The Unsaid",
+            "taken": [
+              0,
+              27,
+              10
+            ],
+            "publicWords": [
+              "We",
+              "expected",
+              "You"
+            ],
+            "remaining": 25,
+            "wordCount": 28,
+            "sealed": false,
+            "paused": true,
+            "flights": 0,
+            "pendingFrame": false,
+            "frames": 0
+          }
+        },
+        {
+          "kind": "native-click",
+          "selector": "#seal",
+          "label": "Seal the three-word reading early",
+          "before": {
+            "title": "The Unsaid",
+            "taken": [
+              0,
+              27,
+              10
+            ],
+            "publicWords": [
+              "We",
+              "expected",
+              "You"
+            ],
+            "remaining": 25,
+            "wordCount": 28,
+            "sealed": false,
+            "paused": true,
+            "flights": 0,
+            "pendingFrame": false,
+            "frames": 0
+          },
+          "after": {
+            "title": "The Unsaid",
+            "taken": [
+              0,
+              27,
+              10
+            ],
+            "publicWords": [
+              "We",
+              "expected",
+              "You"
+            ],
+            "remaining": 25,
+            "wordCount": 28,
+            "sealed": true,
+            "paused": true,
+            "flights": 0,
+            "pendingFrame": false,
+            "frames": 0
+          }
+        }
+      ],
+      "errors": [],
+      "consoleErrors": [],
+      "remoteRequests": [],
+      "snapshots": [
+        {
+          "label": "unsaid-counter-we-expected-you",
+          "path": "unsaid-counter-we-expected-you.jpg",
+          "artPath": "unsaid-counter-we-expected-you-art.jpg",
+          "state": {
+            "title": "The Unsaid",
+            "taken": [
+              0,
+              27,
+              10
+            ],
+            "publicWords": [
+              "We",
+              "expected",
+              "You"
+            ],
+            "remaining": 25,
+            "wordCount": 28,
+            "sealed": true,
+            "paused": true,
+            "flights": 0,
+            "pendingFrame": false,
+            "frames": 0
+          },
+          "stateBeforeCapture": {
+            "title": "The Unsaid",
+            "taken": [
+              0,
+              27,
+              10
+            ],
+            "publicWords": [
+              "We",
+              "expected",
+              "You"
+            ],
+            "remaining": 25,
+            "wordCount": 28,
+            "sealed": true,
+            "paused": true,
+            "flights": 0,
+            "pendingFrame": false,
+            "frames": 0
+          },
+          "geometry": {
+            "selector": ".spread",
+            "box": {
+              "x": 0,
+              "y": 86,
+              "width": 1440,
+              "height": 726
+            },
+            "viewport": {
+              "name": "desktop",
+              "width": 1440,
+              "height": 900
+            },
+            "deviceScaleFactor": 1
+          },
+          "image": {
+            "type": "jpeg",
+            "quality": 92,
+            "bytes": 112328,
+            "sha256": "d88c50f18048f423c8051a2f3909998b171a1ef38105247f4439470f09592a3d",
+            "git_blob": "a6e071037a9b71b5ed7c3da6dd0e0429bc71f64a"
+          },
+          "artImage": {
+            "type": "jpeg",
+            "quality": 92,
+            "bytes": 91896,
+            "sha256": "1cadacb492e7b25b3bab92addb41a5d0fed4c0fd72ac5d1ebc9f57947d5c7cc6",
+            "git_blob": "6f3fa6e8ab7050afec4dffd4cb84298539ca0f5a"
+          }
+        }
+      ],
+      "before": {
+        "title": "The Unsaid",
+        "taken": [],
+        "publicWords": [],
+        "remaining": 28,
+        "wordCount": 28,
+        "sealed": false,
+        "paused": true,
+        "flights": 0,
+        "pendingFrame": false,
+        "frames": 0
+      },
+      "text": {
+        "publicWords": [
+          "We",
+          "expected",
+          "You"
+        ],
+        "sourceHoles": [
+          0,
+          10,
+          27
+        ]
+      },
+      "after": {
+        "title": "The Unsaid",
+        "taken": [
+          0,
+          27,
+          10
+        ],
+        "publicWords": [
+          "We",
+          "expected",
+          "You"
+        ],
+        "remaining": 25,
+        "wordCount": 28,
+        "sealed": true,
+        "paused": true,
+        "flights": 0,
+        "pendingFrame": false,
+        "frames": 0
+      },
+      "afterCapture": {
+        "title": "The Unsaid",
+        "taken": [
+          0,
+          27,
+          10
+        ],
+        "publicWords": [
+          "We",
+          "expected",
+          "You"
+        ],
+        "remaining": 25,
+        "wordCount": 28,
+        "sealed": true,
+        "paused": true,
+        "flights": 0,
+        "pendingFrame": false,
+        "frames": 0
+      }
+    },
+    {
+      "file": "works/narrative/parallax_commons.html",
+      "engine": "chromium",
+      "version": "151.0.7922.34",
+      "viewport": {
+        "name": "desktop",
+        "width": 1440,
+        "height": 900
+      },
+      "sha256": "de41f7d363dc5e05c6b3e7f05027b4fbb8ef6fa839dbdf68bc66296296bc6bc7",
+      "intention": "Accept the opening mixture without negotiation. Keeping all six views commits an unresolved arrangement; completion need not clarify the voices.",
+      "status": "passed",
+      "checks": [
+        {
+          "label": "the loaded artwork is the sole file in its directory and matches source_manifest",
+          "pass": true
+        },
+        {
+          "label": "the six initial views are unshifted and unbound",
+          "pass": true,
+          "details": {
+            "title": "Parallax Commons",
+            "values": [
+              -0.8,
+              0.64,
+              -0.46,
+              0.76,
+              -0.58,
+              0.44
+            ],
+            "fixed": [
+              false,
+              false,
+              false,
+              false,
+              false,
+              false
+            ],
+            "fixedAt": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "sum": -5.551115123125783e-17,
+            "selected": 0,
+            "complete": false,
+            "edits": 0,
+            "draws": 1,
+            "pendingFrame": false,
+            "autonomousMotion": false
+          }
+        },
+        {
+          "label": "the next initial band is selected",
+          "pass": true,
+          "details": {
+            "band": 1,
+            "state": {
+              "title": "Parallax Commons",
+              "values": [
+                -0.8,
+                0.64,
+                -0.46,
+                0.76,
+                -0.58,
+                0.44
+              ],
+              "fixed": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "fixedAt": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "sum": -5.551115123125783e-17,
+              "selected": 0,
+              "complete": false,
+              "edits": 0,
+              "draws": 1,
+              "pendingFrame": false,
+              "autonomousMotion": false
+            }
+          }
+        },
+        {
+          "label": "keeping band 1 leaves every initial registration unchanged",
+          "pass": true,
+          "details": {
+            "title": "Parallax Commons",
+            "values": [
+              -0.8,
+              0.64,
+              -0.46,
+              0.76,
+              -0.58,
+              0.44
+            ],
+            "fixed": [
+              true,
+              false,
+              false,
+              false,
+              false,
+              false
+            ],
+            "fixedAt": [
+              -0.8,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "sum": -5.551115123125783e-17,
+            "selected": 1,
+            "complete": false,
+            "edits": 0,
+            "draws": 2,
+            "pendingFrame": false,
+            "autonomousMotion": false
+          }
+        },
+        {
+          "label": "the next initial band is selected",
+          "pass": true,
+          "details": {
+            "band": 2,
+            "state": {
+              "title": "Parallax Commons",
+              "values": [
+                -0.8,
+                0.64,
+                -0.46,
+                0.76,
+                -0.58,
+                0.44
+              ],
+              "fixed": [
+                true,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "fixedAt": [
+                -0.8,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "sum": -5.551115123125783e-17,
+              "selected": 1,
+              "complete": false,
+              "edits": 0,
+              "draws": 2,
+              "pendingFrame": false,
+              "autonomousMotion": false
+            }
+          }
+        },
+        {
+          "label": "keeping band 2 leaves every initial registration unchanged",
+          "pass": true,
+          "details": {
+            "title": "Parallax Commons",
+            "values": [
+              -0.8,
+              0.64,
+              -0.46,
+              0.76,
+              -0.58,
+              0.44
+            ],
+            "fixed": [
+              true,
+              true,
+              false,
+              false,
+              false,
+              false
+            ],
+            "fixedAt": [
+              -0.8,
+              0.64,
+              null,
+              null,
+              null,
+              null
+            ],
+            "sum": -5.551115123125783e-17,
+            "selected": 2,
+            "complete": false,
+            "edits": 0,
+            "draws": 3,
+            "pendingFrame": false,
+            "autonomousMotion": false
+          }
+        },
+        {
+          "label": "the next initial band is selected",
+          "pass": true,
+          "details": {
+            "band": 3,
+            "state": {
+              "title": "Parallax Commons",
+              "values": [
+                -0.8,
+                0.64,
+                -0.46,
+                0.76,
+                -0.58,
+                0.44
+              ],
+              "fixed": [
+                true,
+                true,
+                false,
+                false,
+                false,
+                false
+              ],
+              "fixedAt": [
+                -0.8,
+                0.64,
+                null,
+                null,
+                null,
+                null
+              ],
+              "sum": -5.551115123125783e-17,
+              "selected": 2,
+              "complete": false,
+              "edits": 0,
+              "draws": 3,
+              "pendingFrame": false,
+              "autonomousMotion": false
+            }
+          }
+        },
+        {
+          "label": "keeping band 3 leaves every initial registration unchanged",
+          "pass": true,
+          "details": {
+            "title": "Parallax Commons",
+            "values": [
+              -0.8,
+              0.64,
+              -0.46,
+              0.76,
+              -0.58,
+              0.44
+            ],
+            "fixed": [
+              true,
+              true,
+              true,
+              false,
+              false,
+              false
+            ],
+            "fixedAt": [
+              -0.8,
+              0.64,
+              -0.46,
+              null,
+              null,
+              null
+            ],
+            "sum": -5.551115123125783e-17,
+            "selected": 3,
+            "complete": false,
+            "edits": 0,
+            "draws": 4,
+            "pendingFrame": false,
+            "autonomousMotion": false
+          }
+        },
+        {
+          "label": "the next initial band is selected",
+          "pass": true,
+          "details": {
+            "band": 4,
+            "state": {
+              "title": "Parallax Commons",
+              "values": [
+                -0.8,
+                0.64,
+                -0.46,
+                0.76,
+                -0.58,
+                0.44
+              ],
+              "fixed": [
+                true,
+                true,
+                true,
+                false,
+                false,
+                false
+              ],
+              "fixedAt": [
+                -0.8,
+                0.64,
+                -0.46,
+                null,
+                null,
+                null
+              ],
+              "sum": -5.551115123125783e-17,
+              "selected": 3,
+              "complete": false,
+              "edits": 0,
+              "draws": 4,
+              "pendingFrame": false,
+              "autonomousMotion": false
+            }
+          }
+        },
+        {
+          "label": "keeping band 4 leaves every initial registration unchanged",
+          "pass": true,
+          "details": {
+            "title": "Parallax Commons",
+            "values": [
+              -0.8,
+              0.64,
+              -0.46,
+              0.76,
+              -0.58,
+              0.44
+            ],
+            "fixed": [
+              true,
+              true,
+              true,
+              true,
+              false,
+              false
+            ],
+            "fixedAt": [
+              -0.8,
+              0.64,
+              -0.46,
+              0.76,
+              null,
+              null
+            ],
+            "sum": -5.551115123125783e-17,
+            "selected": 4,
+            "complete": false,
+            "edits": 0,
+            "draws": 5,
+            "pendingFrame": false,
+            "autonomousMotion": false
+          }
+        },
+        {
+          "label": "the next initial band is selected",
+          "pass": true,
+          "details": {
+            "band": 5,
+            "state": {
+              "title": "Parallax Commons",
+              "values": [
+                -0.8,
+                0.64,
+                -0.46,
+                0.76,
+                -0.58,
+                0.44
+              ],
+              "fixed": [
+                true,
+                true,
+                true,
+                true,
+                false,
+                false
+              ],
+              "fixedAt": [
+                -0.8,
+                0.64,
+                -0.46,
+                0.76,
+                null,
+                null
+              ],
+              "sum": -5.551115123125783e-17,
+              "selected": 4,
+              "complete": false,
+              "edits": 0,
+              "draws": 5,
+              "pendingFrame": false,
+              "autonomousMotion": false
+            }
+          }
+        },
+        {
+          "label": "keeping band 5 leaves every initial registration unchanged",
+          "pass": true,
+          "details": {
+            "title": "Parallax Commons",
+            "values": [
+              -0.8,
+              0.64,
+              -0.46,
+              0.76,
+              -0.58,
+              0.44
+            ],
+            "fixed": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              false
+            ],
+            "fixedAt": [
+              -0.8,
+              0.64,
+              -0.46,
+              0.76,
+              -0.58,
+              null
+            ],
+            "sum": -5.551115123125783e-17,
+            "selected": 5,
+            "complete": false,
+            "edits": 0,
+            "draws": 6,
+            "pendingFrame": false,
+            "autonomousMotion": false
+          }
+        },
+        {
+          "label": "the next initial band is selected",
+          "pass": true,
+          "details": {
+            "band": 6,
+            "state": {
+              "title": "Parallax Commons",
+              "values": [
+                -0.8,
+                0.64,
+                -0.46,
+                0.76,
+                -0.58,
+                0.44
+              ],
+              "fixed": [
+                true,
+                true,
+                true,
+                true,
+                true,
+                false
+              ],
+              "fixedAt": [
+                -0.8,
+                0.64,
+                -0.46,
+                0.76,
+                -0.58,
+                null
+              ],
+              "sum": -5.551115123125783e-17,
+              "selected": 5,
+              "complete": false,
+              "edits": 0,
+              "draws": 6,
+              "pendingFrame": false,
+              "autonomousMotion": false
+            }
+          }
+        },
+        {
+          "label": "keeping band 6 leaves every initial registration unchanged",
+          "pass": true,
+          "details": {
+            "title": "Parallax Commons",
+            "values": [
+              -0.8,
+              0.64,
+              -0.46,
+              0.76,
+              -0.58,
+              0.44
+            ],
+            "fixed": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "fixedAt": [
+              -0.8,
+              0.64,
+              -0.46,
+              0.76,
+              -0.58,
+              0.44
+            ],
+            "sum": -5.551115123125783e-17,
+            "selected": 5,
+            "complete": true,
+            "edits": 0,
+            "draws": 7,
+            "pendingFrame": false,
+            "autonomousMotion": false
+          }
+        },
+        {
+          "label": "all six initial views are committed without a single shift",
+          "pass": true,
+          "details": {
+            "title": "Parallax Commons",
+            "values": [
+              -0.8,
+              0.64,
+              -0.46,
+              0.76,
+              -0.58,
+              0.44
+            ],
+            "fixed": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "fixedAt": [
+              -0.8,
+              0.64,
+              -0.46,
+              0.76,
+              -0.58,
+              0.44
+            ],
+            "sum": -5.551115123125783e-17,
+            "selected": 5,
+            "complete": true,
+            "edits": 0,
+            "draws": 7,
+            "pendingFrame": false,
+            "autonomousMotion": false
+          }
+        },
+        {
+          "label": "the completed sheet remains mixed and has no autonomous motion",
+          "pass": true,
+          "details": {
+            "title": "Parallax Commons",
+            "values": [
+              -0.8,
+              0.64,
+              -0.46,
+              0.76,
+              -0.58,
+              0.44
+            ],
+            "fixed": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "fixedAt": [
+              -0.8,
+              0.64,
+              -0.46,
+              0.76,
+              -0.58,
+              0.44
+            ],
+            "sum": -5.551115123125783e-17,
+            "selected": 5,
+            "complete": true,
+            "edits": 0,
+            "draws": 7,
+            "pendingFrame": false,
+            "autonomousMotion": false
+          }
+        },
+        {
+          "label": "the native controls and kept marks acknowledge the completed unresolved sheet",
+          "pass": true
+        },
+        {
+          "label": "no page exception",
+          "pass": true,
+          "details": []
+        },
+        {
+          "label": "no console error",
+          "pass": true,
+          "details": []
+        },
+        {
+          "label": "no HTTP or HTTPS request attempted",
+          "pass": true,
+          "details": []
+        },
+        {
+          "label": "the source is unchanged after the encounter",
+          "pass": true
+        }
+      ],
+      "actions": [
+        {
+          "kind": "native-click",
+          "selector": "#keep",
+          "label": "Keep initial view of band 1",
+          "before": {
+            "title": "Parallax Commons",
+            "values": [
+              -0.8,
+              0.64,
+              -0.46,
+              0.76,
+              -0.58,
+              0.44
+            ],
+            "fixed": [
+              false,
+              false,
+              false,
+              false,
+              false,
+              false
+            ],
+            "fixedAt": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "sum": -5.551115123125783e-17,
+            "selected": 0,
+            "complete": false,
+            "edits": 0,
+            "draws": 1,
+            "pendingFrame": false,
+            "autonomousMotion": false
+          },
+          "after": {
+            "title": "Parallax Commons",
+            "values": [
+              -0.8,
+              0.64,
+              -0.46,
+              0.76,
+              -0.58,
+              0.44
+            ],
+            "fixed": [
+              true,
+              false,
+              false,
+              false,
+              false,
+              false
+            ],
+            "fixedAt": [
+              -0.8,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "sum": -5.551115123125783e-17,
+            "selected": 1,
+            "complete": false,
+            "edits": 0,
+            "draws": 2,
+            "pendingFrame": false,
+            "autonomousMotion": false
+          }
+        },
+        {
+          "kind": "native-click",
+          "selector": "#keep",
+          "label": "Keep initial view of band 2",
+          "before": {
+            "title": "Parallax Commons",
+            "values": [
+              -0.8,
+              0.64,
+              -0.46,
+              0.76,
+              -0.58,
+              0.44
+            ],
+            "fixed": [
+              true,
+              false,
+              false,
+              false,
+              false,
+              false
+            ],
+            "fixedAt": [
+              -0.8,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "sum": -5.551115123125783e-17,
+            "selected": 1,
+            "complete": false,
+            "edits": 0,
+            "draws": 2,
+            "pendingFrame": false,
+            "autonomousMotion": false
+          },
+          "after": {
+            "title": "Parallax Commons",
+            "values": [
+              -0.8,
+              0.64,
+              -0.46,
+              0.76,
+              -0.58,
+              0.44
+            ],
+            "fixed": [
+              true,
+              true,
+              false,
+              false,
+              false,
+              false
+            ],
+            "fixedAt": [
+              -0.8,
+              0.64,
+              null,
+              null,
+              null,
+              null
+            ],
+            "sum": -5.551115123125783e-17,
+            "selected": 2,
+            "complete": false,
+            "edits": 0,
+            "draws": 3,
+            "pendingFrame": false,
+            "autonomousMotion": false
+          }
+        },
+        {
+          "kind": "native-click",
+          "selector": "#keep",
+          "label": "Keep initial view of band 3",
+          "before": {
+            "title": "Parallax Commons",
+            "values": [
+              -0.8,
+              0.64,
+              -0.46,
+              0.76,
+              -0.58,
+              0.44
+            ],
+            "fixed": [
+              true,
+              true,
+              false,
+              false,
+              false,
+              false
+            ],
+            "fixedAt": [
+              -0.8,
+              0.64,
+              null,
+              null,
+              null,
+              null
+            ],
+            "sum": -5.551115123125783e-17,
+            "selected": 2,
+            "complete": false,
+            "edits": 0,
+            "draws": 3,
+            "pendingFrame": false,
+            "autonomousMotion": false
+          },
+          "after": {
+            "title": "Parallax Commons",
+            "values": [
+              -0.8,
+              0.64,
+              -0.46,
+              0.76,
+              -0.58,
+              0.44
+            ],
+            "fixed": [
+              true,
+              true,
+              true,
+              false,
+              false,
+              false
+            ],
+            "fixedAt": [
+              -0.8,
+              0.64,
+              -0.46,
+              null,
+              null,
+              null
+            ],
+            "sum": -5.551115123125783e-17,
+            "selected": 3,
+            "complete": false,
+            "edits": 0,
+            "draws": 4,
+            "pendingFrame": false,
+            "autonomousMotion": false
+          }
+        },
+        {
+          "kind": "native-click",
+          "selector": "#keep",
+          "label": "Keep initial view of band 4",
+          "before": {
+            "title": "Parallax Commons",
+            "values": [
+              -0.8,
+              0.64,
+              -0.46,
+              0.76,
+              -0.58,
+              0.44
+            ],
+            "fixed": [
+              true,
+              true,
+              true,
+              false,
+              false,
+              false
+            ],
+            "fixedAt": [
+              -0.8,
+              0.64,
+              -0.46,
+              null,
+              null,
+              null
+            ],
+            "sum": -5.551115123125783e-17,
+            "selected": 3,
+            "complete": false,
+            "edits": 0,
+            "draws": 4,
+            "pendingFrame": false,
+            "autonomousMotion": false
+          },
+          "after": {
+            "title": "Parallax Commons",
+            "values": [
+              -0.8,
+              0.64,
+              -0.46,
+              0.76,
+              -0.58,
+              0.44
+            ],
+            "fixed": [
+              true,
+              true,
+              true,
+              true,
+              false,
+              false
+            ],
+            "fixedAt": [
+              -0.8,
+              0.64,
+              -0.46,
+              0.76,
+              null,
+              null
+            ],
+            "sum": -5.551115123125783e-17,
+            "selected": 4,
+            "complete": false,
+            "edits": 0,
+            "draws": 5,
+            "pendingFrame": false,
+            "autonomousMotion": false
+          }
+        },
+        {
+          "kind": "native-click",
+          "selector": "#keep",
+          "label": "Keep initial view of band 5",
+          "before": {
+            "title": "Parallax Commons",
+            "values": [
+              -0.8,
+              0.64,
+              -0.46,
+              0.76,
+              -0.58,
+              0.44
+            ],
+            "fixed": [
+              true,
+              true,
+              true,
+              true,
+              false,
+              false
+            ],
+            "fixedAt": [
+              -0.8,
+              0.64,
+              -0.46,
+              0.76,
+              null,
+              null
+            ],
+            "sum": -5.551115123125783e-17,
+            "selected": 4,
+            "complete": false,
+            "edits": 0,
+            "draws": 5,
+            "pendingFrame": false,
+            "autonomousMotion": false
+          },
+          "after": {
+            "title": "Parallax Commons",
+            "values": [
+              -0.8,
+              0.64,
+              -0.46,
+              0.76,
+              -0.58,
+              0.44
+            ],
+            "fixed": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              false
+            ],
+            "fixedAt": [
+              -0.8,
+              0.64,
+              -0.46,
+              0.76,
+              -0.58,
+              null
+            ],
+            "sum": -5.551115123125783e-17,
+            "selected": 5,
+            "complete": false,
+            "edits": 0,
+            "draws": 6,
+            "pendingFrame": false,
+            "autonomousMotion": false
+          }
+        },
+        {
+          "kind": "native-click",
+          "selector": "#keep",
+          "label": "Keep initial view of band 6",
+          "before": {
+            "title": "Parallax Commons",
+            "values": [
+              -0.8,
+              0.64,
+              -0.46,
+              0.76,
+              -0.58,
+              0.44
+            ],
+            "fixed": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              false
+            ],
+            "fixedAt": [
+              -0.8,
+              0.64,
+              -0.46,
+              0.76,
+              -0.58,
+              null
+            ],
+            "sum": -5.551115123125783e-17,
+            "selected": 5,
+            "complete": false,
+            "edits": 0,
+            "draws": 6,
+            "pendingFrame": false,
+            "autonomousMotion": false
+          },
+          "after": {
+            "title": "Parallax Commons",
+            "values": [
+              -0.8,
+              0.64,
+              -0.46,
+              0.76,
+              -0.58,
+              0.44
+            ],
+            "fixed": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "fixedAt": [
+              -0.8,
+              0.64,
+              -0.46,
+              0.76,
+              -0.58,
+              0.44
+            ],
+            "sum": -5.551115123125783e-17,
+            "selected": 5,
+            "complete": true,
+            "edits": 0,
+            "draws": 7,
+            "pendingFrame": false,
+            "autonomousMotion": false
+          }
+        }
+      ],
+      "errors": [],
+      "consoleErrors": [],
+      "remoteRequests": [],
+      "snapshots": [
+        {
+          "label": "parallax-counter-kept-unresolved",
+          "path": "parallax-counter-kept-unresolved.jpg",
+          "artPath": "parallax-counter-kept-unresolved-art.jpg",
+          "state": {
+            "title": "Parallax Commons",
+            "values": [
+              -0.8,
+              0.64,
+              -0.46,
+              0.76,
+              -0.58,
+              0.44
+            ],
+            "fixed": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "fixedAt": [
+              -0.8,
+              0.64,
+              -0.46,
+              0.76,
+              -0.58,
+              0.44
+            ],
+            "sum": -5.551115123125783e-17,
+            "selected": 5,
+            "complete": true,
+            "edits": 0,
+            "draws": 9,
+            "pendingFrame": false,
+            "autonomousMotion": false
+          },
+          "stateBeforeCapture": {
+            "title": "Parallax Commons",
+            "values": [
+              -0.8,
+              0.64,
+              -0.46,
+              0.76,
+              -0.58,
+              0.44
+            ],
+            "fixed": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "fixedAt": [
+              -0.8,
+              0.64,
+              -0.46,
+              0.76,
+              -0.58,
+              0.44
+            ],
+            "sum": -5.551115123125783e-17,
+            "selected": 5,
+            "complete": true,
+            "edits": 0,
+            "draws": 7,
+            "pendingFrame": false,
+            "autonomousMotion": false
+          },
+          "geometry": {
+            "selector": "#print",
+            "box": {
+              "x": 405,
+              "y": 105,
+              "width": 630,
+              "height": 630
+            },
+            "viewport": {
+              "name": "desktop",
+              "width": 1440,
+              "height": 900
+            },
+            "deviceScaleFactor": 1
+          },
+          "image": {
+            "type": "jpeg",
+            "quality": 92,
+            "bytes": 118488,
+            "sha256": "a9c749a448333462b793124644dc181a85b10f86901cba0736122cb33148b4ac",
+            "git_blob": "232af2d08173a44f97bdf8147f550220d11e3e6d"
+          },
+          "artImage": {
+            "type": "jpeg",
+            "quality": 92,
+            "bytes": 75439,
+            "sha256": "4522d46e5b79fd4450f3bec8c0f731a059c6d3de76063698ac4e600d06cc90fc",
+            "git_blob": "34a58992bbff57ed96d693e748a58a516f19ff0b"
+          }
+        }
+      ],
+      "before": {
+        "title": "Parallax Commons",
+        "values": [
+          -0.8,
+          0.64,
+          -0.46,
+          0.76,
+          -0.58,
+          0.44
+        ],
+        "fixed": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "fixedAt": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "sum": -5.551115123125783e-17,
+        "selected": 0,
+        "complete": false,
+        "edits": 0,
+        "draws": 1,
+        "pendingFrame": false,
+        "autonomousMotion": false
+      },
+      "registration": {
+        "initial": [
+          -0.8,
+          0.64,
+          -0.46,
+          0.76,
+          -0.58,
+          0.44
+        ],
+        "final": [
+          -0.8,
+          0.64,
+          -0.46,
+          0.76,
+          -0.58,
+          0.44
+        ],
+        "shifts": 0
+      },
+      "after": {
+        "title": "Parallax Commons",
+        "values": [
+          -0.8,
+          0.64,
+          -0.46,
+          0.76,
+          -0.58,
+          0.44
+        ],
+        "fixed": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "fixedAt": [
+          -0.8,
+          0.64,
+          -0.46,
+          0.76,
+          -0.58,
+          0.44
+        ],
+        "sum": -5.551115123125783e-17,
+        "selected": 5,
+        "complete": true,
+        "edits": 0,
+        "draws": 7,
+        "pendingFrame": false,
+        "autonomousMotion": false
+      },
+      "afterCapture": {
+        "title": "Parallax Commons",
+        "values": [
+          -0.8,
+          0.64,
+          -0.46,
+          0.76,
+          -0.58,
+          0.44
+        ],
+        "fixed": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "fixedAt": [
+          -0.8,
+          0.64,
+          -0.46,
+          0.76,
+          -0.58,
+          0.44
+        ],
+        "sum": -5.551115123125783e-17,
+        "selected": 5,
+        "complete": true,
+        "edits": 0,
+        "draws": 9,
+        "pendingFrame": false,
+        "autonomousMotion": false
+      }
+    },
+    {
+      "file": "works/narrative/rooms_for_leaving.html",
+      "engine": "chromium",
+      "version": "151.0.7922.34",
+      "viewport": {
+        "name": "desktop",
+        "width": 1440,
+        "height": 900
+      },
+      "sha256": "2282d322b38516bcf5465fe7deebd94a29ee80a75cc31507ac077ee2dd728fa1",
+      "intention": "Stay before taking anything away. A voluntary ending can leave the whole house and all three original thresholds intact.",
+      "status": "passed",
+      "checks": [
+        {
+          "label": "the loaded artwork is the sole file in its directory and matches source_manifest",
+          "pass": true
+        },
+        {
+          "label": "the initial Hall offers three doors in a whole reachable house",
+          "pass": true,
+          "details": {
+            "title": "Rooms for Leaving",
+            "current": 7,
+            "currentName": "Hall",
+            "path": [
+              7
+            ],
+            "visited": [],
+            "available": [
+              4,
+              6,
+              8
+            ],
+            "reachable": [
+              7,
+              4,
+              6,
+              8,
+              1,
+              3,
+              5,
+              0,
+              2
+            ],
+            "ended": false,
+            "ending": null,
+            "paused": true,
+            "transition": null,
+            "frames": 0,
+            "pendingFrame": false,
+            "roomCount": 9
+          }
+        },
+        {
+          "label": "staying ends the walk without departure, loss or disconnection",
+          "pass": true,
+          "details": {
+            "title": "Rooms for Leaving",
+            "current": 7,
+            "currentName": "Hall",
+            "path": [
+              7
+            ],
+            "visited": [],
+            "available": [],
+            "reachable": [
+              7,
+              4,
+              6,
+              8,
+              1,
+              3,
+              5,
+              0,
+              2
+            ],
+            "ended": true,
+            "ending": "stayed",
+            "paused": true,
+            "transition": null,
+            "frames": 0,
+            "pendingFrame": false,
+            "roomCount": 9
+          }
+        },
+        {
+          "label": "the actual text identifies voluntary staying while all three thresholds remain",
+          "pass": true,
+          "details": {
+            "after": "You chose to stay. Three thresholds remain open. The house remains whole.",
+            "walk": [
+              "Hall — chose to stay"
+            ],
+            "walkEnd": "You chose to end the walk. Three thresholds remain open. Enter again begins a separate walk."
+          }
+        },
+        {
+          "label": "the ending closes interaction without claiming that the house lost its doors",
+          "pass": true
+        },
+        {
+          "label": "the full-page evidence includes the ordinary text account",
+          "pass": true
+        },
+        {
+          "label": "no page exception",
+          "pass": true,
+          "details": []
+        },
+        {
+          "label": "no console error",
+          "pass": true,
+          "details": []
+        },
+        {
+          "label": "no HTTP or HTTPS request attempted",
+          "pass": true,
+          "details": []
+        },
+        {
+          "label": "the source is unchanged after the encounter",
+          "pass": true
+        }
+      ],
+      "actions": [
+        {
+          "kind": "native-click",
+          "selector": "#stay",
+          "label": "Choose to stay in the initial Hall",
+          "before": {
+            "title": "Rooms for Leaving",
+            "current": 7,
+            "currentName": "Hall",
+            "path": [
+              7
+            ],
+            "visited": [],
+            "available": [
+              4,
+              6,
+              8
+            ],
+            "reachable": [
+              7,
+              4,
+              6,
+              8,
+              1,
+              3,
+              5,
+              0,
+              2
+            ],
+            "ended": false,
+            "ending": null,
+            "paused": true,
+            "transition": null,
+            "frames": 0,
+            "pendingFrame": false,
+            "roomCount": 9
+          },
+          "after": {
+            "title": "Rooms for Leaving",
+            "current": 7,
+            "currentName": "Hall",
+            "path": [
+              7
+            ],
+            "visited": [],
+            "available": [],
+            "reachable": [
+              7,
+              4,
+              6,
+              8,
+              1,
+              3,
+              5,
+              0,
+              2
+            ],
+            "ended": true,
+            "ending": "stayed",
+            "paused": true,
+            "transition": null,
+            "frames": 0,
+            "pendingFrame": false,
+            "roomCount": 9
+          }
+        },
+        {
+          "kind": "native-click",
+          "selector": "summary",
+          "label": "Open the native walk-in-words disclosure",
+          "before": {
+            "title": "Rooms for Leaving",
+            "current": 7,
+            "currentName": "Hall",
+            "path": [
+              7
+            ],
+            "visited": [],
+            "available": [],
+            "reachable": [
+              7,
+              4,
+              6,
+              8,
+              1,
+              3,
+              5,
+              0,
+              2
+            ],
+            "ended": true,
+            "ending": "stayed",
+            "paused": true,
+            "transition": null,
+            "frames": 0,
+            "pendingFrame": false,
+            "roomCount": 9
+          },
+          "after": {
+            "title": "Rooms for Leaving",
+            "current": 7,
+            "currentName": "Hall",
+            "path": [
+              7
+            ],
+            "visited": [],
+            "available": [],
+            "reachable": [
+              7,
+              4,
+              6,
+              8,
+              1,
+              3,
+              5,
+              0,
+              2
+            ],
+            "ended": true,
+            "ending": "stayed",
+            "paused": true,
+            "transition": null,
+            "frames": 0,
+            "pendingFrame": false,
+            "roomCount": 9
+          }
+        }
+      ],
+      "errors": [],
+      "consoleErrors": [],
+      "remoteRequests": [],
+      "snapshots": [
+        {
+          "label": "leaving-counter-stay-before-departure",
+          "path": "leaving-counter-stay-before-departure.jpg",
+          "artPath": "leaving-counter-stay-before-departure-art.jpg",
+          "state": {
+            "title": "Rooms for Leaving",
+            "current": 7,
+            "currentName": "Hall",
+            "path": [
+              7
+            ],
+            "visited": [],
+            "available": [],
+            "reachable": [
+              7,
+              4,
+              6,
+              8,
+              1,
+              3,
+              5,
+              0,
+              2
+            ],
+            "ended": true,
+            "ending": "stayed",
+            "paused": true,
+            "transition": null,
+            "frames": 0,
+            "pendingFrame": false,
+            "roomCount": 9
+          },
+          "stateBeforeCapture": {
+            "title": "Rooms for Leaving",
+            "current": 7,
+            "currentName": "Hall",
+            "path": [
+              7
+            ],
+            "visited": [],
+            "available": [],
+            "reachable": [
+              7,
+              4,
+              6,
+              8,
+              1,
+              3,
+              5,
+              0,
+              2
+            ],
+            "ended": true,
+            "ending": "stayed",
+            "paused": true,
+            "transition": null,
+            "frames": 0,
+            "pendingFrame": false,
+            "roomCount": 9
+          },
+          "geometry": {
+            "selector": "#house",
+            "box": {
+              "x": 160,
+              "y": 102,
+              "width": 1120,
+              "height": 630
+            },
+            "viewport": {
+              "name": "desktop",
+              "width": 1440,
+              "height": 900
+            },
+            "deviceScaleFactor": 1
+          },
+          "image": {
+            "type": "jpeg",
+            "quality": 92,
+            "bytes": 132124,
+            "sha256": "7b56f5ab290d43c2395c621ab3998e04b7e3b30391c2232e32d3ade9a13a130f",
+            "git_blob": "5697c353002a6a972b5c0c1b23308d3c33070e53"
+          },
+          "artImage": {
+            "type": "jpeg",
+            "quality": 92,
+            "bytes": 84787,
+            "sha256": "89a97ccc83c9242c3db6544c4a6e620af5b982c4cd055abdc568f2773bf50673",
+            "git_blob": "4f5d9d939eb2a76bfce91d58f56bc020bae21eed"
+          }
+        }
+      ],
+      "before": {
+        "title": "Rooms for Leaving",
+        "current": 7,
+        "currentName": "Hall",
+        "path": [
+          7
+        ],
+        "visited": [],
+        "available": [
+          4,
+          6,
+          8
+        ],
+        "reachable": [
+          7,
+          4,
+          6,
+          8,
+          1,
+          3,
+          5,
+          0,
+          2
+        ],
+        "ended": false,
+        "ending": null,
+        "paused": true,
+        "transition": null,
+        "frames": 0,
+        "pendingFrame": false,
+        "roomCount": 9
+      },
+      "text": {
+        "after": "You chose to stay. Three thresholds remain open. The house remains whole.",
+        "walk": [
+          "Hall — chose to stay"
+        ],
+        "walkEnd": "You chose to end the walk. Three thresholds remain open. Enter again begins a separate walk."
+      },
+      "after": {
+        "title": "Rooms for Leaving",
+        "current": 7,
+        "currentName": "Hall",
+        "path": [
+          7
+        ],
+        "visited": [],
+        "available": [],
+        "reachable": [
+          7,
+          4,
+          6,
+          8,
+          1,
+          3,
+          5,
+          0,
+          2
+        ],
+        "ended": true,
+        "ending": "stayed",
+        "paused": true,
+        "transition": null,
+        "frames": 0,
+        "pendingFrame": false,
+        "roomCount": 9
+      },
+      "afterCapture": {
+        "title": "Rooms for Leaving",
+        "current": 7,
+        "currentName": "Hall",
+        "path": [
+          7
+        ],
+        "visited": [],
+        "available": [],
+        "reachable": [
+          7,
+          4,
+          6,
+          8,
+          1,
+          3,
+          5,
+          0,
+          2
+        ],
+        "ended": true,
+        "ending": "stayed",
+        "paused": true,
+        "transition": null,
+        "frames": 0,
+        "pendingFrame": false,
+        "roomCount": 9
+      }
+    }
+  ],
+  "errors": [],
+  "sourceManifest": {
+    "file": "source_manifest.json",
+    "bytes": 3278,
+    "sha256": "e6b970ffe0bac9518695fb268248615eb221dd3a6549973fc3e32e357f46e32d",
+    "git_blob": "719c3a84b931c0493643e7583544651aa7b109bb"
+  },
+  "script": {
+    "file": "verification/counter_readings.cjs",
+    "bytes": 15743,
+    "sha256": "a14ed36a7a2eb098ae598316fbf87d21b4bec8d632f8631ba6658be95bb149de",
+    "git_blob": "45cab61086e6b6db9db1e352d6139dd576e402eb"
+  },
+  "browser": {
+    "engine": "chromium",
+    "version": "151.0.7922.34"
+  },
+  "finished": "2026-12-09T03:31:10.837Z",
+  "failures": 0
+}

@@ -106,13 +106,15 @@ This is a bounded mechanical fiction made from rigid pieces and constraints. Pie
 
 The visitor selects words from a private letter, in chosen order, to make a public sentence. A selected word becomes unavailable for another selection and leaves a dark, faintly readable impression behind. The cost is disrupted grammar and lost availability rather than complete erasure of information.
 
-The recorded short reading **YOU COULD STILL BE EXPECTED** already established the contrast between the private serif voice and public declaration. The chosen gallery encounter extends it: **WE KEPT A PLACE WHERE SOMEONE COULD STILL LEAVE**. Taking the second “a” leaves “You called it a home” intact while removing the other speaker's “a place.” The whole departure line becomes dark impressions. The public assertion grows more assured as its private source becomes fragmented. [Recorded second reading](https://github.com/techrote/autoart/actions/runs/48206000210)
+The final gallery encounter seals **WE EXPECTED YOU** after three selections. The dark source impressions remain conspicuous: We and You have been taken from their sentences, and expected leaves the letter's last promise suspended. The untouched I remains in the private letter while the public poster speaks as We. Its two-line declaration sits within a generous red field. The visible 03/09 count and set-in-type stamp establish an early, deliberate completion. Its address can be welcoming, disappointed or accusatory. [Actual early seal](evidence/counter-readings/unsaid-counter-we-expected-you.jpg)
+
+This choice replaced the earlier gallery reading **WE KEPT A PLACE WHERE SOMEONE COULD STILL LEAVE**. That nine-word encounter takes the second “a,” leaves “You called it a home” intact and darkens the whole departure line. It makes the private cost exceptionally clear, but its fluent use of the full allowance can also suggest an intended solution. The shorter reading gives the two surfaces more room to disagree. The earlier plate and its exact provenance remain in the exhibition as an [alternate reading](evidence/counter-readings/unsaid-a-place-to-leave-reference.jpg), following the [recorded second encounter](https://github.com/techrote/autoart/actions/runs/48206000210).
 
 The kinetic passage is justified by this exchange. Actual sampled frames connect the fixed source mark, the moving word, and its larger receiving register. During travel, the destination follows the current text layout; a window resize settles outstanding flights immediately. The settled word remains without a moving duplicate. The compact phone composition keeps the complete letter and the beginning of the poster in one continuous encounter.
 
 Keyboard focus originally moved away when a selected native button was disabled. Capturing its state before that mutation corrected the next-word sequence. A separate resize failure belonged to a witness that had requested the existing viewport size; correcting that witness did not excuse the source's focus defect.
 
-The vocabulary strongly directs interpretation toward home, departure and belonging, while the poster grants authority to almost any selection. The fluent gallery sentence must therefore remain one reading among others. Awkward, coercive, partial and one-word statements have equal standing; nine words are a limit, not a target. [Source note](works/narrative/the_unsaid.md)
+The vocabulary strongly directs interpretation toward home, departure and belonging, while the poster grants authority to almost any selection. The gallery's short declaration remains one reading among others. Awkward, coercive, partial and one-word statements have equal standing; nine words are a limit, not a target. [Source note](works/narrative/the_unsaid.md)
 
 ### [Parallax Commons](works/narrative/parallax_commons.html)
 
@@ -170,3 +172,36 @@ The gallery presents uncropped captures from the retained HTML sources. Rooms an
 The narrative row keeps three different kinds of object visible: a letter beside a poster, a layered optical sheet, and an itinerary made spatial. The overview gives these works equal frames without cropping them into a common aspect ratio. Matching margins and backgrounds let their proportions remain different.
 
 The optional **Another way in** disclosures separate the pictured state from the invitation. The Mending invitation, for example, begins with a small seam even though its selected image shows a later, longer gap. Three additional routes bring the exhibition’s comparisons into the catalogue itself: a common allowance, a source changed by transfer, and continuation after loss. Neither the images nor the routes prescribe a correct final composition. The full works open into fresh encounters.
+
+
+## When the invitation is declined
+
+A late critical pass examined three deliberately small narrative encounters: a three-word seal, six initial optical views kept without adjustment, and a decision to remain in the first room. These were actual offline Chromium encounters with the retained sources, using native controls and the browser's reduced-motion preference. They passed forty-two case checks without changing any artwork file. The [manifest](evidence/counter-readings/manifest.json) records the exact actions, before-and-after states, source identities and captured images.
+
+Their purpose was curatorial. The exhibition's selected aftermaths should not make a dense alteration, a full allowance or an extended itinerary look compulsory. A visitor may accept an inherited composition, end an incomplete exploration, or make a claim that resists the suggested reading.
+
+### A claim before the allowance is spent
+
+The early Unsaid seal changed the final gallery selection. **WE EXPECTED YOU** takes only three widely separated word objects, then refuses the six remaining places in the public measure. The private letter retains twenty-five unextracted words, but sealing closes further extraction for this reading. Its large red field is not waiting to be filled: the counter and stamp declare the choice finished.
+
+The three blue impressions are fewer than in the former nine-word plate, yet they take the letter's collective speaker, its addressee and its final expected return. The poster's confident typography does not resolve whether its address promises welcome or makes a demand. This is a more open encounter at catalogue scale, while the fuller reading remains an alternative with a stronger band of visible private depletion.
+
+The invitation was consequently revised to **Read what remains before taking the next word. Seal the reading when it has said enough.** It directs attention to the exchange without prescribing a particular sentence or word count. Placed beside Plate's completed four-proof edition, the early seal also makes a useful difference visible: a finite allowance can be met by a decision to stop before filling it.
+
+### Keeping the inherited disagreement
+
+In [Parallax's contrary encounter](evidence/counter-readings/parallax-counter-kept-unresolved.jpg), all six initial views were kept with zero registration edits. The initial values were already unequal; this was not a neutral or blank sheet. The image remains unsettled, with MADE, A ROOM, THROUGH, FOR and FIRST competing within the crossing architecture and road.
+
+Small keep marks, the print's declaration that the views are kept, and the six-of-six count make acceptance perceptible. The slider's disabled state confirms a consequence that the object has already named. The visitor has ratified a difficult inherited mixture and closed further negotiation until unbinding.
+
+This encounter does not demonstrate redistribution: no view was shifted, so no other band had to compensate. The previously selected negotiated sheet remains the gallery plate because its intervention is more particular and its contested phrases more readable. The unchanged registrations belong beside it as a valid, quieter commitment, with a greater dependence on the work's labels.
+
+### Staying before making a history
+
+The [Hall ending](evidence/counter-readings/leaving-counter-stay-before-departure.jpg) leaves the house whole. No floor has folded, the carried strip remains empty, and the underlying graph still connects all nine rooms. The decision closes this itinerary while all three original thresholds remain present in the house. The ending text and the opened account explicitly distinguish that voluntary stop from a dead end.
+
+The miniature remains worth looking at, and its full-page account makes the restraint intelligible. Its art crop alone is less decisive. The carried strip's “not yet” wording and the still-visible crossing instructions retain some anticipation after the walk has ended. The prominent ending resolves that ambiguity, but this remains a reservation about the quietest closure.
+
+The Roof garden aftermath stays in the gallery. Its removed floors, inaccessible untouched Vestibule and carried objects make several kinds of consequence spatially immediate. The intact Hall is retained as a counter-reading: it establishes that the exhibition does not require a visitor to incur loss simply to produce a more dramatic picture.
+
+These encounters support retaining the minimal endings without using them as evidence for transformations that never occurred. What can happen next has changed; how much the current image changes varies. That distinction also connects them to the living works: Borrowed Rooms makes common cost immediately spatial, while Canopy's spent opportunities become most consequential through growth that can no longer occur.

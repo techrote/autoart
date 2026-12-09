@@ -81,15 +81,15 @@
     {
       "key": "unsaid",
       "work": "works/narrative/the_unsaid.html",
-      "artifact_id": 16238017304,
-      "archive_sha256": "3ea27ba54a496e21420cfb8499543a0423813a10706fe3113db2e2c03cb21f31",
-      "manifest": "curated/manifest.json",
+      "artifact_id": 16245557248,
+      "archive_sha256": "a1dc691c3c23bce93e7f137a538f19a84af1bb1e3db981ca8d4e3f9c1a4cd948",
+      "manifest": "manifest.json",
       "engine": "chromium",
       "viewport": "desktop",
-      "snapshot": "unsaid-curated-02-a-place-to-leave",
-      "caption": "One public reading",
+      "snapshot": "unsaid-counter-we-expected-you",
+      "caption": "A reading, sealed early",
       "background": "#e9e6d9",
-      "invitation": "Make a public claim that leaves room for departure. Notice what the private letter gives up to say it."
+      "invitation": "Read what remains before taking the next word. Seal the reading when it has said enough."
     },
     {
       "key": "parallax",

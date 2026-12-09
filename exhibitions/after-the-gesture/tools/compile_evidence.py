@@ -161,6 +161,8 @@ def main():
     functional = check_current([r for r in rows if r[1]["kind"] == "functional"], functional_expected, sources)
     curated = check_current([r for r in rows if r[1]["kind"] == "curated"], curated_expected, sources)
     motion = check_current([r for r in rows if r[1]["kind"] == "motion"], motion_expected, sources)
+    counter_expected = {(file,) for file in WORKS if file.startswith("works/narrative/")}
+    counter = check_current([r for r in rows if r[1]["kind"] == "counter"], counter_expected, sources)
 
     raw = args.catalogue_manifest.read_bytes()
     catalogue_manifest = json.loads(raw)
@@ -183,12 +185,13 @@ def main():
         "exhibition": "INTERACTIVE-EXHIBITION-RENAISSANCE-001",
         "baseline": {"commit": BASE, "historical_files_checked": len(historical), "files": historical},
         "retained_sources": sources, "archived_manifests": manifest_records,
-        "coverage": {"functional": functional, "motion": motion, "curated": curated, "catalogue": catalogue},
+        "coverage": {"functional": functional, "motion": motion, "curated": curated, "counter": counter, "catalogue": catalogue},
         "counts": {"functional_cases": len(functional), "motion_cases": len(motion),
-                   "curated_cases": len(curated), "catalogue_cases": len(catalogue),
+                   "curated_cases": len(curated), "counter_cases": len(counter), "catalogue_cases": len(catalogue),
                    "functional_checks": sum(len(r["checks"]) for r in functional),
                    "motion_checks": sum(len(r["checks"]) for r in motion),
                    "curated_checks": sum(len(r["checks"]) for r in curated),
+                   "counter_checks": sum(len(r["checks"]) for r in counter),
                    "catalogue_checks": sum(len(r["checks"]) for r in catalogue)},
         "limits": [
             "Current coverage is matched by exact artwork SHA-256, not merely by title or a successful workflow.",
@@ -217,6 +220,7 @@ This record resolves evidence against the **exact retained HTML sources**. It do
 - **36 functional artwork cases:** all nine independent files in Chromium and Firefox, at desktop 1440 × 900 and mobile-sized 390 × 844 viewports.
 - **8 actual-clock motion encounters:** every moving work; Parallax Commons is intentionally still between gestures.
 - **18 curated second encounters:** every work at desktop 1× and an emulated 390 × 844 layout at device scale factor 2.
+- **3 contrary narrative readings:** an early three-word seal, six initial views kept without shifting, and a stay before departure.
 - **8 generated-catalogue cases:** ordinary and portable editions in both engines and both standard layouts.
 - **144 historical file identities:** every baseline Git blob remains exact.
 
@@ -241,6 +245,8 @@ The aggregate matched counts are **""" + str(counts["functional_checks"]) + """ 
 | [Revised material and isolated-file encounter](https://github.com/techrote/autoart/actions/runs/48201038596) | All thirty-six artwork cases, four ordinary gallery cases and four Ridge study cases passed. Four portable verification cases stopped at a missing physical review file in the QA checkout, after their artwork opens/downloads. Synchronizing the complete delivery tree fixed that packaging defect. |
 | [Adopted Ridge and second encounters](https://github.com/techrote/autoart/actions/runs/48206000210) | All twelve selected normal cases, eighteen second encounters and two current-source motion encounters passed. |
 | [Final Rooms wording](https://github.com/techrote/autoart/actions/runs/48209009348) | Four functional cases, two curated encounters and one actual-clock motion encounter passed for the exact final two-line label revision. |
+
+The later [contrary readings](https://github.com/techrote/autoart/actions/runs/48221404167) passed forty-two additional case checks against the unchanged narrative sources. Their direct images and full manifest are retained under evidence/counter-readings/. Independent visual review promoted the early three-word Unsaid seal to the gallery; the earlier nine-word plate and its provenance remain alongside the contrary readings.
 
 The selected gallery images are exact JPEG bytes from recorded encounters. [selection.json](evidence/selection.json) binds every one to its archive digest, source hash, case, snapshot and image identity. The gallery builder refuses a preview from a different artwork source.
 
