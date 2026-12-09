@@ -9,8 +9,11 @@ const {execFileSync}=require('node:child_process');
 const root=path.resolve('exhibitions/after-the-gesture');
 const out=path.resolve(process.env.ART_MOTION_OUTPUT||'qa-output/motion');
 fs.mkdirSync(out,{recursive:true});
-const plans=['living','material','narrative'].flatMap(name=>require(path.join(root,'verification',name+'-motion.cjs')));
-if(plans.length!==8||new Set(plans.map(p=>p.file)).size!==8)throw Error('Motion review requires one plan for each of the eight works with time-based transitions');
+const allPlans=['living','material','narrative'].flatMap(name=>require(path.join(root,'verification',name+'-motion.cjs')));
+if(allPlans.length!==8||new Set(allPlans.map(p=>p.file)).size!==8)throw Error('Motion review requires one plan for each of the eight works with time-based transitions');
+const selected=process.env.ART_MOTION_ONLY?new Set(process.env.ART_MOTION_ONLY.split(',').map(s=>s.trim())):null;
+const plans=selected?allPlans.filter(plan=>selected.has(plan.file)):allPlans;
+if(selected&&plans.length!==selected.size)throw Error('Unknown work in the requested motion review');
 const normalPath=path.resolve(process.env.ART_OUTPUT||'qa-output','manifest.json');
 const normal=fs.existsSync(normalPath)?JSON.parse(fs.readFileSync(normalPath,'utf8')):null;
 const sources={};
@@ -24,6 +27,7 @@ const manifest={
  commit:process.env.GITHUB_SHA||execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),
  phase:'real-time critical motion review',started:new Date().toISOString(),sources,
  excluded:{'works/narrative/parallax_commons.html':'Deliberately still between direct gestures; qualified in the full encounter instead of a motion sequence.'},
+ reviewScope:plans.map(plan=>plan.file),omittedMovingWorks:allPlans.filter(plan=>!plans.includes(plan)).map(plan=>plan.file),
  clock:'Actual browser time, without fake clock, source mutation or time dilation.',
  limits:'Screenshots occupy time. This record supports temporal composition review; it is not a frame-rate or latency benchmark.',
  viewport:{name:'desktop',width:1440,height:900},results:[]

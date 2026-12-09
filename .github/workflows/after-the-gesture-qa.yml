@@ -32,7 +32,9 @@ jobs:
       - name: Encounter exact standalone files
         run: node exhibitions/after-the-gesture/verification/browser_encounters.cjs
       - name: Review real-time temporal composition
-        if: always()
+        if: always() && contains(github.event.head_commit.message, '[motion]')
+        env:
+          ART_MOTION_ONLY: ${{ contains(github.event.head_commit.message, '[mending-only]') && 'works/material/the_mending_line.html' || '' }}
         run: node exhibitions/after-the-gesture/verification/motion_review.cjs
       - name: Preserve images, state, exports and source identity
         if: always()

@@ -71,13 +71,30 @@ def make_portable(index: str, sources: dict[str, str]) -> str:
         for file in sorted(set(re.findall(r'href=[\"\']([A-Z_]+\.md)[\"\']', index)))
     }
 
+    def add_download(match: re.Match[str]) -> str:
+        anchor = match.group(0)
+        file = re.search(r'href="(works/[^\"]+\.html)"', anchor).group(1)
+        title = re.search(r"<title>(.*?)</title>", sources[file], flags=re.I | re.S).group(1).split(" — ")[0]
+        label = html.escape("Save " + html.unescape(title) + " as HTML", quote=True)
+        return anchor + f'<a class="save" aria-label="{label}" href="{file}" download="{Path(file).name}">Save HTML ↓</a>'
+
+    portable, links = re.subn(r'<a\b[^>]*class="open"[^>]*>.*?</a>', add_download, index)
+    if links != 9:
+        raise ValueError("The catalogue must offer one opening link for each work")
+    portable = re.sub(
+        r'<p data-keeping>.*?</p>',
+        '<p>Use “Save HTML” to keep any artwork for a new encounter. Move that file to another folder and open it in a browser. '
+        'Choices last while the artwork remains open. Reloading or its fresh-start control begins again.</p>',
+        portable,
+    )
+
     def local_link(match: re.Match[str]) -> str:
         file = match.group(2)
         if file not in sources and file not in documents:
             raise ValueError(f"Unknown local catalogue link: {file}")
         return f'href="#work-opening" data-file="{html.escape(file, quote=True)}"'
 
-    portable = re.sub(r'href=([\"\'])(works/[^\"\']+\.html|[A-Z_]+\.md)\1', local_link, index)
+    portable = re.sub(r'href=([\"\'])(works/[^\"\']+\.html|[A-Z_]+\.md)\1', local_link, portable)
     # HTML's script tokenizer sees closing tags even in JSON strings. Escaping
     # every less-than character preserves the source after JSON.parse while
     # preventing an embedded artwork from closing its containing data element.

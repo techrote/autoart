@@ -65,7 +65,7 @@ const clean=s=>String(s).replace(/[^a-z0-9_-]+/gi,'-').slice(0,95);
        save();return state;
       };
       const download=async(action,label)=>{
-       const pending=page.waitForEvent('download');await action();const item=await pending;
+       const [item]=await Promise.all([page.waitForEvent('download'),action()]);
        const error=await item.failure();check(!error,'Export completed',{error});
        const suggested=item.suggestedFilename(),dest=path.join(dir,clean(label||suggested)+'-'+suggested);
        await item.saveAs(dest);const bytes=fs.readFileSync(dest);

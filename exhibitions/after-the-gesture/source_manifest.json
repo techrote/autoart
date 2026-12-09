@@ -35,15 +35,15 @@
       "file": "works/material/a_country_of_sediment.html",
       "title": "A Country of Sediment — After the Gesture",
       "bytes": 21290,
-      "sha256": "44511bc208fa346df67139b643b325a3163ae74d7816cf874f5578aec2e22a1a",
-      "git_blob": "3e64f95125bfbfceea0dc394826aa13d73939b1b"
+      "sha256": "b19e0276dff524d76fa139a88b39b0575e0debc722e4a518b0096245d3adf189",
+      "git_blob": "ac045e73a2d4ba366d5204fe9ad9ab2fb1a7035f"
     },
     {
       "file": "works/material/the_mending_line.html",
       "title": "The Mending Line — After the Gesture",
-      "bytes": 23921,
-      "sha256": "c38142bf01589f847c50b5b63efdca31b586631ef1b27bc33cfc509fa3285bb7",
-      "git_blob": "08ea71c3fd02ab9d69c49f5985541d375db4da12"
+      "bytes": 24878,
+      "sha256": "8594a8fbe509df83932c1e6729fa7dd2cb371aa19a2cae9c23be72a3230f5a02",
+      "git_blob": "d9688f6619891e1787f15fae83b685e2aba188c2"
     },
     {
       "file": "works/narrative/the_unsaid.html",
@@ -69,14 +69,14 @@
   ],
   "catalogues": {
     "index.html": {
-      "bytes": 21416,
-      "sha256": "21e4d6893c1ffb9e9ba4f1fd6e957592c2b4473e42bec63af2de90a7873fe8b5",
-      "git_blob": "c31b74a3163146484fe936add57b9b5a3d5034ff"
+      "bytes": 20357,
+      "sha256": "3d48ac7ccf6bba266f38696d1425425f0b45aac6cdf2311beebc8a299e353cdd",
+      "git_blob": "97b02a086fc203436738707eb705578219b73095"
     },
     "exhibition.html": {
-      "bytes": 241805,
-      "sha256": "1984e71f7ba0a1915c1ad70870931894f61e6fa82ce75d53d0e4ec9bda30ee00",
-      "git_blob": "f0f4239b6f407bb2b5c6a1053a4369caea2b67ab"
+      "bytes": 242704,
+      "sha256": "d0d0d3984ff5c8140de486153055fe5895d92800ed249aa99ad49a61172f8d52",
+      "git_blob": "a9110ef6af7a5447b502e7bb1352dbbc30164128"
     }
   },
   "rebuild": "python3 tools/build_exhibition.py"
