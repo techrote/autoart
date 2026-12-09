@@ -1,124 +1,163 @@
 # After the Gesture — curatorial review
 
-**Exhibition curator:** the supervising Astra parent.  
-**Specialist directions:** living systems, material consequence, and narrative / optical objects.  
-**Status:** working critical record; the retained sources still require a final browser qualification after revisions.  
-**Exhibition:** INTERACTIVE-EXHIBITION-RENAISSANCE-001. This document belongs to this independent exhibition. It is not an entry in AUTOART's serial critique sequence.
+**Curator and independent critic:** the supervising Astra parent.  
+**Exhibition:** INTERACTIVE-EXHIBITION-RENAISSANCE-001.  
+**Decision:** nine works retained after critical revision, direct-file encounters and independent image review.
+
+This review belongs to the separate exhibition. It does not take a place in AUTOART's numbered critique sequence or assume any of its historical critic identities.
 
 ## The proposition
 
-The common subject is a changed future. An action should alter what can happen next: a larger room costs other rooms space; a print consumes its source; a departed room cannot be entered again. The visitor meets an existing composition and assumes responsibility for a change to it.
+An action in this exhibition changes what can happen next. A room acquires a larger share of a finite floor. A sheet takes pigment that a later sheet cannot take again. A word becomes unavailable to the next public sentence. The visitor meets a composition that already has a character, then becomes responsible for a particular alteration.
 
-This gives the exhibition a coherent argument without making the three specialists use one rendering language. The living works offer a plan, a relief and a branching specimen. The material works offer a printing table, a geological section and a suspended enamel panel. The narrative works offer a letter and poster, a registered optical sheet and a house that becomes a carried sequence.
+That requirement shaped both the selection and the criticism. The opening had to be worth disturbing. A gesture had to produce an intelligible consequence. The altered work had to remain worth looking at after the hand stopped. Correct arithmetic was necessary where a work promised conservation, but arithmetic alone could not establish artistic success.
 
-The initial compositions matter. A visitor should have something worth disturbing, rather than an empty field waiting for a decorative effect. Stillness also matters. A settled object should remain available to look at; ongoing motion needs a reason in its material or structure.
+The three directions retain different formal languages. Living systems offers an irregular plan, an authored drainage map and a branching specimen. Material consequence offers a printing table, a cut section and a suspended enamel panel. Readings and objects offers a private letter beside a poster, an optical sheet, and a house whose possible walks diminish. Their relationship comes from the commitments they make to the visitor, rather than a common visual effect.
 
-The principal criteria are visible consequence, formal distinction, intelligible agency and a meaningful remainder. Numerical correctness supports those criteria but does not establish artistic success. A conserved quantity that the image conceals is an unfinished artistic problem.
+The title also leaves room for stillness. Boundary negotiation comes to rest. A print reveal ends. Rain stops before the remaining water finishes working. A kept optical sheet has no autonomous motion at all. These different temporal forms are part of the exhibition; there is no shared animation rhythm imposed on them.
+
+The selected gallery images show particular encounters, rather than required outcomes. Every work opens afresh. A small intervention, an unfinished sentence or a decision to stay can be as complete an encounter as a heavily altered object.
 
 ## Living systems
 
-### Borrowed Rooms
+### [Borrowed Rooms](works/living/borrowed_rooms.html)
 
-The irregular plan treats area as a shared allowance. Granting a room more space changes the whole distribution. Division introduces another claim into the same finite field. The nested walls and small light wells make the colored polygons read as occupied rooms rather than a neutral tessellation.
+**Retain: a convincing spatial account of a shared allowance.**
 
-The full desktop image after a grant is convincing: the chosen teal room becomes a large, uneven presence and forces the adjoining shapes into another composition. The cool field, acidic yellow and limited pale rooms provide enough visual hierarchy to make redistribution readable. The repeated roof-like inset pattern is the most conventional formal element; its restraint is preferable to additional furniture that would obscure the moving boundaries.
+Granting area to one room changes the claims of the others. Division introduces another room without creating another floor. The architectural reading comes from a restrained vocabulary: thick dividing edges, nested terraces and small light wells. The terraces outline current shapes; they are not recordings of previous wall positions.
 
-**Required revision:** actual rapid input revealed that successive divisions could erase existing neighboring polygons. Distinct child sites alone were insufficient. The geometric mutation and the subsequent relaxation must preserve positive areas for every existing room, including before an animation frame runs. A model-only equilibrium check did not establish that property.
+The final chosen plan is notably unequal. Two large lavender territories and a broad teal room dominate the middle, while a small new room occupies the lower edge. The diagonal division gives this asymmetry a compositional structure. In the recorded second encounter, nine accepted changes and two divisions produce 22 rooms; the largest occupies about 12.17% of the floor and the smallest about 1.59%. The same relationships survive the narrow composition. [Encounter evidence](https://github.com/techrote/autoart/actions/runs/48206000210)
 
-**Required presentation revision:** the original mobile canvas occupied a shallow strip in a tall stage, and a desktop Chromium resize could put the canvas over the controls. The corrected stage sizing needs actual browser and image confirmation.
+This retention followed a substantial correction. Rapid successive divisions originally made neighbouring cells disappear before a later frame could relax the diagram. Distinct child positions did not solve the problem. The accepted implementation preserves the old affine power functions when dividing, checks that the mutation keeps positive cells, and uses a coupled shared-wall solve to approach the new area allocation. The browser replay checks intermediate frames as well as the settled result. A second correction replaced the collapsed phone canvas and the desktop canvas that could cover its controls. These were failures of the artwork's encounter, even when an opening-only check had passed.
 
-### The Dividing Ridge
+Actual temporal frames show a boundary negotiation rather than unrelated motion inside decorative polygons. The repeated insets remain a conventional element, but they make compression readable and leave the shared walls clear. Adding furniture would make those changes harder to see. The final control wording, **Hold walls / Let walls move**, also avoids implying that releasing motion gives an allocated share back. [Mechanism and revision record](works/living/borrowed_rooms.md)
 
-A local cut or raised line redirects a drainage system whose three outfalls share one terrain. The outfall bar makes a distant consequence readable, while retained channels distinguish previous routes from present ones. This is a bounded drainage fiction, not a calibrated hydrological prediction.
+### [The Dividing Ridge](works/living/the_dividing_ridge.html)
 
-The acted image demonstrates the central idea: the western catchment acquires a much larger share after a short cut. The land keeps a record of routes that have lost their role. The relatively quiet relief and the fine lines give the work a different temporal scale from the printing and fracture pieces.
+**Retain the revised terrain and routing study as the work.**
 
-The opening has two weaknesses. Near-black relief troughs flatten parts of the terrain into holes, and the many parallel tributaries look like a comb. Source review connected the latter to priority-flood predecessor order, rather than an authored choice about land. Replacing one routing convention without changing the smooth slopes only rotates the artifact. A comparative terrain and routing study is therefore warranted; a softer relief floor should let the surface read as land.
+A short change to the land can redirect a much larger catchment. The relief, three coloured drainage systems and outfall strip make that relationship available at different scales. The edited heights determine subsequent drainage. The pale archive of abandoned channels records previous routes; it does not cut extra valleys or secretly steer later water.
 
-**Retention condition:** a revised image must improve tributary hierarchy while retaining guaranteed drainage, meaningful capture by a short gesture, and the visible history of former routes. The mobile stage correction is also pending qualification.
+The first version's near-black troughs read as holes, while long parallel tributaries made parts of the map look mechanically combed. Changing the routing convention alone merely rotated the regularity. The retained revision combines a lighter relief floor, finer authored terrain structure and steepest descent over the filled drainage surface. The ground now reads continuously beneath the river systems. Regular fans remain visible, especially beside a straight imposed ridge, and the work should be read as an authored drainage geometry rather than naturalistic geology.
 
-### The Unfinished Canopy
+The second encounter earns its three stages. An eastern capture changes the west/south/east allocation to 3,307 / 1,925 / 5,328 cells. Raising a lower barrier returns much of that territory southward. A later western cut leaves 6,319 / 963 / 3,278. All stages discharge the same 10,560 rainfall units, while the recorded archive grows. The final image is less evenly balanced than the intermediate map, but its small surviving southern system makes the consequence more specific. The imposed lower band, the new western route and the former central channel coexist. [Actual sequence and exact-source qualification](https://github.com/techrote/autoart/actions/runs/48206000210)
 
-The visitor begins with a mature, asymmetric crown. Moving the light affects new growth; existing wood does not swivel to comply. Cutting removes connected descendants, and opportunities already consumed remain spent. This is more consequential than drawing a plant toward the pointer without history.
+The held map remains fully interactive: changing land still changes drainage. Motion adds a visible current to an otherwise stable route system. Sampled frames establish changing current pixels and unchanged routing; they do not, by themselves, justify a claim about the subjective impression of downstream movement. [Source note](works/living/the_dividing_ridge.md)
 
-The large opening is delicate and sufficiently complete to make intervention a decision. The pale field, dry colored leaves and small aperture of light work well together. A relocated light produces a new lower-right extension while the old crown remains recognizable. A severe cut leaves a short live stem against an almost vanished ghost of the former crown. That loss is a convincing image rather than a failure to keep the screen busy.
+### [The Unfinished Canopy](works/living/the_unfinished_canopy.html)
 
-The lower-left branch fan is unusually parallel and the terminal leaf pairs are repetitive. These remain formal reservations, not reasons to impose botanical realism on a clearly drawn specimen. A gentler pruning and regrowth encounter will help judge the work between its complete crown and extreme loss.
+**Retain: loss and later growth produce a particular new form.**
 
-**Retention condition:** preserve the restrained image, verify deliberate pruning and held behavior in the corrected responsive frame, and show that a modest cut can lead to a particular subsequent growth pattern.
+The mature opening makes pruning consequential. Existing wood does not swivel toward a relocated light. Cutting removes connected descendants, leaves a pale drawing of their former place, and keeps already consumed opportunities spent. Moving the aperture renews its local opportunities; it does not restore the consumed fixed background field.
+
+The selected encounter removes an outer upper-right limb, then places light low on the left. The live crown keeps its oblique upper structure while a new fan forms around the lower aperture. The gap does not simply fill again. The actual cut removes 239 segments, leaving 1,601 nodes; later stages reach 1,822 and 1,935 connected nodes. At the last recorded state, the local opportunities have been exhausted and growth has rested. [Actual second encounter](https://github.com/techrote/autoart/actions/runs/48206000210)
+
+The near-parallel lower ribs remain a formal reservation and an identifying feature. They suggest both a botanical specimen and a suspension structure. The dry leaf pairs and restrained field are sufficient; additional foliage would obscure the relation between surviving structure and new attention.
+
+A final image cannot identify the age of every live branch. New and old growth share a palette, and the ghost is exceptionally faint on a narrow display. That history is learned through making the encounter, not completely decoded from a thumbnail. The surviving graph and spent opportunities constrain growth; the ghost supplies a visible record. The corrected responsive stage and the observed growth sequence support retention without amplifying the ghost into a diagrammatic annotation. [Source note](works/living/the_unfinished_canopy.md)
 
 ## Material consequence
 
-### The Plate Remembers
+### [The Plate Remembers](works/material/the_plate_remembers.html)
 
-A finite inked plate and a sheet of paper are present before the first action. Rubbing changes transfer pressure. Lifting an impression moves actual ink from source to proof, and four retained proofs make depletion legible as a sequence. Mirroring gives the transfer a physical orientation.
+**Retain: the four-sheet edition is an authored distribution of material.**
 
-The authored ochre, red and dark forms hold together before printing. In the four-proof image, the large current impression and the row of earlier pulls are an effective composition in their own right. Their diminishing density makes the premise visible. The source remains an object with residue, rather than disappearing when its purpose is exhausted.
+The plate and paper are present before the first action. Rubbing establishes local pressure; lifting performs the actual transfer into a reversed impression. A finite ink inventory and four retained sheets give subsequent gestures a changed source to encounter.
 
-An earlier material proposal, a finite-pigment wash, was rejected before integration because it was too close to the published Second Shore. The monotype's transfer, reversal and limited edition provide a distinct material argument.
+The ochre body, red passage and dark rising form are strong enough to carry the opening. The selective second encounter then makes four distinct proofs: an ochre emphasis, a forceful red band, a dark rising form and a pale remainder. Returning to the first proof is the strongest single gallery state. Its earlier richness appears beside the plate depleted by all four transfers, with the complete edition below. Looking back does not restore the source.
 
-**Required revision:** the original phone layout reduced the source and sheet to roughly postage-stamp size while leaving most of the stage unused. Labels collided. Passing a horizontal overflow check did not make that presentation acceptable. The stage and canvas sizing have been corrected, with geometric guards; the next actual mobile image must establish the result.
+The recorded pigment quantities support the visible distinction: the first proof's transferred material is about 57.6% ochre, the second about 54.5% red, and the third about 57.5% dark pigment. These are proportions of material, not percentages of perceived colour. Overlapping shapes continue to transfer together. [Actual selective edition](https://github.com/techrote/autoart/actions/runs/48206000210)
 
-### A Country of Sediment
+An initial wash proposal was rejected before integration because its material argument was too close to the published **Second Shore**. Reversal, selective pressure and a limited edition give this work a different identity. Its first phone layout was also rejected: the source and paper were too small within a largely empty stage, and labels collided. The corrected narrow compositions make both objects usable, keep the proof row legible, and separate the captions even at 280 pixels.
 
-The section keeps mineral layers and a remembered surface. A score is a weakness for weather to find, rather than an instant excavation. Water transports material, and what leaves one place becomes part of another. It is a finite, stylized section rather than a claim to geological accuracy.
+The short reveal is deliberately modest. Transfer commits at the lift; the larger paper is then uncovered. It is not a calibrated simulation of peeling a flexible sheet. The later difference between proofs carries more meaning than a more elaborate reveal would. [Source note](works/material/the_plate_remembers.md)
 
-The palette and cut section establish a clear material identity. The quiet upper field is useful: it distinguishes a profile under weather from the Ridge's densely occupied plan. On a narrow display the same section becomes a steep, convincing cliff.
+### [A Country of Sediment](works/material/a_country_of_sediment.html)
 
-The first acted browser images do **not** yet make the consequence strong enough. After three storms, the initial profile still dominates, and the old surface is too faint and close to the new one to carry the distinction. Correct conservation and measurable erosion cannot substitute for a visible change in the work.
+**Retain the revised response to a shallow score.**
 
-**Required revision:** let water penetrate to a shallow scored plane and reduce that weakened material's resistance to slumping. Relocation should follow the depth and placement of the viewer's mark, with intact strata retaining their resistance. The old surface should remain readable over water and deposited material. Compare the same storms with and without a score. Increasing destruction indiscriminately or adding texture would not resolve the artistic problem.
+A score establishes weakness without instantly excavating a channel. Rain can reach the weakened layer, carry mineral away and deposit it elsewhere. The section's broad coloured strata and quiet upper field give this process a different scale and orientation from the Ridge.
 
-### The Mending Line
+The first acted images were insufficient. After several storms, the opening profile still dominated and the old contour was too faint to carry the difference. Conservation and measurable erosion did not resolve that visual failure. The accepted revision allows water to reach an existing shallow scored plane and reduces that weakened place's resistance to local settlement. The old contour remains readable over water. Material is relocated rather than deleted to manufacture a dramatic effect.
 
-Two pins suspend a patterned enamel panel. Pulling develops strain and fatigue in its joints; fracture changes which pieces carry the load. Copper repairs preserve the gap and displacement at the time of repair. They do not restore an earlier picture, and later loads encounter a different structure.
+The chosen second encounter works near the cliff's foot. One storm empties a marked place; rain moved uphill then delivers new ground into it. The resulting lower curve, warm deposit and separated previous contour make a restrained local change. In the recorded witness, a column moves from height 38 to 34.77066, then 41.21311 and 42.93380 cells, while all 397 scored coordinates remain. That sequence establishes vacancy and reoccupation. A single image cannot establish the same claim. [Actual sequence](https://github.com/techrote/autoart/actions/runs/48206000210)
 
-The repaired-and-pulled-again browser image earns retention. The absent center, the hanging and fallen fragments, and the narrow copper bridge are visually clear. The broken printed curve carries the loss through the picture. Empty space below the initial panel is justified by the later fragments, so enlarging the intact mobile object to fill that space would weaken the sequence.
+The weakness belongs to a place in the grid, not to the identity of transported grains. Material arriving there can inherit the old score. The held gallery aftermath still contains some water; in the separate actual-clock encounter, rain ends and the remaining water continues working until the section reaches its own rest threshold. The altered contour survives that recession. This distinction between a held aftermath and a dry resting state is part of the work's time. [Source note](works/material/a_country_of_sediment.md)
 
-The copper has been checked as a mechanical change, with equal elapsed steps in repaired and unrepaired numerical paths. That witness supports the premise, but the acted image is the artistic evidence: a repair is something the work must subsequently bear.
+### [The Mending Line](works/material/the_mending_line.html)
 
-**Remaining qualification:** confirm the complete encounter in the final source, including deliberate selection, repair, later load, held behavior and narrow presentation. This remains a bounded rigid-piece simulation, not a calibrated fracture solver.
+**Retain: repair becomes a changed structural relationship.**
+
+Two pins suspend a patterned enamel panel. Pulling develops strain in its joins; broken joins change how subsequent loads pass through the pieces. Copper records the displaced relationship at repair as a new rest constraint. Within this model it is stronger than an original join, so a later load encounters a different structure.
+
+The longer repaired-and-pulled composition is the gallery choice. Its absent centre, hanging and fallen fragments, and narrow copper connection are clear. The printed curve breaks with the object, carrying the loss through the glaze. The space below the opening panel is justified by that later material. Enlarging the intact object to fill the phone stage would consume its room to fall. [Observed retained composition](https://github.com/techrote/autoart/actions/runs/48201038596)
+
+Real-time review exposed a subtler problem: a mild pull could settle almost closed again, leaving broken state with little visible distinction. The accepted raw-edge strip keeps a fine material witness inside each separated piece's edge. It moves with the fragment and remains beneath later copper. It does not force a permanent theatrical gap.
+
+The second encounter repairs early, while much of the object remains whole, then loads a neighbouring fragment. Three original joins open after the first held pull; repair leaves two open joins and one copper connection; the later load leaves ten original joins open while keeping the recorded repair span. That quieter outcome shows why repair matters before the object becomes a ruin. [Early-repair encounter](https://github.com/techrote/autoart/actions/runs/48206000210)
+
+This is a bounded mechanical fiction made from rigid pieces and constraints. Pieces can reclose without their broken bonds healing. The retained copper relationship changes later loading; it does not promise restoration of the original picture. [Source note](works/material/the_mending_line.md)
 
 ## Readings and conceptual objects
 
-### The Unsaid
+### [The Unsaid](works/narrative/the_unsaid.html)
 
-The visitor takes words from a private letter, in chosen order, to make a public sentence. Each selection leaves a dark absence in the letter. The two texts continue to share a material history even when their meanings diverge. Sealing gives the public reading a chosen end.
+**Retain: the two texts become different readings of one extraction.**
 
-The recorded reading **YOU COULD STILL BE EXPECTED** is particularly effective. Its large red poster and the depleted letter form two simultaneous compositions. The private text remains readable around its holes; the public statement becomes more confident than the source from which it was taken. This is an authored linguistic operation, not animated text attached to pointer motion.
+The visitor selects words from a private letter, in chosen order, to make a public sentence. A selected word becomes unavailable for another selection and leaves a dark, faintly readable impression behind. The cost is disrupted grammar and lost availability rather than complete erasure of information.
 
-The compact portrait revision aims to keep the source and first public word in the same encounter. The worst-case long-word composition is a layout witness; it is not the best representative image of the work.
+The recorded short reading **YOU COULD STILL BE EXPECTED** already established the contrast between the private serif voice and public declaration. The chosen gallery encounter extends it: **WE KEPT A PLACE WHERE SOMEONE COULD STILL LEAVE**. Taking the second “a” leaves “You called it a home” intact while removing the other speaker's “a place.” The whole departure line becomes dark impressions. The public assertion grows more assured as its private source becomes fragmented. [Recorded second reading](https://github.com/techrote/autoart/actions/runs/48206000210)
 
-**Required source revision:** Chromium moved focus away as soon as a selected native button was disabled. Capturing focus before that mutation is necessary for the promised next-word keyboard sequence. A separate Firefox resize witness originally requested the existing viewport size; that test must perform a real resize before expecting a suspended flight to settle.
+The kinetic passage is justified by this exchange. Actual sampled frames connect the fixed source mark, the moving word, and its larger receiving register. The destination is recomputed while layout changes. The settled word remains without a moving duplicate. The compact phone composition keeps the complete letter and the beginning of the poster in one continuous encounter.
 
-### Parallax Commons
+Keyboard focus originally moved away when a selected native button was disabled. Capturing its state before that mutation corrected the next-word sequence. A separate resize failure belonged to a witness that had requested the existing viewport size; correcting that witness did not excuse the source's focus defect.
 
-Six bands share one registration allowance between two incompatible readings. Moving one band redistributes the available offset. Keeping a band removes it from further negotiation. A final sheet can be a mixed reading rather than one resolved message.
+The vocabulary strongly directs interpretation toward home, departure and belonging, while the poster grants authority to almost any selection. The fluent gallery sentence must therefore remain one reading among others. Awkward, coercive, partial and one-word statements have equal standing; nine words are a limit, not a target. [Source note](works/narrative/the_unsaid.md)
 
-The optical sheet is a distinct object: broad bands, fragments of large letters, geometric fields and retained marks. The final kept image has useful tension between readable words and unresolved striped passages. The numbered controls and small kept marks make the visitor's commitments available without placing a dashboard over the print.
+### [Parallax Commons](works/narrative/parallax_commons.html)
 
-The work stays still between gestures. That restraint is particularly important here: continuous optical movement would compete with the act of finding and keeping a reading. Its consequence is both compositional and distributive.
+**Retain: commitment can preserve an unresolved disagreement.**
 
-**Provisional retention:** all four initial browser encounter cases passed, and the parent has inspected the final sheet. Final source identity and the narrow views still belong in the closing qualification.
+Six bands share one registration allowance between incompatible voices. Moving one band redistributes offset among unbound bands. Keeping a view fixes it and reduces what can answer the next gesture. The conserved allowance is an authored rule; it is not a claim about physical optical energy.
 
-### Rooms for Leaving
+The print has a distinct form: broad horizontal bands, vertical interruptions, curved architecture and an oblique road. In the selected sheet, parts of “I kept” and “through me” emerge while room/road and the final address remain disputed. Keeping all six bands does not make the voices agree. The wide registration windows remain legible in the dense narrow image. [Actual kept sheet](https://github.com/techrote/autoart/actions/runs/48206000210)
 
-Crossing into another room folds the departed room into a carried object. It can no longer be used as a route. The house therefore changes both as an image and as a graph of possible futures. A room can remain intact yet become unreachable.
+Stillness is essential here. There is no automatic optical drift between gestures, and no moving effect is needed to certify that the work is interactive. A visitor must be able to look at a chosen interference pattern and decide whether to keep it.
 
-The final Vestibule image is persuasive: one inhabited room, a distant untouched Archive, dark traces where rooms used to stand, and an ordered row of carried envelopes. The opening's isometric interiors give the visitor a specific place to lose. The sequence of envelopes supplies a second reading of the walk.
+The reciprocal cost can initially be less visible than the selected band's change. Five other bands share a small adjustment, so each may move only slightly. Larger gestures and accumulated keeps make the collective restriction clearer. This remains a perceptual reservation, not a reason to place a numerical allowance display over the print. The explicit instruction that other bands make room, the ordinary slider and the growing kept marks provide a credible entrance. [Source note](works/narrative/parallax_commons.md)
 
-A touch must be deliberate. Committing a crossing on pointer-down could consume a room when a visitor intended to scroll. The source has been changed to commit a completed primary tap, canceling drags and canceled pointers.
+### [Rooms for Leaving](works/narrative/rooms_for_leaving.html)
 
-**Required editorial revision:** choosing to stay and reaching a forced dead end must have distinct after-text and accessible walk entries. Describing an untouched unreachable room as a place one cannot go “back” to implies a history that did not happen. The editorial patch should correct these claims without adding mechanics or effects.
+**Retain: departure changes both the house and its possible walks.**
 
-The initial Chromium stillness failures also need an honest distinction: the witness compared a canvas before and after its asynchronous resize redraw. It must wait for the final size before taking a baseline, while retaining the requirement that the completed, settled canvas stay identical.
+Crossing into another room removes the departed room from future routes. Its contraction leaves a dark floor trace, while a carried envelope records the ordered walk. The route closure changes later possibilities; the envelope is a visible account, not a new key or passage.
 
-## Evidence and limits at this checkpoint
+The longer encounter ends with a surviving Vestibule and a distant untouched Archive. It is persuasive as an exhausted itinerary. The selected shorter walk is a stronger gallery plate: Hall, Music room, Window room, then Roof garden, followed by a chosen stay. Three removed floors and three envelopes coexist with a substantial intact house. The Vestibule remains visibly present but unreachable. The Stair is still available and the Archive still reachable when the visitor chooses to stop. [Actual shorter walk](https://github.com/techrote/autoart/actions/runs/48206000210)
 
-The opening survey used the exact files at QA commit `963e8df9d7bd07aa78db192fb97f7ce1ff7fd9ae` in Chromium 151 and Firefox 153. All 40 desktop/mobile-sized direct-file cases opened without page exceptions, console errors, remote requests or horizontal overflow. Subsequent inspection of those images rejected the collapsed living and monotype mobile stages. This is why a technical pass is not a visual verdict.
+That ending required editorial precision. A chosen stay and a forced dead end now receive different after-text and ordered accounts. An untouched room is not described as somewhere one cannot go “back” to. The difference matters because this work's history is specific, not merely a mood of loss.
 
-The first full encounter run, [48189962127](https://github.com/techrote/autoart/actions/runs/48189962127), tested QA commit `7a7eb049cabc0243b9eaf642379b5c7930906b65`. It produced 27 passed and 13 failed cases. Those failures are retained as evidence and have driven the specific source and witness corrections described above. Exact original screenshots, exports, state snapshots and hashes are attached to that run.
+A crossing also has to be deliberate. The source now commits a completed primary tap and cancels a drag or canceled pointer, so an attempted scroll cannot casually consume a room. In temporal frames, the visitor crosses while the floor contracts; the envelope appears at departure. This is a stylized correspondence, not a continuous physical origami fold travelling into a tray.
 
-The parent has independently inspected full opening and altered-state images of every work. The three specialists have also reviewed their own images and selected work from other directions. No complete functional pass is being claimed for revisions that have not yet run.
+The rooms' small interiors, the intact unreachable floor and the remaining paths give the final choice weight. The work does not need an added puzzle, inventory power or more elaborate transition. [Source note](works/narrative/rooms_for_leaving.md)
 
-The frozen anthology baseline is `79f8ce21884125179d5106976edf2714322e5920`. Its 144 existing file blobs were compared during integration and checked again by the browser runner. No historical artwork, companion note, serial critique identity, root instruction file or publication worker has been changed. Final source and validation records will close this working review.
+## Three conversations across the rooms
+
+**Borrowed Rooms and Parallax Commons** share a constrained allowance, but make different commitments visible. Rooms adds partitions to a spatial field. Parallax fixes viewpoints within a reading. The former makes a larger territory visible; the latter can make an apparently completed print remain unresolved. Their related colours help the exhibition cohere without making the interaction interchangeable.
+
+**The Plate Remembers and The Unsaid** both take something from one surface to make another. Pigment moves in graded quantities under local pressure. Words move as discrete objects whose order changes a claim. An earlier proof keeps its richness after later transfers, while a private letter keeps readable ghosts after its words become unavailable. Neither work needs its past to be completely erased for the next action to have a different cost.
+
+**The Unfinished Canopy and Rooms for Leaving** treat loss differently. A house loses routes through authored rooms; a tree can produce new geometry after a cut. The canopy's future must negotiate old structure and spent opportunities, while the walk's future must negotiate the rooms still connected to it. Their ghosts and envelopes are useful records, but the causal constraints sit in the surviving structures.
+
+These comparisons were also challenged in cross-reviews by the three specialists. The parent inspected every retained work independently; no specialist's technical pass or favourable self-review substituted for that judgment.
+
+## What was rejected, and what remains open to criticism
+
+The initial material wash was replaced, the first mobile stages were rejected, disappearing room territories were repaired, the first sediment response was strengthened, and the Ridge study replaced its weaker predecessor. Focus handling, deliberate taps and accurate ending text were revised where they changed the encounter. A subtle fracture witness and a clearer wall-motion label completed the final control and surface refinements.
+
+Other reservations remain deliberately visible: repeated architectural terraces, regular drainage fans, a faint canopy ghost, restrained erosion, small-scale fracture detail, a bounded vocabulary and a reciprocal optical cost that rewards attention. Retention does not mean those limitations disappeared. It means the specific work now makes a sufficiently strong formal and consequential argument.
+
+The selected images were taken from actual browser encounters with identified source files. The first opening survey passed its technical checks but still produced images the parent rejected. That experience is the clearest reason to keep visual criticism separate from execution success. [First full encounter failures](https://github.com/techrote/autoart/actions/runs/48189962127) · [Revised artwork qualification](https://github.com/techrote/autoart/actions/runs/48201038596) · [Second encounters](https://github.com/techrote/autoart/actions/runs/48206000210)
+
+The evidence distinguishes source-model investigations, direct local-file browser replays, sampled real-time frames and human-readable image judgments. Browser viewports are emulated; they are not physical-device certification. The source notes state the relevant modelling limits. A new encounter begins on reload or through the work's fresh-start control; the source HTML itself is not rewritten by a visit.
+
+The [frozen anthology](https://github.com/techrote/autoart/tree/79f8ce21884125179d5106976edf2714322e5920) remains outside this review's authority. Its 144 historical files, existing critique identities and published serial sequence are preserved exactly. These nine works belong to their own exhibition.
