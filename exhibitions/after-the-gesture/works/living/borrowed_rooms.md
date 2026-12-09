@@ -24,7 +24,7 @@ The cells are clipped power-diagram polygons in a fixed unit square. Desired are
 
 The wall relaxation solves the coupled area Jacobian of the actual power diagram. A shared boundary contributes its length divided by twice the site separation to a small graph Laplacian: area crossing that wall belongs to one neighbour or the other. Fixing one weight removes the arbitrary common offset. Damped Newton steps pace the visible wall motion, and a bounded backtracking check requires every room to remain nonempty and the total squared allocation error to decrease. This replaces the earlier independent per-room updates, which could temporarily crush a neighbour during rapid input.
 
-Each division computes current geometry synchronously, even when no animation frame has elapsed since the previous action. Symmetric perturbations of the original power site receive corrected weights so their shared dividing line passes through the original cell centroid. The old site's affine power function is preserved to first order instead of relocating that site to the centroid. A bounded geometric guard checks the two new cells and every existing neighbour before accepting the mutation. Degenerate or very small rooms decline division with an explanation.
+Each division computes current geometry synchronously, even when no animation frame has elapsed since the previous action. Symmetric perturbations of the original power site receive corrected weights so their shared dividing line passes through the original cell centroid. The two corrected power functions remain symmetric perturbations of the original power function; the site is not relocated to the centroid. A bounded geometric guard checks the two new cells and every existing neighbour before accepting the mutation. Degenerate or very small rooms decline division with an explanation.
 
 There are at most thirty-six rooms. The diagram, allotments and identities survive viewport changes. The visible proportions stretch with the available surface; the topological history does not reset. There is one animation-frame chain, which sleeps when the walls settle, while held or when the document is hidden. No history list, network connection or storage is required.
 
@@ -38,7 +38,7 @@ There are at most thirty-six rooms. The diagram, allotments and identities survi
 - **New house** restores the original twenty rooms.
 - **Keep image** saves a 1500 × 1150 PNG without selection outlines or controls.
 
-Only unmodified primary pointer actions are accepted. Native buttons retain their ordinary keyboard behavior. No action is bound globally to browser shortcuts.
+On the canvas, only a primary pointer gesture acts. Holding Control, Command or Alt suppresses that gesture. Native buttons retain their ordinary keyboard behavior. No action is bound globally to browser shortcuts.
 
 ## Validation record
 
@@ -52,7 +52,9 @@ A separate deterministic stress record ran twenty-four seeded sequences of 150 m
 
 Actual opening and acted screenshots established the common-cost composition and revealed a mobile canvas sizing defect. The canvas now fills its stage explicitly and redraws when that stage changes size. The corrected mobile composition was inspected at full size: the complete floor occupies the plate and the native controls wrap below it.
 
-The updated HTML, blob `06862a18189c119120ea6a32984a75a16af2281a`, passed all four Chromium/Firefox × desktop/mobile encounters in [browser run 48192529629](https://github.com/techrote/autoart/actions/runs/48192529629). That replay included the exact four-Enter sequence without intervening animation frames, actual grants/divisions to capacity, focused native-button Space/Enter, modified-key rejection, reduced-motion changes, held pixel stability, responsive canvas extent, preservation of canonical geometry on resize, exact reset and valid PNG downloads. All four cases reported no page exceptions, console errors, network requests or horizontal overflow at 280 pixels. The stronger paced intermediate-frame replay is an additional pending check, not a substitute for the already passed rapid-input witness.
+The updated HTML, blob `06862a18189c119120ea6a32984a75a16af2281a`, passed all four Chromium/Firefox × desktop/mobile encounters in [browser run 48192529629](https://github.com/techrote/autoart/actions/runs/48192529629). That replay included the exact four-Enter sequence without intervening animation frames, actual grants/divisions to capacity, focused native-button Space/Enter, modified-key rejection, reduced-motion changes, held pixel stability, responsive canvas extent, preservation of canonical geometry on resize, exact reset and valid PNG downloads. All four cases reported no page exceptions, console errors, network requests or horizontal overflow at 280 pixels. The stronger paced intermediate-frame replay subsequently passed all four engine/layout cases in [browser run 48201038596](https://github.com/techrote/autoart/actions/runs/48201038596). After the four rapid divisions, twelve separately advanced frame intervals each retained positive room areas, and the final wall state met the allocation tolerance. This controlled-clock replay establishes intermediate invariants; it is not a real-time motion measurement.
+
+A separate normal-motion Chromium desktop encounter used the actual page clock. Five inspected frames followed one grant from the resting floor through the common redistribution to settlement. The selected room grew from approximately 0.09933 through 0.11580, 0.12184 and 0.12479 to 0.12528 of the floor; surrounding walls moved coherently and the frame chain slept after settlement. The later two-centre curated encounter is authored but awaits its own actual image review.
 
 ## Limits
 

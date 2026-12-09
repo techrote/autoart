@@ -77,7 +77,29 @@ The earlier slump read only the topmost cell and imposed a fixed 1.1-cell slope 
 
 A controlled exact-source witness used the browser replay's same 30-point score across 12–44% of the section and a downward keyboard score. After one storm, the previous model differed from its unscored control by more than half a cell in only 2 columns. The revision did so in 42 columns. Its largest scored-versus-unscored differences were 3.82 cells lower and 5.84 higher. Maximum net lowering from the opening was 4.04 cells, compared with 4.44 previously: the additional visible consequence comes through relocation and a raised deposit, not greater overall destruction. Eight storms remained finite, kept all 669 scored coordinates, and conserved total mineral to about 4 × 10^-11 units in this witness.
 
-The replay still tests moving rain to the basin and both bracket controls, then returns rain to the scored shoulder for the later-country critical image. It now requires more than a two-cell geography difference from the unscored counterfactual. The revised material model, contour and replay await the next real browser image review at this checkpoint; the rejected images are kept as the before witness.
+The replay still tests moving rain to the basin and both bracket controls, then returns rain to the scored shoulder for the later-country critical image. It now requires more than a two-cell geography difference from the unscored counterfactual. The rejected images were kept as the before witness. In the revised three-storm images, the scored shoulder's wet notch, separated former contour and ochre deposit below were visibly distinct from the opening. Both specialist and curator retained this restrained local relief rather than increasing destruction throughout the section.
+
+### Final qualification and first encounter
+
+The opening instruction now says, “Score the rock. Tap the sky for rain. Then pass a storm.” The initial keyboard tool begins just inside the shoulder beneath the rain, so Enter reaches material on the first action. A four-pixel top clearance keeps the small RAIN label within the canvas. At 280 pixels the instruction wraps without hiding the storm button; the specialist inspected this actual narrow image.
+
+The final ordinary material qualification at [run 48201038596](https://github.com/techrote/autoart/actions/runs/48201038596), source 8de0baaa3ec0572f52c32065150db2c8c0df4c26, passed all four cases for this work: Chromium 151.0.7922.34 and Firefox 153.0 at both 1440 × 900 and 390 × 844. Each case passed 52 checks. Those include execution as the only file in its directory; direct-file navigation; no remote requests or browser errors; initial keyboard scoring; native help; actual removal and deposition; a scored versus unscored witness exceeding two cells; finite conservation; rain relocation; stable held pixels; moving and held weather; exact resize preservation; reset; and narrow first-gesture visibility. The qualified HTML blob is ac045e73a2d4ba366d5204fe9ad9ab2fb1a7035f. These work-specific passes do not claim that every other component in the same workflow passed.
+
+An earlier Firefox replay had rejected returning rain to its original shoulder because it compared a rounded native pointer coordinate with nearly exact numerical equality. The observed placement differed by less than one CSS pixel. The replay now tests a 1.1-pixel input tolerance; no material formula or rain placement control was changed to satisfy it.
+
+### Time after the shower
+
+The separate actual-clock encounter in [run 48196608074](https://github.com/techrote/autoart/actions/runs/48196608074), source efbc2ed29095348ea4b5857220bf93219defbafd, passed 21 checks in Chromium at 1440 × 900 with ordinary motion preference. Five actual images follow scoring, early rain, later rain, the end of the finite shower and the section's own rest. The specialist reviewed all five.
+
+Rain stopped after 480 model steps, at an observed 12.074 wall seconds, while about 310.23 units of water remained. The section continued carrying and depositing mineral. It reached its rest threshold at an observed 51.151 wall seconds, or 50.85 model seconds, with about 0.00264 water units and 0.000095 suspended mineral units remaining. Total mineral error was approximately 5.8 × 10^-11. Rest is a small finite threshold, not a claim of mathematically zero water.
+
+The visible sequence was retained: water gathers, the rain ends first, and the remaining water gradually withdraws to reveal the altered bank and lower deposit. The difference between weather ending and its consequences finishing is part of the work. The subsequent label clearance changed no process rate. Screenshots occupy real time, so these observations are temporal evidence rather than a frame-rate benchmark.
+
+## An optional second encounter
+
+Score the low bank and let one storm take it away. Move the rain uphill, then watch new ground arrive at the old weakness.
+
+The native-input score in `verification/material-curated.cjs` records a particular marked coordinate before weather, after its mineral has left, and after uphill deposition reaches it again. Its witness uses the public surface profile and unchanged score inventory; it does not claim to identify individual transported grains.
 
 ## Deliberate limits
 

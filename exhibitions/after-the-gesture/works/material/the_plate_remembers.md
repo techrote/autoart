@@ -55,7 +55,21 @@ The actual encounter run [48189962127](https://github.com/techrote/autoart/actio
 
 The desktop four-proof image was retained after independent specialist and curator review. The first worked passage stays dark in its early impression while becoming pale in later copies, the source visibly thins in that same passage, and the reversed form remains legible. The pale later proofs are the consequence of spending material, not an alternate randomly generated image.
 
-The responsive revision still awaits the next actual browser pass at this checkpoint. The expanded replay now requires adequate plate width and nonoverlapping source/paper space, and exercises native help plus pointer selection of a retained proof.
+The responsive correction was retained after actual desktop and narrow-image review. In Firefox at 390 pixels, the source now has roughly 249 pixels of working width. A further 280-pixel review exposed cramped source/paper captions and an overlong blank-paper sentence; explicit vertical clearance and a two-line sentence corrected those problems. The canvas description is state-neutral, so it no longer calls printed sheets empty.
+
+The final ordinary material qualification at [run 48201038596](https://github.com/techrote/autoart/actions/runs/48201038596), source 8de0baaa3ec0572f52c32065150db2c8c0df4c26, passed all four cases for this work: Chromium 151.0.7922.34 and Firefox 153.0, each at 1440 × 900 and 390 × 844. Each case passed 45 checks, including execution as the only file in its directory, direct-file navigation, no remote requests or browser errors, native help, pressure, finite pigment conservation, all four retained proofs, hold, exact resize preservation, reset and the additional 280-pixel layout. The specialist independently inspected the corrected narrow image. These are this work's passes; the workflow also tested other exhibition components and its overall status is not being substituted for a work-specific result. The qualified HTML blob is c6b80e2a52adf83b74fea757aa350b299a6dae7c.
+
+### Time and the reveal
+
+The separate actual-clock encounter in [run 48196608074](https://github.com/techrote/autoart/actions/runs/48196608074), source efbc2ed29095348ea4b5857220bf93219defbafd, passed 15 checks in Chromium at 1440 × 900 with ordinary motion preference. The five reviewed frames show the rubbed source, three advancing stages of the paper reveal and the complete impression. The measured reveal fractions progressed through about 0.056, 0.407 and 0.778 before completing; the frame chain was idle by the 1.04-second observation. Capture itself consumes time, so these measurements document the encounter rather than a latency benchmark.
+
+The brief plain uncovering was retained. The worked passage becomes pale on the source and stronger on the reversed sheet; theatrical movement would compete with that difference. Transfer happens at the lift command, so a retained thumbnail can already show the committed proof while the larger sheet is being uncovered. No force, pigment or timing formula changed in the later narrow-layout corrections.
+
+## An optional second encounter
+
+Give the ochre body to the first sheet, the ribbon to the second, and the rising dark form to the third. Let the fourth take what is left; then look back at the first.
+
+The native-input score in `verification/material-curated.cjs` follows that invitation and records per-sheet pigment quantities. It treats pigment mass and perceived colour as different observations. It is an authored way into the finite plate, not a prescribed successful edition.
 
 ## Deliberate limits
 

@@ -42,7 +42,7 @@ The rule is a mathematical fiction, not a biological simulation. “Opportunity,
 - **Begin again** restores the original mature canopy, original light and unaltered opening; it clears the ghost layer.
 - **Keep image** saves a 1400 × 1400 PNG without the hand or an unfinished pruning stroke.
 
-Only unmodified primary pointer actions are accepted. Pointer cancellation, blur and visibility changes discard unfinished gestures. Native buttons retain ordinary focus and keyboard activation.
+On the canvas, only a primary pointer gesture acts. Holding Control, Command or Alt suppresses that gesture. Pointer cancellation, blur and visibility changes discard unfinished gestures. Native buttons retain ordinary focus and keyboard activation.
 
 ## Validation record
 
@@ -56,7 +56,9 @@ Actual Chromium and Firefox mobile replays of the first checkpoint exercised ape
 
 That same survey exposed a canvas sizing defect: the mobile image occupied a short strip at the top of its taller plate, and the desktop canvas could intercept controls. The canvas now fills its stage explicitly and observes stage size changes. The revised HTML, blob `7627350bef7674a3036e575c5ef14c7b3982efce`, then passed all four Chromium/Firefox × desktop/mobile encounters in [browser run 48192529629](https://github.com/techrote/autoart/actions/runs/48192529629), including the responsive plate bounds, exact resize/reset behavior and actual PNG exports. All four cases reported no page exceptions, console errors or network requests. The corrected mobile opening and a 280-pixel capacity state were independently inspected: the full tree, fine foliage, aperture and wrapping controls remained legible.
 
-A gentler source-model encounter removes a peripheral left limb with a stroke from (0.29, 0.45) to (0.42, 0.48): 448 of 1,840 nodes are removed, leaving most of the crown intact. Placing light at (0.14, 0.72) and allowing forty-eight steps adds 195 segments along a different lower branch. Small endpoint perturbations retained a substantial surviving crown and connected growth. The revised actual-browser plan records this encounter alongside the severe loss; that new encounter remains to be reviewed in the browser.
+A gentler source-model encounter removes a peripheral left limb with a stroke from (0.29, 0.45) to (0.42, 0.48): 448 of 1,840 nodes are removed, leaving most of the crown intact. Placing light at (0.14, 0.72) and allowing forty-eight steps adds 195 segments along a different lower branch. Small endpoint perturbations retained a substantial surviving crown and connected growth. The revised actual-browser plan recorded this encounter alongside the severe loss and passed all four engine/layout cases in [browser run 48201038596](https://github.com/techrote/autoart/actions/runs/48201038596). It checked preservation of spent opportunities, connected loss and subsequent growth without erasing the removed-segment record.
+
+A separate normal-motion Chromium desktop encounter used the actual page clock. The untouched canopy grew from 1,840 to 1,870 nodes and rested; moving light to the lower right then produced a connected extension through 1,885 and 1,932 nodes to a new resting crown of 2,080. Five inspected frames showed the sparse leaders becoming a new leafy branch around the stationary aperture while the old crown stayed fixed. A different curated upper-limb cut followed by lower-left growth has been authored and awaits its own actual high-density image review.
 
 ## Limits
 

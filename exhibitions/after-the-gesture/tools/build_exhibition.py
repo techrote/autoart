@@ -119,7 +119,10 @@ def make_portable(index: str, sources: dict[str, str]) -> str:
     const url = urls.get(link.dataset.file);
     if (!url) throw new Error('An artwork is missing from the portable exhibition');
     link.href = url;
-    if (link.dataset.file.endsWith('.md')) link.download = link.dataset.file;
+    if (link.dataset.file.endsWith('.md')) {
+      link.download = link.dataset.file;
+      link.textContent = 'Save ' + link.textContent.charAt(0).toLowerCase() + link.textContent.slice(1);
+    }
   }
   document.documentElement.dataset.portable = 'ready';
   const edition = document.querySelector('[data-edition]');
