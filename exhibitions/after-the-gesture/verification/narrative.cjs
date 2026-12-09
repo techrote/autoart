@@ -236,9 +236,16 @@ module.exports=[
   await page.getByRole('button',{name:'Cross to Attic',exact:true}).click();
   s=await inspect(page);
   check(equal(s.path,[7,4,1,0])&&s.transition===null,'a deliberate held crossing settles the prior transition and advances',s);
+  check(equal(s.available,[3]),'the voluntary endpoint still offers a Kitchen threshold',s);
   await page.locator('#stay').focus();
   await page.keyboard.press('Space');
-  check((await inspect(page)).ended,'native Stay activation finishes a voluntary route');
+  s=await inspect(page);
+  check(s.ended&&s.ending==='stayed','native Stay ends a voluntary route while an unchosen threshold remains',s);
+  check((await page.locator('#after').textContent()).includes('You chose to stay. One threshold remains open.'),'the visible ending identifies a deliberate stay');
+  check(equal(await page.locator('#walk li').allTextContents(),['Hall — carried elsewhere','Music room — carried silence','Stair — carried weight','Attic — chose to stay']),'the ordered text walk preserves carried order and voluntary ending');
+  check((await page.locator('#walkEnd').textContent()).includes('One threshold remains open.'),'the text account retains the unchosen open threshold');
+  await page.locator('summary').focus();await page.keyboard.press('Enter');
+  check(await page.locator('details').getAttribute('open')!==null,'the complete text walk opens with native keyboard activation');
   await snapshot('rooms-for-leaving-a-chosen-stay');
   await page.locator('#fresh').focus();
   await page.keyboard.press('Enter');
@@ -253,8 +260,12 @@ module.exports=[
    if(dest===0)check(!s.reachable.includes(6)&&!s.visited.includes(6),'leaving Kitchen makes the untouched Archive inaccessible',s);
   }
   s=await inspect(page);
-  check(s.ended&&s.current===8&&s.available.length===0,'the alternative route reaches a genuine dead end',s);
+  check(s.ended&&s.current===8&&s.available.length===0&&s.ending==='no-doors','the alternative route reaches a genuine dead end',s);
   check(await page.locator('#doors button').count()===0,'dead-end room offers no false threshold');
+  check((await page.locator('#after').textContent()).includes('No open threshold remains. Archive remains untouched and unreachable from here.'),'the visible dead end accurately names the untouched Archive');
+  check(await page.locator('#walk li').last().textContent()==='Vestibule — no open threshold remains','the text walk distinguishes a forced endpoint from choosing to stay');
+  check((await page.locator('#walk li').allTextContents()).every(line=>!line.startsWith('Archive')),'the unvisited Archive is never presented as a carried or entered room');
+  check((await page.locator('#walkEnd').textContent()).includes('The route ended with no open threshold.'),'the text account states the forced reason for ending');
   await snapshot('rooms-for-leaving-the-remaining-room');
   await resizePreserves(page,check,s=>({current:s.current,path:s.path,visited:s.visited,ended:s.ended}));
   await snapshot('rooms-for-leaving-narrow-ending');
