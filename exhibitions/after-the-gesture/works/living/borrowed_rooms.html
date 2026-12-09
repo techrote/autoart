@@ -69,25 +69,50 @@ function makeHouse(){
       for(const b of sites){if(a===b)continue;poly=clip(poly,2*(b.x-a.x),2*(b.y-a.y),b.x*b.x+b.y*b.y-a.x*a.x-a.y*a.y+a.weight-b.weight);if(!poly.length)break}
       const m=measure(poly);a.poly=poly;a.area=m.area;a.cx=m.area?m.cx:a.x;a.cy=m.area?m.cy:a.y;
     }
+    maxError=Math.max(...sites.map(s=>Math.abs(s.target-s.area)));
   }
   function step(){
-    geometry();maxError=0;
-    // Boundary length / site separation is the area derivative of a power cell.
-    // Scaling each update by that derivative keeps freshly split, close sites stable.
-    const increments=[];
-    for(const a of sites){
-      let derivative=0;
+    geometry();if(maxError<.00002)return maxError;
+    // The area Jacobian is a weighted graph Laplacian: a moving shared wall
+    // gives precisely as much floor to one room as it takes from its neighbour.
+    const n=sites.length,dim=n-1,J=Array.from({length:n},()=>new Float64Array(n));
+    for(let i=0;i<n;i++){
+      const a=sites[i];
       for(let k=0;k<a.poly.length;k++){
         const p=a.poly[k],q=a.poly[(k+1)%a.poly.length],mx=(p[0]+q[0])*.5,my=(p[1]+q[1])*.5;
         if(mx<1e-9||my<1e-9||mx>1-1e-9||my>1-1e-9)continue;
-        const own=(mx-a.x)**2+(my-a.y)**2-a.weight;let nearest=null,error=Infinity;
-        for(const b of sites){if(a===b)continue;const e=Math.abs((mx-b.x)**2+(my-b.y)**2-b.weight-own);if(e<error){error=e;nearest=b}}
-        if(nearest&&error<1e-7)derivative+=Math.hypot(q[0]-p[0],q[1]-p[1])/(2*Math.max(1e-7,Math.hypot(a.x-nearest.x,a.y-nearest.y)));
+        const own=(mx-a.x)**2+(my-a.y)**2-a.weight;let nearest=-1,error=Infinity;
+        for(let j=0;j<n;j++){if(i===j)continue;const s=sites[j],e=Math.abs((mx-s.x)**2+(my-s.y)**2-s.weight-own);if(e<error){error=e;nearest=j}}
+        if(nearest>i&&error<1e-7){
+          const s=sites[nearest],d=Math.hypot(q[0]-p[0],q[1]-p[1])/(2*Math.max(1e-7,Math.hypot(a.x-s.x,a.y-s.y)));
+          J[i][i]+=d;J[nearest][nearest]+=d;J[i][nearest]-=d;J[nearest][i]-=d;
+        }
       }
-      const d=a.target-a.area;maxError=Math.max(maxError,Math.abs(d));increments.push(Math.max(-.006,Math.min(.006,d*.42/Math.max(.5,derivative))));
     }
-    sites.forEach((a,i)=>a.weight+=increments[i]);
-    const avg=sites.reduce((s,a)=>s+a.weight,0)/sites.length;for(const a of sites)a.weight-=avg;
+    // Fix one weight to remove the arbitrary common offset, then solve the
+    // small coupled system. Independent per-room updates can crush a neighbour.
+    const rows=Array.from({length:dim},(_,i)=>{const r=new Float64Array(n);for(let j=0;j<dim;j++)r[j]=J[i][j];r[dim]=sites[i].target-sites[i].area;return r});
+    let solvable=true;
+    for(let k=0;k<dim;k++){
+      let pivot=k;for(let i=k+1;i<dim;i++)if(Math.abs(rows[i][k])>Math.abs(rows[pivot][k]))pivot=i;
+      if(Math.abs(rows[pivot][k])<1e-12){solvable=false;break}
+      if(pivot!==k)[rows[k],rows[pivot]]=[rows[pivot],rows[k]];
+      for(let i=k+1;i<dim;i++){const f=rows[i][k]/rows[k][k];if(!f)continue;for(let j=k;j<=dim;j++)rows[i][j]-=f*rows[k][j]}
+    }
+    const delta=new Float64Array(n);
+    if(solvable)for(let i=dim-1;i>=0;i--){let v=rows[i][dim];for(let j=i+1;j<dim;j++)v-=rows[i][j]*delta[j];delta[i]=v/rows[i][i]}
+    else for(let i=0;i<n;i++)delta[i]=(sites[i].target-sites[i].area)/Math.max(.5,J[i][i]);
+    const weights=sites.map(a=>a.weight),floors=sites.map(a=>Math.max(1e-10,Math.min(a.area,a.target)*.12));
+    const errorBefore=sites.reduce((s,a)=>s+(a.target-a.area)**2,0),largest=Math.max(...delta.map(Math.abs)),pace=Math.min(.18,.008/Math.max(1e-9,largest));
+    let accepted=false;
+    for(let attempt=0;attempt<18;attempt++){
+      const scale=pace*Math.pow(.5,attempt);
+      sites.forEach((a,i)=>a.weight=weights[i]+delta[i]*scale);
+      const avg=sites.reduce((s,a)=>s+a.weight,0)/n;for(const a of sites)a.weight-=avg;
+      geometry();const errorAfter=sites.reduce((s,a)=>s+(a.target-a.area)**2,0);
+      if(sites.every((a,i)=>a.area>floors[i])&&errorAfter<errorBefore){accepted=true;break}
+    }
+    if(!accepted){sites.forEach((a,i)=>a.weight=weights[i]);geometry()}
     return maxError;
   }
   function settle(n=400){for(let i=0;i<n;i++)if(step()<.00005)break;geometry();return maxError}
@@ -109,32 +134,39 @@ function makeHouse(){
     a.target+=amount;changes++;return{ok:true,message:'A larger room. Every other room gives a little.'};
   }
   function divide(id){
-    // A second input may arrive before the next animation frame. Never split stale geometry.
+    // Input can outrun animation. A division must itself leave every room present.
     geometry();const a=get(id);
     if(sites.length>=LIMIT)return{ok:false,message:'Thirty-six rooms. The house can accept no more walls.'};
     if(a.target<MIN*3)return{ok:false,message:'Grant this room a little space before dividing it.'};
     if(a.area<.00005||a.poly.length<3)return{ok:false,message:'Let this room find its walls before dividing it.'};
-    const x=a.cx,y=a.cy;let vx=1,vy=0,best=0,inradius=Infinity;
+    const old={x:a.x,y:a.y,weight:a.weight,target:a.target,area:a.area},x=a.cx,y=a.cy;
+    let vx=1,vy=0,best=0,inradius=Infinity;
     for(let k=0;k<a.poly.length;k++){
       const p=a.poly[k],q=a.poly[(k+1)%a.poly.length],dx=p[0]-x,dy=p[1]-y,d=dx*dx+dy*dy;
       if(d>best){best=d;vx=dx;vy=dy}
       const ex=q[0]-p[0],ey=q[1]-p[1],length=Math.hypot(ex,ey);
       if(length>1e-12)inradius=Math.min(inradius,Math.abs(ex*(y-p[1])-ey*(x-p[0]))/length);
     }
-    const length=Math.hypot(vx,vy)||1,offset=Math.min(.035,inradius*.38);
-    if(!(offset>1e-7))return{ok:false,message:'Let this narrow room find its walls before dividing it.'};
-    const angle=Math.atan2(vy/length,vx/length);
-    let found=false;
-    for(let k=0;k<12;k++){
-      vx=Math.cos(angle+k*.5235987756)*offset;vy=Math.sin(angle+k*.5235987756)*offset;
-      if(sites.every(b=>b===a||((b.x-(x-vx))**2+(b.y-(y-vy))**2>1e-12&&(b.x-(x+vx))**2+(b.y-(y+vy))**2>1e-12))){found=true;break}
+    const angle=Math.atan2(vy,vx),offset=Math.min(.035,inradius*.38);
+    if(!(offset>1e-6))return{ok:false,message:'Let this narrow room find its walls before dividing it.'};
+    const floors=sites.map(s=>s===a?old.area*.08:Math.max(1e-7,s.area*.25));
+    a.target=old.target*.5;
+    const b={id:nextId,x:old.x,y:old.y,weight:old.weight,target:a.target,tone:(a.tone+2)%7,poly:[],area:0,cx:x,cy:y};
+    sites.push(b);let valid=false;
+    for(let attempt=0;attempt<24;attempt++){
+      const size=offset*Math.pow(.5,Math.floor(attempt/3)),turn=angle+(attempt%3)*Math.PI/3;
+      vx=Math.cos(turn)*size;vy=Math.sin(turn)*size;
+      // Symmetric perturbations of the ORIGINAL power site split through the
+      // centroid without relocating the parent's whole affine power function.
+      const correction=2*(vx*(old.x-x)+vy*(old.y-y));
+      a.x=old.x-vx;a.y=old.y-vy;a.weight=old.weight-correction+size*size;
+      b.x=old.x+vx;b.y=old.y+vy;b.weight=old.weight+correction+size*size;
+      if(!sites.every(s=>s===a||s===b||((s.x-a.x)**2+(s.y-a.y)**2>1e-12&&(s.x-b.x)**2+(s.y-b.y)**2>1e-12)))continue;
+      geometry();
+      if(b.area>old.area*.08&&sites.slice(0,-1).every((s,i)=>s.area>floors[i])){valid=true;break}
     }
-    if(!found)return{ok:false,message:'This wall needs a little more space.'};
-    // Preserve the former power value at the split centre; both children begin inside it.
-    const weight=a.weight-(a.x-x)**2-(a.y-y)**2+offset*offset;
-    a.x=x-vx;a.y=y-vy;a.weight=weight;a.target*=.5;
-    const b={id:nextId++,x:x+vx,y:y+vy,weight,target:a.target,tone:(a.tone+2)%7,poly:[],area:0,cx:x+vx,cy:y+vy};
-    sites.push(b);geometry();changes++;divisions++;return{ok:true,message:'One room becomes two. The new wall remains.',id:b.id};
+    if(!valid){sites.pop();Object.assign(a,old);geometry();return{ok:false,message:'Let the walls find a little more room before dividing here.'}}
+    nextId++;changes++;divisions++;return{ok:true,message:'One room becomes two. The new wall remains.',id:b.id};
   }
   function neighbour(id,dx,dy){
     const a=get(id);let winner=a,best=Infinity;
