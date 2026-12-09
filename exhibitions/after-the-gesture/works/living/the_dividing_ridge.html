@@ -56,6 +56,13 @@ function makeRidge(){
       const i=pop();order[count++]=i;const x=i%W,y=(i/W)|0;
       for(let d=0;d<8;d++){const nx=x+dx[d],ny=y+dy[d];if(nx<0||ny<0||nx>=W||ny>=H)continue;const j=ny*W+nx;if(seen[j])continue;seen[j]=1;parent[j]=i;basin[j]=basin[i];filled[j]=Math.max(height[j],filled[i]+(dx[d]&&dy[d]?1.414214:1)*.000015);push(j)}
     }
+    // The flood establishes a strictly draining surface; each cell then follows
+    // its steepest descent, rather than the order in which the flood found it.
+    for(let k=0;k<count;k++){
+      const i=order[k];if(parent[i]<0)continue;const x=i%W,y=(i/W)|0;let to=parent[i],best=-Infinity;
+      for(let d=0;d<8;d++){const nx=x+dx[d],ny=y+dy[d];if(nx<0||ny<0||nx>=W||ny>=H)continue;const j=ny*W+nx,drop=filled[i]-filled[j];if(drop<=0)continue;const slope=drop/(dx[d]&&dy[d]?1.414214:1);if(slope>best){best=slope;to=j}}
+      parent[i]=to;basin[i]=basin[to];
+    }
     for(let k=count-1;k>=0;k--){const i=order[k];if(parent[i]>=0)flux[parent[i]]+=flux[i]}
     totals=mouths.map(i=>flux[i]);return count;
   }
@@ -66,14 +73,14 @@ function makeRidge(){
       const ridgeA=Math.exp(-Math.pow((u-(.31+.095*Math.sin(v*5.8)))/.055,2))*.39*(.42+.58*Math.sin(v*2.1+.2));
       const ridgeB=Math.exp(-Math.pow((u-(.72-.08*Math.cos(v*4.2)))/.066,2))*.34;
       const shoulder=.25*Math.exp(-((u-.19)**2/.028+(v-.24)**2/.053))+.22*Math.exp(-((u-.83)**2/.044+(v-.48)**2/.08));
-      height[y*W+x]=.85*(1-v)+ridgeA+ridgeB+shoulder+(noise(u*5.7,v*6.3)-.5)*.19+(noise(u*13.1,v*12.3)-.5)*.053;
+      height[y*W+x]=.85*(1-v)+ridgeA+ridgeB+shoulder+(noise(u*5.7,v*6.3)-.5)*.19+(noise(u*13.1,v*12.3)-.5)*.081+(noise(u*23.7,v*25.3)-.5)*.084+(noise(u*47.1,v*45.3)-.5)*.038;
     }
     archive.fill(0);edits=0;changed=0;route();
   }
   function edit(points,sign){
     if(!points.length)return 0;
     brush.fill(0);
-    const stamp=(u,v)=>{const px=Math.max(0,Math.min(1,u))*(W-1),py=Math.max(0,Math.min(1,v))*(H-1);for(let y=Math.max(0,Math.floor(py-7));y<=Math.min(H-1,Math.ceil(py+7));y++)for(let x=Math.max(0,Math.floor(px-7));x<=Math.min(W-1,Math.ceil(px+7));x++){const d=((x-px)**2+(y-py)**2)/11.5;if(d>4)continue;const j=y*W+x;brush[j]=Math.max(brush[j],Math.exp(-d)*.31)}};
+    const stamp=(u,v)=>{const px=Math.max(0,Math.min(1,u))*(W-1),py=Math.max(0,Math.min(1,v))*(H-1);for(let y=Math.max(0,Math.floor(py-7));y<=Math.min(H-1,Math.ceil(py+7));y++)for(let x=Math.max(0,Math.floor(px-7));x<=Math.min(W-1,Math.ceil(px+7));x++){const d=((x-px)**2+(y-py)**2)/11.5;if(d>4)continue;const j=y*W+x;brush[j]=Math.max(brush[j],Math.exp(-d)*.42)}};
     stamp(points[0].x,points[0].y);
     for(let k=1;k<points.length;k++){const a=points[k-1],b=points[k],steps=Math.max(1,Math.ceil(Math.hypot((b.x-a.x)*W,(b.y-a.y)*H)));for(let t=1;t<=steps;t++)stamp(a.x+(b.x-a.x)*t/steps,a.y+(b.y-a.y)*t/steps)}
     const oldParent=parent.slice(),oldFlux=flux.slice();let affected=0;
@@ -103,7 +110,7 @@ function buildCache(){
   const {W,H,height,basin,flux,parent}=model,img=cg.createImageData(W,H);
   for(let y=0;y<H;y++)for(let x=0;x<W;x++){
     const i=y*W+x,v=height[i],gx=height[y*W+Math.min(W-1,x+1)]-height[y*W+Math.max(0,x-1)],gy=height[Math.min(H-1,y+1)*W+x]-height[Math.max(0,y-1)*W+x];
-    const light=Math.max(.2,Math.min(1.35,.67-gx*6.4-gy*5.8)),elev=Math.max(0,Math.min(1,v/1.35)),grain=(model.hash(x+211,y+403)-.5)*4;
+    const light=Math.max(.42,Math.min(1.35,.86-gx*4.8-gy*4.1)),elev=Math.max(0,Math.min(1,v/1.35)),grain=(model.hash(x+211,y+403)-.5)*4;
     const b=tint[basin[i]],base=[49+elev*61,67+elev*60,54+elev*42];
     for(let k=0;k<3;k++)img.data[i*4+k]=Math.max(0,Math.min(255,(base[k]*.91+b[k]*.09)*light+grain));img.data[i*4+3]=255;
   }
@@ -122,7 +129,7 @@ function buildCache(){
       if(l<Math.min(a,b,c,d)||l>Math.max(a,b,c,d))continue;
       triangle(x,y,a,x+1,y,b,x+1,y+1,c,l);triangle(x,y,a,x+1,y+1,c,x,y+1,d,l);
     }
-    cg.strokeStyle=level%4===0?'rgba(13,32,30,.63)':'rgba(14,35,31,.32)';cg.lineWidth=level%4===0?1.15:.6;cg.stroke();
+    cg.strokeStyle=level%4===0?'rgba(13,32,30,.48)':'rgba(14,35,31,.23)';cg.lineWidth=level%4===0?1.15:.6;cg.stroke();
   }
   cg.lineCap='round';
   for(let i=0;i<model.N;i++){
