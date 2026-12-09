@@ -160,6 +160,16 @@ module.exports = [
       await nativeHelp(page, check, 'sediment');
       await snapshot('sediment-opening');
 
+      // A first keyboard gesture begins in rock beneath the default rain.
+      await page.locator('#work').focus();
+      await page.keyboard.press('Enter');
+      const firstScore = await inspect(page);
+      check(firstScore.scored >= 15 && firstScore.hand.x === firstScore.rainX,
+        'the first keyboard score reaches material beneath the rain without prior pointer input');
+      await page.locator('#fresh').click();
+      opening = await inspect(page);
+      check(opening.scored === 0 && opening.ticks === 0, 'fresh section restores the unscored keyboard starting point');
+
       // Counterfactual: the same authored section receives an unscored storm first.
       await page.locator('#rain').focus();
       await page.keyboard.press('Space');
@@ -256,6 +266,18 @@ module.exports = [
       check(s.storms === 0 && s.scored === 0 && s.erodedMass === 0 && s.ticks === 0, 'New section clears the material history explicitly');
       check(vectors(s.surface, opening.surface, 0), 'New section restores exact original heights');
       soilConservation(s, check, 'new section');
+      const previousViewport = page.viewportSize();
+      await page.setViewportSize({ width: 280, height: 740 });
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await page.waitForTimeout(80);
+      const stormButton = await page.locator('#rain').boundingBox();
+      check(stormButton && stormButton.y >= 0 && stormButton.y + stormButton.height <= 740,
+        'the opening storm button remains visible at 280 pixels with the first-gesture instruction', stormButton);
+      check((await page.locator('#status').innerText()).includes('Tap the sky for rain'),
+        'first-gesture guidance is visible without opening help');
+      await snapshot('sediment-narrow-first-gesture');
+      await page.setViewportSize(previousViewport);
+      await page.waitForTimeout(80);
     }
   },
   {
