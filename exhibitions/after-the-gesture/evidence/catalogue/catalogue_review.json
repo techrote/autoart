@@ -1,0 +1,112 @@
+{
+  "purpose": "Visual review of the built gallery using actual Chromium viewport captures.",
+  "index_sha256": "95ab97f1f803c0ed30b9615c2a9c60d9b86a4282aeabde2bdf53aefa4e0260a7",
+  "browser": "chromium",
+  "browser_version": "151.0.7922.34",
+  "limits": "Desktop and emulated narrow viewports at one device pixel per CSS pixel. These captures are visual evidence, not an additional functional test suite or physical-device test.",
+  "images": [
+    {
+      "name": "opening-desktop",
+      "file": "opening-desktop.jpg",
+      "encounter": "Unaltered gallery opening",
+      "viewport": {
+        "width": 1440,
+        "height": 900,
+        "deviceScaleFactor": 1,
+        "hasTouch": false
+      },
+      "scroll_x": 0,
+      "scroll_y": 0,
+      "document_width": 1440,
+      "document_height": 2909,
+      "sha256": "78f4c5463a9f8968de2e916f045cd68308aaa9986867cae182844c3f189fe8ff",
+      "bytes": 167053
+    },
+    {
+      "name": "living-desktop",
+      "file": "living-desktop.jpg",
+      "encounter": "Gallery section #living",
+      "viewport": {
+        "width": 1440,
+        "height": 900,
+        "deviceScaleFactor": 1,
+        "hasTouch": false
+      },
+      "scroll_x": 0,
+      "scroll_y": 474,
+      "document_width": 1440,
+      "document_height": 2909,
+      "sha256": "c08149e20a63e2e81a67880d3c787b1b3ec4b746d84c1d6cc53cf1c3ace86846",
+      "bytes": 187030
+    },
+    {
+      "name": "material-desktop",
+      "file": "material-desktop.jpg",
+      "encounter": "Gallery section #material",
+      "viewport": {
+        "width": 1440,
+        "height": 900,
+        "deviceScaleFactor": 1,
+        "hasTouch": false
+      },
+      "scroll_x": 0,
+      "scroll_y": 1138,
+      "document_width": 1440,
+      "document_height": 2909,
+      "sha256": "ba4c3dcd295ce04dbe83a242298f60049eb84be20a607c423544beff2ea3d49b",
+      "bytes": 177330
+    },
+    {
+      "name": "narrative-desktop",
+      "file": "narrative-desktop.jpg",
+      "encounter": "Gallery section #narrative",
+      "viewport": {
+        "width": 1440,
+        "height": 900,
+        "deviceScaleFactor": 1,
+        "hasTouch": false
+      },
+      "scroll_x": 0,
+      "scroll_y": 1802,
+      "document_width": 1440,
+      "document_height": 2909,
+      "sha256": "e5cea45d6d0eeefda232f318c048ff171e0220622982b5f4287eb2e5679ff5e8",
+      "bytes": 182714
+    },
+    {
+      "name": "opening-mobile",
+      "file": "opening-mobile.jpg",
+      "encounter": "Unaltered gallery opening",
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "deviceScaleFactor": 1,
+        "hasTouch": true
+      },
+      "scroll_x": 0,
+      "scroll_y": 0,
+      "document_width": 390,
+      "document_height": 6192,
+      "sha256": "77d8513f20d11f4b15df1383fe4687ced9c36ccab9dbf80d0d04caeaf4467db1",
+      "bytes": 59790
+    },
+    {
+      "name": "score-expanded-mobile",
+      "file": "score-expanded-mobile.jpg",
+      "encounter": "First native second-encounter disclosure, opened with a browser click",
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "deviceScaleFactor": 1,
+        "hasTouch": true
+      },
+      "scroll_x": 0,
+      "scroll_y": 770,
+      "document_width": 390,
+      "document_height": 6273,
+      "sha256": "e9fd29f00cfbfb2cce6eb83a3ea6011fbce90ceeba90ecb5dff53185ec5414dc",
+      "bytes": 77321,
+      "disclosure": "A second encounter with Borrowed Rooms"
+    }
+  ]
+}

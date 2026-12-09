@@ -1,0 +1,2010 @@
+{
+  "plates": [
+    {
+      "key": "rooms",
+      "work": "works/living/borrowed_rooms.html",
+      "caption": "An unequal house",
+      "background": "#0b303a",
+      "invitation": "Grant a room space, then divide it. Follow the walls that move elsewhere.",
+      "image": "evidence/plates/rooms.jpg",
+      "source_sha256": "ba2d918a9307a31357a249b4980e15a7256718a35fbdfe6d928627a9f1a50d8b",
+      "image_sha256": "52931931eb70825a767b95dfe4fd91dfb41e1f15d5cb6322b6c58e8e8073d3b2",
+      "provenance": {
+        "artifact": {
+          "id": 16240086086,
+          "name": "after-the-gesture-0f7ad2c50948cafa81db535f268c86d7779482f5",
+          "size_in_bytes": 11139485,
+          "digest": "sha256:881bb4f48f6821f29247c49e7c1b3d63268ecba8ef47429d8d36650b2926b871",
+          "created_at": "2026-12-09T01:57:51Z",
+          "updated_at": "2026-12-09T01:57:51Z",
+          "expires_at": "2026-12-23T01:57:49Z"
+        },
+        "workflow_run": {
+          "id": 48209009348,
+          "repository_id": 1385312975,
+          "head_repository_id": 1385312975,
+          "head_branch": "qa/interactive-exhibition-001",
+          "head_sha": "0f7ad2c50948cafa81db535f268c86d7779482f5"
+        },
+        "archive_sha256": "881bb4f48f6821f29247c49e7c1b3d63268ecba8ef47429d8d36650b2926b871",
+        "archive_bytes": 11139485,
+        "manifest": {
+          "path": "curated/manifest.json",
+          "sha256": "a3962354119f075078e03be96f395e092185b671d94662371a71c68b5cb473b3",
+          "bytes": 88190,
+          "commit": "0f7ad2c50948cafa81db535f268c86d7779482f5",
+          "phase": "curated second encounters",
+          "started": "2026-12-09T01:57:45.483Z",
+          "finished": "2026-12-09T01:57:49.787Z",
+          "reported_failures": 0
+        },
+        "case": {
+          "file": "works/living/borrowed_rooms.html",
+          "sha256": "ba2d918a9307a31357a249b4980e15a7256718a35fbdfe6d928627a9f1a50d8b",
+          "engine": "chromium",
+          "version": "151.0.7922.34",
+          "viewport": {
+            "name": "desktop",
+            "width": 1440,
+            "height": 900,
+            "deviceScaleFactor": 1,
+            "hasTouch": false
+          },
+          "status": "passed",
+          "passed_checks": 16
+        },
+        "snapshot": {
+          "label": "rooms-curated-an-unequal-house",
+          "path": "desktop/borrowed_rooms/rooms-curated-an-unequal-house.jpg",
+          "artPath": "desktop/borrowed_rooms/rooms-curated-an-unequal-house-art.jpg",
+          "state": {
+            "rooms": 22,
+            "changes": 9,
+            "divisions": 2,
+            "area": 1,
+            "targetArea": 1,
+            "minimumArea": 0.015925583393388842,
+            "maxError": 4.696084377252968e-05,
+            "shares": [
+              {
+                "id": 0,
+                "target": 0.03973668426442432,
+                "actual": 0.039736709756072144,
+                "cx": 0.08061477377384554,
+                "cy": 0.1367604286116374
+              },
+              {
+                "id": 1,
+                "target": 0.06106650724628063,
+                "actual": 0.06106654792495728,
+                "cx": 0.32406228344194954,
+                "cy": 0.08134867117980539
+              },
+              {
+                "id": 2,
+                "target": 0.03454405104847748,
+                "actual": 0.03454407293006419,
+                "cx": 0.6004469588014187,
+                "cy": 0.09335543031211133
+              },
+              {
+                "id": 3,
+                "target": 0.040528171712255055,
+                "actual": 0.04052819809647179,
+                "cx": 0.7818704049615338,
+                "cy": 0.10195544311458085
+              },
+              {
+                "id": 4,
+                "target": 0.046671225665032325,
+                "actual": 0.04667125646184858,
+                "cx": 0.9181202635868355,
+                "cy": 0.17867904233048057
+              },
+              {
+                "id": 5,
+                "target": 0.026341589499889306,
+                "actual": 0.02634160420182867,
+                "cx": 0.06586446166817361,
+                "cy": 0.3422226751309374
+              },
+              {
+                "id": 6,
+                "target": 0.12171402730753529,
+                "actual": 0.12171345700399533,
+                "cx": 0.24369709827068495,
+                "cy": 0.5026040192874376
+              },
+              {
+                "id": 7,
+                "target": 0.04534792891150148,
+                "actual": 0.045347958111221776,
+                "cx": 0.6292753995863113,
+                "cy": 0.345142539751957
+              },
+              {
+                "id": 8,
+                "target": 0.02660288765333612,
+                "actual": 0.02660290378749884,
+                "cx": 0.7585932516941377,
+                "cy": 0.37293254193688763
+              },
+              {
+                "id": 9,
+                "target": 0.053611073114514934,
+                "actual": 0.05361110860570717,
+                "cx": 0.9171391388377516,
+                "cy": 0.46344924960373934
+              },
+              {
+                "id": 10,
+                "target": 0.04109563577947249,
+                "actual": 0.041095662013207496,
+                "cx": 0.09924339994460589,
+                "cy": 0.7067680911774724
+              },
+              {
+                "id": 11,
+                "target": 0.0550291998526484,
+                "actual": 0.055029234803137636,
+                "cx": 0.35788748515989555,
+                "cy": 0.7683749287544468
+              },
+              {
+                "id": 12,
+                "target": 0.026097390281756113,
+                "actual": 0.026097404487425174,
+                "cx": 0.5306255322469154,
+                "cy": 0.6817093292070971
+              },
+              {
+                "id": 13,
+                "target": 0.10514320327131235,
+                "actual": 0.10513438842942813,
+                "cx": 0.7177645184064712,
+                "cy": 0.6748756685925236
+              },
+              {
+                "id": 14,
+                "target": 0.023744724160198134,
+                "actual": 0.023744696021893608,
+                "cx": 0.9290093952788558,
+                "cy": 0.7300692135885384
+              },
+              {
+                "id": 15,
+                "target": 0.05162167145592329,
+                "actual": 0.05162170560628407,
+                "cx": 0.13217840792503383,
+                "cy": 0.9055798841908184
+              },
+              {
+                "id": 16,
+                "target": 0.026423616229119724,
+                "actual": 0.026423631942415413,
+                "cx": 0.3824479766788652,
+                "cy": 0.9353040738372798
+              },
+              {
+                "id": 17,
+                "target": 0.023840814365130816,
+                "actual": 0.02382248066477008,
+                "cx": 0.5579011946773981,
+                "cy": 0.9203781094537874
+              },
+              {
+                "id": 18,
+                "target": 0.01591430941371009,
+                "actual": 0.015961270257482618,
+                "cx": 0.8162597521769668,
+                "cy": 0.9234419343458818
+              },
+              {
+                "id": 19,
+                "target": 0.026189837269318457,
+                "actual": 0.02615892054726876,
+                "cx": 0.930474875708622,
+                "cy": 0.8978055311262544
+              },
+              {
+                "id": 20,
+                "target": 0.09282114208445316,
+                "actual": 0.0928212049536325,
+                "cx": 0.414860288273744,
+                "cy": 0.31452677473985236
+              },
+              {
+                "id": 21,
+                "target": 0.01591430941371009,
+                "actual": 0.015925583393388842,
+                "cx": 0.7037724188251465,
+                "cy": 0.9469522216890188
+              }
+            ],
+            "finite": true,
+            "held": true,
+            "mode": "divide",
+            "selected": 21,
+            "pendingFrame": false,
+            "changing": false
+          },
+          "geometry": {
+            "width": 1440,
+            "height": 900,
+            "dpr": 1,
+            "scrollWidth": 1440,
+            "canvases": [
+              {
+                "id": "house",
+                "x": 33,
+                "y": 125,
+                "cssWidth": 1374,
+                "cssHeight": 663.40625,
+                "backingWidth": 1374,
+                "backingHeight": 663
+              }
+            ]
+          }
+        },
+        "source": {
+          "bytes": 20793,
+          "git_blob_sha1": "d92bda8cceec4661a7c674c0978ef4b6cd2a6907"
+        },
+        "image": {
+          "archive_path": "curated/desktop/borrowed_rooms/rooms-curated-an-unequal-house-art.jpg",
+          "bytes": 220227,
+          "width": 1374,
+          "height": 664,
+          "media_type": "image/jpeg",
+          "bytes_unchanged": true
+        }
+      }
+    },
+    {
+      "key": "ridge",
+      "work": "works/living/the_dividing_ridge.html",
+      "caption": "Three changes of course",
+      "background": "#193c30",
+      "invitation": "Cut near an outfall, then raise a ridge across the new river. Follow its abandoned channels.",
+      "image": "evidence/plates/ridge.jpg",
+      "source_sha256": "27b2dc8d63dd3b6ec3e8e9991895d467279e52bbd11e690c16ec3c4805c0401b",
+      "image_sha256": "f4f000aff2142a4815f5e761bb6ca2df191d2814f1370446b9c1e5595577c665",
+      "provenance": {
+        "artifact": {
+          "id": 16238017304,
+          "name": "after-the-gesture-360fc18333bd0b0eb103b35bd5f15ccbb80be8f0",
+          "size_in_bytes": 39265158,
+          "digest": "sha256:3ea27ba54a496e21420cfb8499543a0423813a10706fe3113db2e2c03cb21f31",
+          "created_at": "2026-12-09T01:38:08Z",
+          "updated_at": "2026-12-09T01:38:08Z",
+          "expires_at": "2026-12-23T01:38:06Z"
+        },
+        "workflow_run": {
+          "id": 48206000210,
+          "repository_id": 1385312975,
+          "head_repository_id": 1385312975,
+          "head_branch": "qa/interactive-exhibition-001",
+          "head_sha": "360fc18333bd0b0eb103b35bd5f15ccbb80be8f0"
+        },
+        "archive_sha256": "3ea27ba54a496e21420cfb8499543a0423813a10706fe3113db2e2c03cb21f31",
+        "archive_bytes": 39265158,
+        "manifest": {
+          "path": "curated/manifest.json",
+          "sha256": "133a67570f3e41c8cb00c704f4f71ab6038baf71a2401ca972b7fda0484b9d2a",
+          "bytes": 445668,
+          "commit": "360fc18333bd0b0eb103b35bd5f15ccbb80be8f0",
+          "phase": "curated second encounters",
+          "started": "2026-12-09T01:37:23.038Z",
+          "finished": "2026-12-09T01:38:06.082Z",
+          "reported_failures": 0
+        },
+        "case": {
+          "file": "works/living/the_dividing_ridge.html",
+          "sha256": "27b2dc8d63dd3b6ec3e8e9991895d467279e52bbd11e690c16ec3c4805c0401b",
+          "engine": "chromium",
+          "version": "151.0.7922.34",
+          "viewport": {
+            "name": "desktop",
+            "width": 1440,
+            "height": 900,
+            "deviceScaleFactor": 1,
+            "hasTouch": false
+          },
+          "status": "passed",
+          "passed_checks": 17
+        },
+        "snapshot": {
+          "label": "ridge-curated-three-histories",
+          "path": "desktop/the_dividing_ridge/ridge-curated-three-histories.jpg",
+          "artPath": "desktop/the_dividing_ridge/ridge-curated-three-histories-art.jpg",
+          "state": {
+            "width": 120,
+            "height": 88,
+            "cells": 10560,
+            "edits": 3,
+            "changed": 407,
+            "routeHash": 21172678,
+            "catchments": [
+              6319,
+              963,
+              3278
+            ],
+            "rain": 10560,
+            "discharge": 10560,
+            "scarCount": 668,
+            "minHeight": -0.38747035878753033,
+            "maxHeight": 1.2187421693334535,
+            "finite": true,
+            "acyclic": true,
+            "held": true,
+            "mode": "cut",
+            "hand": {
+              "x": 0.3499999958098209,
+              "y": 0.7500000153865276
+            },
+            "pendingPoints": 0,
+            "pendingFrame": false
+          },
+          "geometry": {
+            "width": 1440,
+            "height": 900,
+            "dpr": 1,
+            "scrollWidth": 1440,
+            "canvases": [
+              {
+                "id": "land",
+                "x": 30,
+                "y": 116,
+                "cssWidth": 1380,
+                "cssHeight": 678.40625,
+                "backingWidth": 1380,
+                "backingHeight": 678
+              }
+            ]
+          }
+        },
+        "source": {
+          "bytes": 20801,
+          "git_blob_sha1": "969f3abd0adfdaa130fee70491279bc36c461aab"
+        },
+        "image": {
+          "archive_path": "curated/desktop/the_dividing_ridge/ridge-curated-three-histories-art.jpg",
+          "bytes": 222596,
+          "width": 1380,
+          "height": 679,
+          "media_type": "image/jpeg",
+          "bytes_unchanged": true
+        }
+      }
+    },
+    {
+      "key": "canopy",
+      "work": "works/living/the_unfinished_canopy.html",
+      "caption": "A second centre",
+      "background": "#d3dbc0",
+      "invitation": "Prune an outer limb. Move the light away from its ghost and give the tree a little time.",
+      "image": "evidence/plates/canopy.jpg",
+      "source_sha256": "e696c6ad9f0a281e740bb0b0583ed43f28df357519228cfd64c65b6a0cc33573",
+      "image_sha256": "ab8615bc38ab7aaa9e40e8e3e9dd04b54428d7644ba540f8cafa50e837d012e7",
+      "provenance": {
+        "artifact": {
+          "id": 16238017304,
+          "name": "after-the-gesture-360fc18333bd0b0eb103b35bd5f15ccbb80be8f0",
+          "size_in_bytes": 39265158,
+          "digest": "sha256:3ea27ba54a496e21420cfb8499543a0423813a10706fe3113db2e2c03cb21f31",
+          "created_at": "2026-12-09T01:38:08Z",
+          "updated_at": "2026-12-09T01:38:08Z",
+          "expires_at": "2026-12-23T01:38:06Z"
+        },
+        "workflow_run": {
+          "id": 48206000210,
+          "repository_id": 1385312975,
+          "head_repository_id": 1385312975,
+          "head_branch": "qa/interactive-exhibition-001",
+          "head_sha": "360fc18333bd0b0eb103b35bd5f15ccbb80be8f0"
+        },
+        "archive_sha256": "3ea27ba54a496e21420cfb8499543a0423813a10706fe3113db2e2c03cb21f31",
+        "archive_bytes": 39265158,
+        "manifest": {
+          "path": "curated/manifest.json",
+          "sha256": "133a67570f3e41c8cb00c704f4f71ab6038baf71a2401ca972b7fda0484b9d2a",
+          "bytes": 445668,
+          "commit": "360fc18333bd0b0eb103b35bd5f15ccbb80be8f0",
+          "phase": "curated second encounters",
+          "started": "2026-12-09T01:37:23.038Z",
+          "finished": "2026-12-09T01:38:06.082Z",
+          "reported_failures": 0
+        },
+        "case": {
+          "file": "works/living/the_unfinished_canopy.html",
+          "sha256": "e696c6ad9f0a281e740bb0b0583ed43f28df357519228cfd64c65b6a0cc33573",
+          "engine": "chromium",
+          "version": "151.0.7922.34",
+          "viewport": {
+            "name": "desktop",
+            "width": 1440,
+            "height": 900,
+            "deviceScaleFactor": 1,
+            "hasTouch": false
+          },
+          "status": "passed",
+          "passed_checks": 15
+        },
+        "snapshot": {
+          "label": "canopy-curated-a-second-centre",
+          "path": "desktop/the_unfinished_canopy/canopy-curated-a-second-centre.jpg",
+          "artPath": "desktop/the_unfinished_canopy/canopy-curated-a-second-centre-art.jpg",
+          "state": {
+            "nodes": 1935,
+            "maximumNodes": 2400,
+            "leaves": 221,
+            "seasons": 48,
+            "removedSegments": 239,
+            "gestures": 2,
+            "unspentTargets": 14,
+            "unspentLight": 0,
+            "light": {
+              "x": 0.12000000203123173,
+              "y": 0.8200000028407092
+            },
+            "geometryHash": 2820614,
+            "finite": true,
+            "connected": true,
+            "held": true,
+            "active": false,
+            "mode": "light",
+            "hand": {
+              "x": 0.12000000203123173,
+              "y": 0.8200000028407092
+            },
+            "pendingPoints": 0,
+            "pendingFrame": false
+          },
+          "geometry": {
+            "width": 1440,
+            "height": 900,
+            "dpr": 1,
+            "scrollWidth": 1440,
+            "canvases": [
+              {
+                "id": "canopy",
+                "x": 32,
+                "y": 118,
+                "cssWidth": 1376,
+                "cssHeight": 675.40625,
+                "backingWidth": 1376,
+                "backingHeight": 675
+              }
+            ]
+          }
+        },
+        "source": {
+          "bytes": 21792,
+          "git_blob_sha1": "7627350bef7674a3036e575c5ef14c7b3982efce"
+        },
+        "image": {
+          "archive_path": "curated/desktop/the_unfinished_canopy/canopy-curated-a-second-centre-art.jpg",
+          "bytes": 118268,
+          "width": 1376,
+          "height": 676,
+          "media_type": "image/jpeg",
+          "bytes_unchanged": true
+        }
+      }
+    },
+    {
+      "key": "plate",
+      "work": "works/material/the_plate_remembers.html",
+      "caption": "Four pulls; the first revisited",
+      "background": "#302b27",
+      "invitation": "Rub a different passage of the plate before each of the first three lifts. Lift the fourth without rubbing; then look back at the first proof.",
+      "image": "evidence/plates/plate.jpg",
+      "source_sha256": "715ce96e256aa8a977436e5100d5437310e29c2869bdb711bbc213b1c436392d",
+      "image_sha256": "263449d1753d8341cc318ed6f63fe8e896b27e03256291e8c1e3732681db1e0e",
+      "provenance": {
+        "artifact": {
+          "id": 16238017304,
+          "name": "after-the-gesture-360fc18333bd0b0eb103b35bd5f15ccbb80be8f0",
+          "size_in_bytes": 39265158,
+          "digest": "sha256:3ea27ba54a496e21420cfb8499543a0423813a10706fe3113db2e2c03cb21f31",
+          "created_at": "2026-12-09T01:38:08Z",
+          "updated_at": "2026-12-09T01:38:08Z",
+          "expires_at": "2026-12-23T01:38:06Z"
+        },
+        "workflow_run": {
+          "id": 48206000210,
+          "repository_id": 1385312975,
+          "head_repository_id": 1385312975,
+          "head_branch": "qa/interactive-exhibition-001",
+          "head_sha": "360fc18333bd0b0eb103b35bd5f15ccbb80be8f0"
+        },
+        "archive_sha256": "3ea27ba54a496e21420cfb8499543a0423813a10706fe3113db2e2c03cb21f31",
+        "archive_bytes": 39265158,
+        "manifest": {
+          "path": "curated/manifest.json",
+          "sha256": "133a67570f3e41c8cb00c704f4f71ab6038baf71a2401ca972b7fda0484b9d2a",
+          "bytes": 445668,
+          "commit": "360fc18333bd0b0eb103b35bd5f15ccbb80be8f0",
+          "phase": "curated second encounters",
+          "started": "2026-12-09T01:37:23.038Z",
+          "finished": "2026-12-09T01:38:06.082Z",
+          "reported_failures": 0
+        },
+        "case": {
+          "file": "works/material/the_plate_remembers.html",
+          "sha256": "715ce96e256aa8a977436e5100d5437310e29c2869bdb711bbc213b1c436392d",
+          "engine": "chromium",
+          "version": "151.0.7922.34",
+          "viewport": {
+            "name": "desktop",
+            "width": 1440,
+            "height": 900,
+            "deviceScaleFactor": 1,
+            "hasTouch": false
+          },
+          "status": "passed",
+          "passed_checks": 28
+        },
+        "snapshot": {
+          "label": "edition-look-back-at-the-first",
+          "path": "desktop/the_plate_remembers/edition-look-back-at-the-first.jpg",
+          "artPath": "desktop/the_plate_remembers/edition-look-back-at-the-first-art.jpg",
+          "state": {
+            "title": "The Plate Remembers",
+            "proofs": 4,
+            "viewProof": 0,
+            "maxProofs": 4,
+            "gestures": 10,
+            "paused": true,
+            "peel": 1,
+            "pressureTotal": 27033.599395751953,
+            "remaining": [
+              3658.9904244650115,
+              3294.1437243020173,
+              2493.319780195663
+            ],
+            "transferred": [
+              16685.607364345902,
+              17645.554638578888,
+              13420.41853641235
+            ],
+            "initialMass": [
+              20344.59778483085,
+              20939.698372366434,
+              15913.7383210376
+            ],
+            "finite": true,
+            "grid": [
+              480,
+              352
+            ],
+            "pendingFrames": 1,
+            "hand": {
+              "x": 0.7671202773936763,
+              "y": 0.6109093612229007
+            },
+            "canvasSize": {
+              "width": 1372,
+              "height": 713,
+              "dpr": 1
+            },
+            "plateBox": {
+              "x": 24,
+              "y": 46.653333333333364,
+              "w": 618.0999999999999,
+              "h": 453.2733333333333
+            },
+            "proofBox": {
+              "x": 720.3000000000001,
+              "y": 43.133333333333354,
+              "w": 627.6999999999999,
+              "h": 460.31333333333333
+            },
+            "shelfBoxes": [
+              {
+                "x": 329.15,
+                "y": 563.27,
+                "w": 160.425,
+                "h": 117.64500000000001
+              },
+              {
+                "x": 513.575,
+                "y": 563.27,
+                "w": 160.425,
+                "h": 117.64500000000001
+              },
+              {
+                "x": 698,
+                "y": 563.27,
+                "w": 160.425,
+                "h": 117.64500000000001
+              },
+              {
+                "x": 882.4250000000001,
+                "y": 563.27,
+                "w": 160.425,
+                "h": 117.64500000000001
+              }
+            ]
+          },
+          "geometry": {
+            "width": 1440,
+            "height": 900,
+            "dpr": 1,
+            "scrollWidth": 1440,
+            "canvases": [
+              {
+                "id": "work",
+                "x": 34,
+                "y": 105,
+                "cssWidth": 1372,
+                "cssHeight": 713,
+                "backingWidth": 1372,
+                "backingHeight": 713
+              }
+            ]
+          }
+        },
+        "source": {
+          "bytes": 21475,
+          "git_blob_sha1": "c6b80e2a52adf83b74fea757aa350b299a6dae7c"
+        },
+        "image": {
+          "archive_path": "curated/desktop/the_plate_remembers/edition-look-back-at-the-first-art.jpg",
+          "bytes": 184305,
+          "width": 1372,
+          "height": 713,
+          "media_type": "image/jpeg",
+          "bytes_unchanged": true
+        }
+      }
+    },
+    {
+      "key": "sediment",
+      "work": "works/material/a_country_of_sediment.html",
+      "caption": "New ground at an old scar",
+      "background": "#e4e1d4",
+      "invitation": "Score the cliff’s foot and rain on it once. Move the rain a little uphill; watch new ground arrive at the old scar.",
+      "image": "evidence/plates/sediment.jpg",
+      "source_sha256": "b19e0276dff524d76fa139a88b39b0575e0debc722e4a518b0096245d3adf189",
+      "image_sha256": "82bafa17ec3239f12a5874995c6c6cfc1f16e946ae2f716f3d5066efa8bcb071",
+      "provenance": {
+        "artifact": {
+          "id": 16238017304,
+          "name": "after-the-gesture-360fc18333bd0b0eb103b35bd5f15ccbb80be8f0",
+          "size_in_bytes": 39265158,
+          "digest": "sha256:3ea27ba54a496e21420cfb8499543a0423813a10706fe3113db2e2c03cb21f31",
+          "created_at": "2026-12-09T01:38:08Z",
+          "updated_at": "2026-12-09T01:38:08Z",
+          "expires_at": "2026-12-23T01:38:06Z"
+        },
+        "workflow_run": {
+          "id": 48206000210,
+          "repository_id": 1385312975,
+          "head_repository_id": 1385312975,
+          "head_branch": "qa/interactive-exhibition-001",
+          "head_sha": "360fc18333bd0b0eb103b35bd5f15ccbb80be8f0"
+        },
+        "archive_sha256": "3ea27ba54a496e21420cfb8499543a0423813a10706fe3113db2e2c03cb21f31",
+        "archive_bytes": 39265158,
+        "manifest": {
+          "path": "curated/manifest.json",
+          "sha256": "133a67570f3e41c8cb00c704f4f71ab6038baf71a2401ca972b7fda0484b9d2a",
+          "bytes": 445668,
+          "commit": "360fc18333bd0b0eb103b35bd5f15ccbb80be8f0",
+          "phase": "curated second encounters",
+          "started": "2026-12-09T01:37:23.038Z",
+          "finished": "2026-12-09T01:38:06.082Z",
+          "reported_failures": 0
+        },
+        "case": {
+          "file": "works/material/a_country_of_sediment.html",
+          "sha256": "b19e0276dff524d76fa139a88b39b0575e0debc722e4a518b0096245d3adf189",
+          "engine": "chromium",
+          "version": "151.0.7922.34",
+          "viewport": {
+            "name": "desktop",
+            "width": 1440,
+            "height": 900,
+            "deviceScaleFactor": 1,
+            "hasTouch": false
+          },
+          "status": "passed",
+          "passed_checks": 26
+        },
+        "snapshot": {
+          "label": "old-weakness-04-the-new-ground-remains",
+          "path": "desktop/a_country_of_sediment/old-weakness-04-the-new-ground-remains.jpg",
+          "artPath": "desktop/a_country_of_sediment/old-weakness-04-the-new-ground-remains-art.jpg",
+          "state": {
+            "title": "A Country of Sediment",
+            "paused": true,
+            "running": true,
+            "storm": 0,
+            "storms": 3,
+            "ticks": 2040,
+            "rainX": 0.5499999908630006,
+            "scoreCount": 2,
+            "scored": 397,
+            "initialMass": 32856,
+            "solidMass": 32844.171718489786,
+            "suspendedMass": 11.828281510220464,
+            "waterMass": 94.67278794974874,
+            "erodedMass": 1851.5368913885386,
+            "massError": 7.275957614183426e-12,
+            "finite": true,
+            "grid": [
+              360,
+              226
+            ],
+            "pendingFrames": 0,
+            "surface": [
+              152,
+              153,
+              154,
+              154,
+              155,
+              155,
+              156,
+              156,
+              156,
+              157,
+              157,
+              158,
+              158,
+              158,
+              158,
+              158,
+              159,
+              159,
+              159,
+              159,
+              159,
+              159,
+              159,
+              159,
+              158,
+              158,
+              158,
+              158,
+              158,
+              157,
+              157,
+              157,
+              156,
+              156,
+              156,
+              156,
+              155,
+              155,
+              155,
+              155,
+              154,
+              154,
+              154,
+              154,
+              154,
+              154,
+              154,
+              153,
+              153,
+              153,
+              153,
+              153,
+              153,
+              154,
+              154,
+              154,
+              154,
+              154,
+              154,
+              154,
+              154,
+              154,
+              154,
+              154,
+              154,
+              154,
+              154,
+              154,
+              154,
+              154,
+              154,
+              154,
+              154,
+              153,
+              153,
+              153,
+              153,
+              152,
+              152,
+              151,
+              151,
+              150,
+              150,
+              149,
+              149,
+              148,
+              148,
+              147,
+              147,
+              146,
+              145,
+              145,
+              144,
+              144,
+              143,
+              143,
+              142,
+              142,
+              141,
+              141,
+              140,
+              140,
+              140,
+              139,
+              139,
+              139,
+              139,
+              138,
+              138,
+              138,
+              138,
+              138,
+              138,
+              138,
+              138,
+              138,
+              138,
+              138,
+              138,
+              138,
+              138,
+              138,
+              138,
+              138,
+              138,
+              138,
+              138,
+              138,
+              137,
+              137,
+              137,
+              137,
+              136,
+              136,
+              135,
+              135,
+              134,
+              133,
+              133,
+              132,
+              131,
+              130,
+              130,
+              129,
+              128,
+              127,
+              126,
+              124,
+              123,
+              122,
+              121,
+              120,
+              119,
+              117,
+              116,
+              115,
+              114,
+              112,
+              111,
+              110,
+              109,
+              108,
+              106,
+              105,
+              104,
+              103,
+              102,
+              101,
+              99,
+              98,
+              97,
+              96,
+              95,
+              94,
+              93,
+              92,
+              91,
+              90,
+              89,
+              88,
+              87,
+              86,
+              85,
+              84,
+              81.7296385100932,
+              80.568944891418,
+              79.23150169912846,
+              77.95445486726773,
+              76.47568824861887,
+              74.83070132515361,
+              72.89904639802013,
+              70.01294290248524,
+              68.06049672671374,
+              65.64323512455614,
+              63.62584201847184,
+              61.01442627807009,
+              59.1106965177974,
+              57.38040340929948,
+              55.84387760062786,
+              54.79770687377671,
+              54.30706661296707,
+              53.49703169959691,
+              54.00265317109956,
+              53.779376649994916,
+              53.073053073084914,
+              53.6071294867108,
+              50.13607468867145,
+              49.392440803059436,
+              48.93199808650722,
+              48.555769895313865,
+              48.392119701985,
+              48.21083317615553,
+              47.92168891585313,
+              47.602632990054985,
+              47.18679253198096,
+              46.73083658136026,
+              46.209857290661695,
+              45.48034592021954,
+              44.74604082975128,
+              44.16519695795449,
+              43.479093873943306,
+              42.933795421247034,
+              42.44107746474203,
+              41.09111296349901,
+              40.42942587031896,
+              39.81793221063649,
+              39.313163798712445,
+              38.676330044583366,
+              38.14141143368676,
+              37.50419766045564,
+              37.05605736926767,
+              36.560345123106096,
+              36.151706985407856,
+              35.72424346226572,
+              35.35766668683114,
+              34.96526832535793,
+              34.63177197677659,
+              34.275805495187875,
+              33.94722361722059,
+              33.717464936107646,
+              33.47450682030501,
+              33.21166457008622,
+              32.92725736608687,
+              32.72806206098923,
+              32.603463822341766,
+              32.54500625428941,
+              32.488873589065264,
+              32.440245056249765,
+              32.40201147327615,
+              32.31500225645297,
+              32.11777964329864,
+              31.943430142019,
+              31.851716606996405,
+              31.769596408231987,
+              31.677728685496845,
+              31.569409251068468,
+              31.441693408773478,
+              31.29194047628682,
+              31.115821372085872,
+              30.960375791328605,
+              30.877560891223663,
+              30.785948230653187,
+              30.678195595017158,
+              30.51509240380552,
+              30.314817523407314,
+              30.137887005824773,
+              29.925299043930387,
+              29.782052364804922,
+              29.628733872313063,
+              29.455642545888285,
+              29.259897539831055,
+              29.039343707001343,
+              28.829379007804732,
+              28.68027128454535,
+              28.548386781442154,
+              28.41008414367392,
+              28.256485178732476,
+              28.215132435113066,
+              28.186593827701785,
+              28.164057722082504,
+              28.14702394525412,
+              28.13461121116505,
+              29,
+              29,
+              29,
+              29,
+              30,
+              30,
+              31,
+              31,
+              32,
+              32,
+              33,
+              33,
+              34,
+              34,
+              35,
+              36,
+              36,
+              37,
+              38,
+              38,
+              39,
+              40,
+              40,
+              41,
+              42,
+              42,
+              43,
+              44,
+              44,
+              45,
+              45,
+              46,
+              46,
+              46,
+              47,
+              47,
+              47,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              47,
+              47,
+              47,
+              46,
+              46,
+              46,
+              45,
+              45,
+              44,
+              44,
+              43,
+              43,
+              42,
+              42,
+              41,
+              41,
+              40,
+              40,
+              39,
+              39,
+              39,
+              38,
+              38,
+              37,
+              37,
+              37,
+              36,
+              36,
+              35,
+              35
+            ],
+            "hand": {
+              "x": 0.5499999908630006,
+              "y": 0.03999998956663996,
+              "inside": true
+            },
+            "box": {
+              "x": 20,
+              "y": 28,
+              "w": 1336,
+              "h": 585
+            }
+          },
+          "geometry": {
+            "width": 1440,
+            "height": 900,
+            "dpr": 1,
+            "scrollWidth": 1440,
+            "canvases": [
+              {
+                "id": "work",
+                "x": 32,
+                "y": 101,
+                "cssWidth": 1376,
+                "cssHeight": 639,
+                "backingWidth": 1376,
+                "backingHeight": 639
+              }
+            ]
+          }
+        },
+        "source": {
+          "bytes": 21290,
+          "git_blob_sha1": "ac045e73a2d4ba366d5204fe9ad9ab2fb1a7035f"
+        },
+        "image": {
+          "archive_path": "curated/desktop/a_country_of_sediment/old-weakness-04-the-new-ground-remains-art.jpg",
+          "bytes": 128647,
+          "width": 1376,
+          "height": 639,
+          "media_type": "image/jpeg",
+          "bytes_unchanged": true
+        }
+      }
+    },
+    {
+      "key": "mending",
+      "work": "works/material/the_mending_line.html",
+      "caption": "A gap held by copper",
+      "background": "#153e39",
+      "invitation": "Open one small seam. Mend it before pulling the neighbouring fragment.",
+      "image": "evidence/plates/mending.jpg",
+      "source_sha256": "8594a8fbe509df83932c1e6729fa7dd2cb371aa19a2cae9c23be72a3230f5a02",
+      "image_sha256": "4a8f7ca349718cfb3d31716566459fe17610dff26bafeff13bbee06c0d7afa58",
+      "provenance": {
+        "artifact": {
+          "id": 16236187155,
+          "name": "after-the-gesture-8de0baaa3ec0572f52c32065150db2c8c0df4c26",
+          "size_in_bytes": 57527116,
+          "digest": "sha256:a5141cc8d0cbbf79cc6d0af36a1793240696dc1bdd76a0239d50a0541d12738a",
+          "created_at": "2026-12-09T01:04:57Z",
+          "updated_at": "2026-12-09T01:04:57Z",
+          "expires_at": "2026-12-23T01:04:54Z"
+        },
+        "workflow_run": {
+          "id": 48201038596,
+          "repository_id": 1385312975,
+          "head_repository_id": 1385312975,
+          "head_branch": "qa/interactive-exhibition-001",
+          "head_sha": "8de0baaa3ec0572f52c32065150db2c8c0df4c26"
+        },
+        "archive_sha256": "a5141cc8d0cbbf79cc6d0af36a1793240696dc1bdd76a0239d50a0541d12738a",
+        "archive_bytes": 57527116,
+        "manifest": {
+          "path": "manifest.json",
+          "sha256": "a3fbfda9a090b9ed83507eaee9fb3af7f6006c8315deec31a23e4c9bfce9d376",
+          "bytes": 2228092,
+          "commit": "8de0baaa3ec0572f52c32065150db2c8c0df4c26",
+          "phase": "direct-file browser encounters",
+          "started": "2026-12-09T01:01:06.852Z",
+          "finished": "2026-12-09T01:04:19.107Z",
+          "reported_failures": 4
+        },
+        "case": {
+          "file": "works/material/the_mending_line.html",
+          "sha256": "8594a8fbe509df83932c1e6729fa7dd2cb371aa19a2cae9c23be72a3230f5a02",
+          "engine": "chromium",
+          "version": "151.0.7922.34",
+          "viewport": {
+            "name": "desktop",
+            "width": 1440,
+            "height": 900
+          },
+          "status": "passed",
+          "passed_checks": 32
+        },
+        "snapshot": {
+          "label": "mending-repaired-and-pulled-again",
+          "path": "chromium/desktop/the_mending_line/mending-repaired-and-pulled-again.jpg",
+          "artPath": "chromium/desktop/the_mending_line/mending-repaired-and-pulled-again-art.jpg",
+          "state": {
+            "title": "The Mending Line",
+            "paused": true,
+            "running": true,
+            "ticks": 477,
+            "pulls": 6,
+            "mends": 1,
+            "selected": 30,
+            "cells": 52,
+            "bonds": 126,
+            "broken": 35,
+            "repaired": 1,
+            "damage": 44.72062463485487,
+            "finite": true,
+            "pendingFrames": 0,
+            "positions": [
+              {
+                "id": 0,
+                "x": -364.10780306162576,
+                "y": -229.2751205122001,
+                "angle": 0.06889278751919507,
+                "pinned": false
+              },
+              {
+                "id": 1,
+                "x": -297.1380823058009,
+                "y": -228.51587457181765,
+                "angle": 0.0684885286263808,
+                "pinned": false
+              },
+              {
+                "id": 2,
+                "x": -197.68038840507185,
+                "y": -225.59368096046384,
+                "angle": 0.0053643253101637615,
+                "pinned": false
+              },
+              {
+                "id": 3,
+                "x": -93.81086342944663,
+                "y": -219.9763925960341,
+                "angle": 0.052940006178257254,
+                "pinned": false
+              },
+              {
+                "id": 4,
+                "x": 5.064325699831333,
+                "y": -221.07338013390705,
+                "angle": 0.011129696808877541,
+                "pinned": false
+              },
+              {
+                "id": 5,
+                "x": 103.73753334517559,
+                "y": -213.7159238680661,
+                "angle": -0.021171627288009837,
+                "pinned": false
+              },
+              {
+                "id": 6,
+                "x": 205.65503064004446,
+                "y": -228.22040072042478,
+                "angle": -0.057072666365214686,
+                "pinned": false
+              },
+              {
+                "id": 7,
+                "x": 289.4838218452942,
+                "y": -223.08551958541562,
+                "angle": -0.007830875977289585,
+                "pinned": false
+              },
+              {
+                "id": 8,
+                "x": -390.17121832139236,
+                "y": -143.89649263098482,
+                "angle": 0.12757702805647192,
+                "pinned": false
+              },
+              {
+                "id": 9,
+                "x": -332.85242534397537,
+                "y": -170.27345801016534,
+                "angle": 0.10341648335427066,
+                "pinned": false
+              },
+              {
+                "id": 10,
+                "x": -220.7029744623147,
+                "y": -156.28969042130834,
+                "angle": 0,
+                "pinned": true
+              },
+              {
+                "id": 11,
+                "x": -97.29659875254497,
+                "y": -144.50278990994974,
+                "angle": 0.028457418796694677,
+                "pinned": false
+              },
+              {
+                "id": 12,
+                "x": 4.920560151298655,
+                "y": -145.42021360250484,
+                "angle": 0.005017247896295141,
+                "pinned": false
+              },
+              {
+                "id": 13,
+                "x": 103.98610467539477,
+                "y": -135.62300884711595,
+                "angle": -0.024749178437279862,
+                "pinned": false
+              },
+              {
+                "id": 14,
+                "x": 192.42250098097477,
+                "y": -134.97759596500717,
+                "angle": -0.034118595746472656,
+                "pinned": false
+              },
+              {
+                "id": 15,
+                "x": 290.97359738067075,
+                "y": -159.1603885519645,
+                "angle": 0,
+                "pinned": true
+              },
+              {
+                "id": 16,
+                "x": 400.2578445608092,
+                "y": -149.17807592090034,
+                "angle": -0.10543612024452494,
+                "pinned": false
+              },
+              {
+                "id": 17,
+                "x": -401.7770794270831,
+                "y": -60.99141581191478,
+                "angle": 0.13168663362298494,
+                "pinned": false
+              },
+              {
+                "id": 18,
+                "x": -327.256043073327,
+                "y": -57.33462442316875,
+                "angle": 0.12259330878626026,
+                "pinned": false
+              },
+              {
+                "id": 19,
+                "x": -229.97907154547204,
+                "y": -36.90929743172864,
+                "angle": 0.11185078481563235,
+                "pinned": false
+              },
+              {
+                "id": 20,
+                "x": -111.38898049438905,
+                "y": -38.353728881508914,
+                "angle": 0.017653994232589544,
+                "pinned": false
+              },
+              {
+                "id": 21,
+                "x": 4.377246767984482,
+                "y": -45.42887352151957,
+                "angle": 0.02890181777686581,
+                "pinned": false
+              },
+              {
+                "id": 22,
+                "x": 105.65017718710179,
+                "y": -41.411733075074466,
+                "angle": -0.0470111216490106,
+                "pinned": false
+              },
+              {
+                "id": 23,
+                "x": 218.6618538314913,
+                "y": -43.28603811213566,
+                "angle": -0.05361276648115808,
+                "pinned": false
+              },
+              {
+                "id": 24,
+                "x": 329.55720402742645,
+                "y": -60.7746728805683,
+                "angle": -0.057532415166966784,
+                "pinned": false
+              },
+              {
+                "id": 25,
+                "x": 408.5138424288354,
+                "y": -57.22157482341806,
+                "angle": -0.0274590604710085,
+                "pinned": false
+              },
+              {
+                "id": 26,
+                "x": -426.7931554573459,
+                "y": 38.18135602391854,
+                "angle": 0.10163980043619657,
+                "pinned": false
+              },
+              {
+                "id": 27,
+                "x": -350.25669069496286,
+                "y": 35.823676725891936,
+                "angle": 0.10808378786410104,
+                "pinned": false
+              },
+              {
+                "id": 28,
+                "x": -258.465174558302,
+                "y": 59.11151916498914,
+                "angle": 0.10691257983196793,
+                "pinned": false
+              },
+              {
+                "id": 29,
+                "x": -163.68297255711815,
+                "y": 76.8035145437391,
+                "angle": 0.10475239899741141,
+                "pinned": false
+              },
+              {
+                "id": 30,
+                "x": 15.201621867356842,
+                "y": 220.69187471776638,
+                "angle": 0.31788403610829774,
+                "pinned": false
+              },
+              {
+                "id": 31,
+                "x": 99.22928019104206,
+                "y": 63.91522395088448,
+                "angle": 0.009328111082036912,
+                "pinned": false
+              },
+              {
+                "id": 32,
+                "x": 204.6023196928923,
+                "y": 51.81080987833454,
+                "angle": -0.030167253042286738,
+                "pinned": false
+              },
+              {
+                "id": 33,
+                "x": 319.6531974892866,
+                "y": 59.78848399140081,
+                "angle": -0.08757944648629823,
+                "pinned": false
+              },
+              {
+                "id": 34,
+                "x": 396.68406794706783,
+                "y": 38.29922911723017,
+                "angle": -0.0883614818958998,
+                "pinned": false
+              },
+              {
+                "id": 35,
+                "x": -428.01534726637226,
+                "y": 96.21608748854581,
+                "angle": 0.11037903496911992,
+                "pinned": false
+              },
+              {
+                "id": 36,
+                "x": -362.95631009602323,
+                "y": 125.8019154610257,
+                "angle": 0.10768287293223552,
+                "pinned": false
+              },
+              {
+                "id": 37,
+                "x": -264.812541179741,
+                "y": 157.660257306587,
+                "angle": 0.10189320389357774,
+                "pinned": false
+              },
+              {
+                "id": 38,
+                "x": -114.1523361972091,
+                "y": 168.2545875585187,
+                "angle": 0.7658145534511361,
+                "pinned": false
+              },
+              {
+                "id": 39,
+                "x": -103.85986609022744,
+                "y": 278.4251446925528,
+                "angle": 0.4990764752548199,
+                "pinned": false
+              },
+              {
+                "id": 40,
+                "x": 141.69732536461422,
+                "y": 220.45112663343068,
+                "angle": -0.3612641853867139,
+                "pinned": false
+              },
+              {
+                "id": 41,
+                "x": 236.8057006876941,
+                "y": 188.42435102078582,
+                "angle": -0.3491687625405024,
+                "pinned": false
+              },
+              {
+                "id": 42,
+                "x": 322.3458912991927,
+                "y": 158.37450063724347,
+                "angle": -0.1510763215719956,
+                "pinned": false
+              },
+              {
+                "id": 43,
+                "x": 402.5766733207943,
+                "y": 146.58689384391354,
+                "angle": -0.15720656763266283,
+                "pinned": false
+              },
+              {
+                "id": 44,
+                "x": -396.7579426596695,
+                "y": 212.53182027067706,
+                "angle": -0.2811095506881603,
+                "pinned": false
+              },
+              {
+                "id": 45,
+                "x": -319.5700573233791,
+                "y": 245.52769142650774,
+                "angle": 0.21701598454609725,
+                "pinned": false
+              },
+              {
+                "id": 46,
+                "x": -230.60315736065309,
+                "y": 294.4480151808723,
+                "angle": 0.26499493208511776,
+                "pinned": false
+              },
+              {
+                "id": 47,
+                "x": 44.59283885998275,
+                "y": 316.0136311531822,
+                "angle": 0.15417304378263955,
+                "pinned": false
+              },
+              {
+                "id": 48,
+                "x": 124.44554823715,
+                "y": 288.73777674883314,
+                "angle": -0.36074235477459426,
+                "pinned": false
+              },
+              {
+                "id": 49,
+                "x": 230.63240125423866,
+                "y": 249.9986071635074,
+                "angle": -0.36877218440665394,
+                "pinned": false
+              },
+              {
+                "id": 50,
+                "x": 344.701521600665,
+                "y": 216.74863766195395,
+                "angle": -0.10953773464063557,
+                "pinned": false
+              },
+              {
+                "id": 51,
+                "x": 388.2720533103706,
+                "y": 255.3382707557191,
+                "angle": 1.3659713391363788,
+                "pinned": false
+              }
+            ],
+            "repairs": [
+              {
+                "a": 30,
+                "b": 31,
+                "span": 173.74034867368843
+              }
+            ],
+            "transform": {
+              "scale": 0.8705035971223022,
+              "origin": {
+                "x": 688,
+                "y": 309.5
+              }
+            }
+          },
+          "geometry": {
+            "viewport": {
+              "width": 1440,
+              "height": 900
+            },
+            "document": {
+              "width": 1440,
+              "height": 900
+            },
+            "canvases": [
+              {
+                "id": "work",
+                "css": {
+                  "x": 32,
+                  "y": 99,
+                  "width": 1376,
+                  "height": 639
+                },
+                "backing": {
+                  "width": 1376,
+                  "height": 639
+                },
+                "parent": {
+                  "className": "",
+                  "width": 1376,
+                  "height": 639
+                }
+              }
+            ]
+          }
+        },
+        "source": {
+          "bytes": 24878,
+          "git_blob_sha1": "d9688f6619891e1787f15fae83b685e2aba188c2"
+        },
+        "image": {
+          "archive_path": "chromium/desktop/the_mending_line/mending-repaired-and-pulled-again-art.jpg",
+          "bytes": 105155,
+          "width": 1376,
+          "height": 639,
+          "media_type": "image/jpeg",
+          "bytes_unchanged": true
+        }
+      }
+    },
+    {
+      "key": "unsaid",
+      "work": "works/narrative/the_unsaid.html",
+      "caption": "One public reading",
+      "background": "#e9e6d9",
+      "invitation": "Make a public claim that leaves room for departure. Notice what the private letter gives up to say it.",
+      "image": "evidence/plates/unsaid.jpg",
+      "source_sha256": "2e7ad3e77b832a4d46e6fcb17ba7f55549d9a1caccf515e15eb6ce66598ef92f",
+      "image_sha256": "dbb0a3cbfc1f6c191648b088b9e32019b1c08accfe3a2cb37d9ce6e856b078a5",
+      "provenance": {
+        "artifact": {
+          "id": 16238017304,
+          "name": "after-the-gesture-360fc18333bd0b0eb103b35bd5f15ccbb80be8f0",
+          "size_in_bytes": 39265158,
+          "digest": "sha256:3ea27ba54a496e21420cfb8499543a0423813a10706fe3113db2e2c03cb21f31",
+          "created_at": "2026-12-09T01:38:08Z",
+          "updated_at": "2026-12-09T01:38:08Z",
+          "expires_at": "2026-12-23T01:38:06Z"
+        },
+        "workflow_run": {
+          "id": 48206000210,
+          "repository_id": 1385312975,
+          "head_repository_id": 1385312975,
+          "head_branch": "qa/interactive-exhibition-001",
+          "head_sha": "360fc18333bd0b0eb103b35bd5f15ccbb80be8f0"
+        },
+        "archive_sha256": "3ea27ba54a496e21420cfb8499543a0423813a10706fe3113db2e2c03cb21f31",
+        "archive_bytes": 39265158,
+        "manifest": {
+          "path": "curated/manifest.json",
+          "sha256": "133a67570f3e41c8cb00c704f4f71ab6038baf71a2401ca972b7fda0484b9d2a",
+          "bytes": 445668,
+          "commit": "360fc18333bd0b0eb103b35bd5f15ccbb80be8f0",
+          "phase": "curated second encounters",
+          "started": "2026-12-09T01:37:23.038Z",
+          "finished": "2026-12-09T01:38:06.082Z",
+          "reported_failures": 0
+        },
+        "case": {
+          "file": "works/narrative/the_unsaid.html",
+          "sha256": "2e7ad3e77b832a4d46e6fcb17ba7f55549d9a1caccf515e15eb6ce66598ef92f",
+          "engine": "chromium",
+          "version": "151.0.7922.34",
+          "viewport": {
+            "name": "desktop",
+            "width": 1440,
+            "height": 900,
+            "deviceScaleFactor": 1,
+            "hasTouch": false
+          },
+          "status": "passed",
+          "passed_checks": 18
+        },
+        "snapshot": {
+          "label": "unsaid-curated-02-a-place-to-leave",
+          "path": "desktop/the_unsaid/unsaid-curated-02-a-place-to-leave.jpg",
+          "artPath": "desktop/the_unsaid/unsaid-curated-02-a-place-to-leave-art.jpg",
+          "state": {
+            "title": "The Unsaid",
+            "taken": [
+              0,
+              1,
+              18,
+              19,
+              20,
+              21,
+              22,
+              25,
+              23
+            ],
+            "publicWords": [
+              "We",
+              "kept",
+              "a",
+              "place",
+              "where",
+              "someone",
+              "could",
+              "still",
+              "leave"
+            ],
+            "remaining": 19,
+            "wordCount": 28,
+            "sealed": true,
+            "paused": true,
+            "flights": 0,
+            "pendingFrame": false,
+            "frames": 0
+          },
+          "geometry": {
+            "width": 1440,
+            "height": 900,
+            "dpr": 1,
+            "scrollWidth": 1440,
+            "canvases": []
+          }
+        },
+        "source": {
+          "bytes": 16526,
+          "git_blob_sha1": "3fa0d4c132f04f781acbe331b24adfb83c534836"
+        },
+        "image": {
+          "archive_path": "curated/desktop/the_unsaid/unsaid-curated-02-a-place-to-leave-art.jpg",
+          "bytes": 132988,
+          "width": 1440,
+          "height": 737,
+          "media_type": "image/jpeg",
+          "bytes_unchanged": true
+        }
+      }
+    },
+    {
+      "key": "parallax",
+      "work": "works/narrative/parallax_commons.html",
+      "caption": "Six views kept",
+      "background": "#173c3d",
+      "invitation": "Let parts of “I kept” and “through me” share a sheet. Leave the room, the road and the last word in dispute, even after every band is kept.",
+      "image": "evidence/plates/parallax.jpg",
+      "source_sha256": "de41f7d363dc5e05c6b3e7f05027b4fbb8ef6fa839dbdf68bc66296296bc6bc7",
+      "image_sha256": "598b9bbce94e87743218e38f288910a81bb1b9864a49577e8288a5ad6031891f",
+      "provenance": {
+        "artifact": {
+          "id": 16238017304,
+          "name": "after-the-gesture-360fc18333bd0b0eb103b35bd5f15ccbb80be8f0",
+          "size_in_bytes": 39265158,
+          "digest": "sha256:3ea27ba54a496e21420cfb8499543a0423813a10706fe3113db2e2c03cb21f31",
+          "created_at": "2026-12-09T01:38:08Z",
+          "updated_at": "2026-12-09T01:38:08Z",
+          "expires_at": "2026-12-23T01:38:06Z"
+        },
+        "workflow_run": {
+          "id": 48206000210,
+          "repository_id": 1385312975,
+          "head_repository_id": 1385312975,
+          "head_branch": "qa/interactive-exhibition-001",
+          "head_sha": "360fc18333bd0b0eb103b35bd5f15ccbb80be8f0"
+        },
+        "archive_sha256": "3ea27ba54a496e21420cfb8499543a0423813a10706fe3113db2e2c03cb21f31",
+        "archive_bytes": 39265158,
+        "manifest": {
+          "path": "curated/manifest.json",
+          "sha256": "133a67570f3e41c8cb00c704f4f71ab6038baf71a2401ca972b7fda0484b9d2a",
+          "bytes": 445668,
+          "commit": "360fc18333bd0b0eb103b35bd5f15ccbb80be8f0",
+          "phase": "curated second encounters",
+          "started": "2026-12-09T01:37:23.038Z",
+          "finished": "2026-12-09T01:38:06.082Z",
+          "reported_failures": 0
+        },
+        "case": {
+          "file": "works/narrative/parallax_commons.html",
+          "sha256": "de41f7d363dc5e05c6b3e7f05027b4fbb8ef6fa839dbdf68bc66296296bc6bc7",
+          "engine": "chromium",
+          "version": "151.0.7922.34",
+          "viewport": {
+            "name": "desktop",
+            "width": 1440,
+            "height": 900,
+            "deviceScaleFactor": 1,
+            "hasTouch": false
+          },
+          "status": "passed",
+          "passed_checks": 33
+        },
+        "snapshot": {
+          "label": "parallax-curated-02-i-kept-through-me",
+          "path": "desktop/parallax_commons/parallax-curated-02-i-kept-through-me.jpg",
+          "artPath": "desktop/parallax_commons/parallax-curated-02-i-kept-through-me-art.jpg",
+          "state": {
+            "title": "Parallax Commons",
+            "values": [
+              -0.8,
+              -0.4,
+              0,
+              0.4,
+              0.8,
+              7.771561172376096e-16
+            ],
+            "fixed": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "fixedAt": [
+              -0.8,
+              -0.4,
+              0,
+              0.4,
+              0.8,
+              7.771561172376096e-16
+            ],
+            "sum": 6.661338147750939e-16,
+            "selected": 5,
+            "complete": true,
+            "edits": 138,
+            "draws": 155,
+            "pendingFrame": false,
+            "autonomousMotion": false
+          },
+          "geometry": {
+            "width": 1440,
+            "height": 900,
+            "dpr": 1,
+            "scrollWidth": 1440,
+            "canvases": [
+              {
+                "id": "print",
+                "x": 405,
+                "y": 105,
+                "cssWidth": 630,
+                "cssHeight": 630,
+                "backingWidth": 630,
+                "backingHeight": 630
+              }
+            ]
+          }
+        },
+        "source": {
+          "bytes": 15958,
+          "git_blob_sha1": "f437f5e5726728b6187d6c3b73e67dab37aaf476"
+        },
+        "image": {
+          "archive_path": "curated/desktop/parallax_commons/parallax-curated-02-i-kept-through-me-art.jpg",
+          "bytes": 77030,
+          "width": 630,
+          "height": 630,
+          "media_type": "image/jpeg",
+          "bytes_unchanged": true
+        }
+      }
+    },
+    {
+      "key": "leaving",
+      "work": "works/narrative/rooms_for_leaving.html",
+      "caption": "A chosen stay",
+      "background": "#12333d",
+      "invitation": "Carry silence and distance into the open air. Stay while a door remains open, and notice where welcome has become unreachable.",
+      "image": "evidence/plates/leaving.jpg",
+      "source_sha256": "2282d322b38516bcf5465fe7deebd94a29ee80a75cc31507ac077ee2dd728fa1",
+      "image_sha256": "488bf6cc63d90f44b173d4cbed8a4a55da7b057bb002d07bcdc5add6ec9b22b8",
+      "provenance": {
+        "artifact": {
+          "id": 16238017304,
+          "name": "after-the-gesture-360fc18333bd0b0eb103b35bd5f15ccbb80be8f0",
+          "size_in_bytes": 39265158,
+          "digest": "sha256:3ea27ba54a496e21420cfb8499543a0423813a10706fe3113db2e2c03cb21f31",
+          "created_at": "2026-12-09T01:38:08Z",
+          "updated_at": "2026-12-09T01:38:08Z",
+          "expires_at": "2026-12-23T01:38:06Z"
+        },
+        "workflow_run": {
+          "id": 48206000210,
+          "repository_id": 1385312975,
+          "head_repository_id": 1385312975,
+          "head_branch": "qa/interactive-exhibition-001",
+          "head_sha": "360fc18333bd0b0eb103b35bd5f15ccbb80be8f0"
+        },
+        "archive_sha256": "3ea27ba54a496e21420cfb8499543a0423813a10706fe3113db2e2c03cb21f31",
+        "archive_bytes": 39265158,
+        "manifest": {
+          "path": "curated/manifest.json",
+          "sha256": "133a67570f3e41c8cb00c704f4f71ab6038baf71a2401ca972b7fda0484b9d2a",
+          "bytes": 445668,
+          "commit": "360fc18333bd0b0eb103b35bd5f15ccbb80be8f0",
+          "phase": "curated second encounters",
+          "started": "2026-12-09T01:37:23.038Z",
+          "finished": "2026-12-09T01:38:06.082Z",
+          "reported_failures": 0
+        },
+        "case": {
+          "file": "works/narrative/rooms_for_leaving.html",
+          "sha256": "2282d322b38516bcf5465fe7deebd94a29ee80a75cc31507ac077ee2dd728fa1",
+          "engine": "chromium",
+          "version": "151.0.7922.34",
+          "viewport": {
+            "name": "desktop",
+            "width": 1440,
+            "height": 900,
+            "deviceScaleFactor": 1,
+            "hasTouch": false
+          },
+          "status": "passed",
+          "passed_checks": 18
+        },
+        "snapshot": {
+          "label": "rooms-curated-02-weather-without-welcome",
+          "path": "desktop/rooms_for_leaving/rooms-curated-02-weather-without-welcome.jpg",
+          "artPath": "desktop/rooms_for_leaving/rooms-curated-02-weather-without-welcome-art.jpg",
+          "state": {
+            "title": "Rooms for Leaving",
+            "current": 2,
+            "currentName": "Roof garden",
+            "path": [
+              7,
+              4,
+              5,
+              2
+            ],
+            "visited": [
+              7,
+              4,
+              5
+            ],
+            "available": [],
+            "reachable": [
+              2,
+              1,
+              0,
+              3,
+              6
+            ],
+            "ended": true,
+            "ending": "stayed",
+            "paused": true,
+            "transition": null,
+            "frames": 0,
+            "pendingFrame": false,
+            "roomCount": 9
+          },
+          "geometry": {
+            "width": 1440,
+            "height": 900,
+            "dpr": 1,
+            "scrollWidth": 1440,
+            "canvases": [
+              {
+                "id": "house",
+                "x": 160,
+                "y": 86,
+                "cssWidth": 1120,
+                "cssHeight": 630,
+                "backingWidth": 1120,
+                "backingHeight": 630
+              }
+            ]
+          }
+        },
+        "source": {
+          "bytes": 25568,
+          "git_blob_sha1": "97f279214c0be289fa46ca77f529266ae966b485"
+        },
+        "image": {
+          "archive_path": "curated/desktop/rooms_for_leaving/rooms-curated-02-weather-without-welcome-art.jpg",
+          "bytes": 86806,
+          "width": 1120,
+          "height": 630,
+          "media_type": "image/jpeg",
+          "bytes_unchanged": true
+        }
+      }
+    }
+  ],
+  "provenance": {
+    "schema_version": 1,
+    "repository": "techrote/autoart",
+    "checkout_commit": "204e4c26a6e265a0902a8cbdbb490d435911e6f7",
+    "plan": {
+      "path": "evidence/selection_plan.json",
+      "sha256": "29442520f0492a4e37276a9d4adb30dc65cb988f3d41591f827625ff0bfb75ed",
+      "bytes": 5171
+    },
+    "collector_sha256": "34f7cec5755f488704a2a02b167d89b0076fe6832828c8dea24b65b54d9d15d9",
+    "method": "Exact artwork JPEG bytes selected from hash-verified native browser artifacts."
+  }
+}
