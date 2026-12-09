@@ -188,6 +188,12 @@ module.exports=[
       check(rapid.rooms===24&&rapid.divisions===4,'four real Enter presses divide successive daughters without RAF',rapid);
       check(rapid.finite&&rapid.minimumArea>0&&Math.abs(rapid.area-1)<1e-8,'rapid divisions materialize unique, nonempty polygons immediately',rapid);
       check(new Set(rapid.shares.map(a=>a.cx.toFixed(10)+','+a.cy.toFixed(10))).size===rapid.rooms,'rapid daughters have distinct geometric centres');
+      for(let i=0;i<12;i++){
+        await page.clock.runFor(120);
+        const moving=await read(page);
+        check(moving.finite&&moving.minimumArea>0&&Math.abs(moving.area-1)<1e-8,'coupled wall motion preserves every room after rapid input',moving);
+      }
+      check((await read(page)).maxError<.00015,'rapid divisions converge after paced wall motion',await read(page));
       await page.clock.resume();
     }
   },
@@ -276,7 +282,6 @@ module.exports=[
       s=await read(page);
       check(s.nodes>initial.nodes&&s.geometryHash!==initial.geometryHash,'future branches grow under the moved light',s);
       check(s.nodes<=2400&&s.connected&&s.finite,'new growth stays bounded and connected',s);
-      await snapshot('canopy-new-direction');
 
       await nativeButton(page,'#prune','Enter',check,s=>s.mode==='prune','native Enter selects Prune');
       const beforeCut=await read(page);
@@ -294,11 +299,26 @@ module.exports=[
       const saved=await read(page);
       await download(()=>page.locator('#save').click(),'the-unfinished-canopy');
       check((await read(page)).geometryHash===saved.geometryHash,'saving does not add a growth step');
-      await snapshot('canopy-ghost-and-regrowth');
 
       await page.locator('#fresh').click();
       s=await read(page);
       check(s.nodes===1840&&s.geometryHash===initial.geometryHash&&s.removedSegments===0,'Begin again restores exact original growth and clears its record',s);
+
+      // A second encounter leaves most of the crown intact, then changes its future.
+      await page.locator('#prune').click();
+      await drag(page,'#canopy','canopy',[.29,.45],[.42,.48]);
+      const peripheral=await read(page);
+      check(peripheral.removedSegments>200&&peripheral.removedSegments<700&&peripheral.nodes>initial.nodes*.6,'a peripheral cut removes a meaningful limb while preserving the crown',peripheral);
+      check(peripheral.connected&&peripheral.unspentTargets===initial.unspentTargets,'the gentler cut retains a living root and spent opportunities');
+      await snapshot('canopy-peripheral-cut');
+      await page.locator('#light').click();
+      await clickPoint(page,'#canopy','canopy',.14,.72);
+      for(let i=0;i<3;i++)await page.locator('#season').click();
+      const redirected=await read(page);
+      check(redirected.nodes>peripheral.nodes+100&&redirected.connected&&redirected.finite,'relocated light grows a new lower branch after the peripheral loss',redirected);
+      check(redirected.removedSegments===peripheral.removedSegments&&redirected.geometryHash!==initial.geometryHash,'new growth retains the cut and does not reconstruct the original crown');
+      await snapshot('canopy-a-different-future');
+      await page.locator('#fresh').click();
       await page.locator('#canopy').focus();
       await page.keyboard.press('1');
       const handBefore=(await read(page)).hand;
