@@ -290,10 +290,10 @@ def score_markup(record):
         if record["invitation"] else ""
     )
     return (
-        '<details class="score" data-observed-score="' + key +
-        '" aria-label="About this state of ' + html.escape(title, quote=True) + '">'
-        "<summary>About this state</summary>"
-        '<p class="state-caption">' + html.escape(record["caption"]) + "</p>" +
+        '<details class="score" data-observed-score="' + key + '">'
+        '<summary aria-label="A second encounter with ' +
+        html.escape(title, quote=True) + '">Another way in</summary>'
+        '<p class="state-caption">Shown: ' + html.escape(record["caption"]) + "</p>" +
         invitation + "</details>"
     )
 
@@ -468,9 +468,14 @@ def build_index(source, records):
         node for node in rebuilt.nodes
         if node.tag == "details" and node.has_class("score")
     ]
-    labels = [node.attrs.get("aria-label") for node in final_scores]
+    summaries = [
+        exactly_one((child for child in score.children if child.tag == "summary"),
+                    "second-encounter summary")
+        for score in final_scores
+    ]
+    labels = [node.attrs.get("aria-label") for node in summaries]
     if len(final_scores) != 9 or len(set(labels)) != 9 or not all(labels):
-        raise BuildError("Each score needs its own accessible label")
+        raise BuildError("Each score summary needs its own accessible label")
     return result, ordered_records, len(candidates)
 
 
