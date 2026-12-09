@@ -6,6 +6,7 @@
 const read=page=>page.evaluate(()=>window.__artwork.inspect());
 const now=page=>page.evaluate(()=>performance.now());
 const pixels=(page,id)=>page.locator(id).evaluate(canvas=>canvas.toDataURL());
+const fingerprint=(page,id)=>page.locator(id).evaluate(canvas=>{const a=canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height).data;let h=2166136261;for(let i=0;i<a.length;i+=32){h=Math.imul(h^a[i],16777619);h=Math.imul(h^a[i+1],16777619);h=Math.imul(h^a[i+2],16777619)}return h>>>0});
 
 async function ready(page,check){
   await page.waitForFunction(()=>window.__artwork);
@@ -52,8 +53,8 @@ module.exports=[
       await atTime(page,start,offset);
       const state=await read(page),elapsedMs=(await now(page))-start,room=state.shares.find(s=>s.id===id);
       check(state.finite&&state.minimumArea>0&&Math.abs(state.area-1)<1e-8,'moving walls preserve every room and the shared floor',{elapsedMs,minimumArea:state.minimumArea,area:state.area,maxError:state.maxError});
-      samples.push({elapsedMs,actual:room.actual,error:state.maxError,changing:state.changing});
-      await snapshot('rooms-motion-'+label);
+      const captured=await snapshot('rooms-motion-'+label),capturedRoom=captured.shares.find(s=>s.id===id);
+      samples.push({elapsedMs:(await now(page))-start,actual:capturedRoom.actual,error:captured.maxError,changing:captured.changing});
     }
     await page.waitForFunction(()=>!window.__artwork.inspect().changing&&!window.__artwork.inspect().pendingFrame,null,{timeout:6000});
     const settled=await read(page),room=settled.shares.find(s=>s.id===id);
@@ -86,8 +87,8 @@ module.exports=[
       await atTime(page,start,offset);
       const state=await read(page),elapsedMs=(await now(page))-start;
       check(state.nodes>rested.nodes&&state.nodes<=2400&&state.connected&&state.finite,'ordinary elapsed time creates connected growth under the new light',{elapsedMs,nodes:state.nodes,seasons:state.seasons});
-      samples.push({elapsedMs,nodes:state.nodes,hash:state.geometryHash,active:state.active});
-      await snapshot('canopy-motion-'+label);
+      const captured=await snapshot('canopy-motion-'+label);
+      samples.push({elapsedMs:(await now(page))-start,nodes:captured.nodes,hash:captured.geometryHash,active:captured.active});
     }
     await page.waitForFunction(()=>!window.__artwork.inspect().active&&!window.__artwork.inspect().pendingFrame,null,{timeout:22000});
     const settled=await read(page);
@@ -104,12 +105,12 @@ module.exports=[
     const initial=await ready(page,check),start=await now(page),frames=[];
     for(const [offset,label]of[[0,'opening'],[320,'current-a'],[700,'current-b'],[1120,'current-c']]){
       await atTime(page,start,offset);
-      const state=await read(page),frame=await pixels(page,'#land');
+      const state=await read(page),frame=await fingerprint(page,'#land');
       check(state.acyclic&&state.finite&&state.discharge===10560&&state.routeHash===initial.routeHash&&JSON.stringify(state.catchments)===JSON.stringify(initial.catchments),'moving rain preserves the fixed geography and every unit of rainfall',{elapsedMs:(await now(page))-start,routeHash:state.routeHash,discharge:state.discharge,catchments:state.catchments});
       frames.push(frame);
       await snapshot('ridge-motion-'+label);
     }
-    check(new Set(frames).size>=3,'actual elapsed time produces distinct directed-current frames');
+    check(new Set(frames).size>=3,'actual elapsed time produces distinct current-pixel fingerprints');
     check((await read(page)).pendingFrame,'the deliberately continuing current remains scheduled while released');
     await page.locator('#hold').click();
     check((await read(page)).held,'the native hold control stops the current');
