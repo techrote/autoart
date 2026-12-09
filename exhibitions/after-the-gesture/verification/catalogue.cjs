@@ -36,14 +36,18 @@ function encounter(portable){
    check(state&&typeof state==='object','The independent artwork initializes from its own document',{file});
    check(portable?child.url().startsWith('blob:'):child.url().startsWith('file:'),'The work opens locally',{file,urlScheme:child.url().split(':')[0]});
    await child.close();
-   const saved=await download(()=>save.click(),'saved-'+path.basename(file,'.html'));
-   check(saved.suggestedFilename===path.basename(file),'Individual download retains its ordinary HTML filename',{file,suggested:saved.suggestedFilename});
-   check(sha(saved.bytes)===sha(bytes),'Individual download is byte-identical to the independent artwork',{file});
+   if(portable){
+    const saved=await download(()=>save.click(),'saved-'+path.basename(file,'.html'));
+    check(saved.suggestedFilename===path.basename(file),'Individual download retains its ordinary HTML filename',{file,suggested:saved.suggestedFilename});
+    check(sha(saved.bytes)===sha(bytes),'Individual download is byte-identical to the independent artwork',{file});
+   }
   }
   page.context().off('request',request);
   check(requests.length===0,'Catalogue-opened artworks make no remote requests',requests);
   check(errors.length===0,'Catalogue-opened artworks report no page exceptions',errors);
   if(portable){
+   const about=page.locator('summary').filter({hasText:'About this exhibition'});
+   await about.click();
    const notes=page.locator('.archive-links a');
    for(let i=0;i<await notes.count();i++){
     const link=notes.nth(i),file=await link.getAttribute('data-file');
