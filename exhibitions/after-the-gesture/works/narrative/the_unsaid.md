@@ -41,6 +41,14 @@ A new reduced-motion session starts held. The viewer can explicitly allow travel
 
 The changes persist only in the currently open document. Fresh letter or reloading starts a separate reading. Nothing is saved to browser storage, and there is no hidden retention or transmission of a chosen sentence.
 
+## One possible second encounter
+
+> Make a public claim that leaves room for departure. Notice what the private letter gives up to say it.
+
+“We kept a place where someone could still leave” is one possible nine-word reading. Taking the “a” from “I called it a place” preserves “You called it a home.” The public statement then favours the possibility of departure while the private letter still names a home. The whole line “where someone could leave” becomes a row of dark impressions. Its absence gives the public sentence a visible cost.
+
+This is an invitation to a second reading, not a target sentence or a condition for completing the work. The four-word intermediate, “We kept a place,” is also a possible stopping point.
+
 ## Form and resource bounds
 
 The HTML is the entire artwork: native HTML text, inline CSS and JavaScript, system fonts, and no outside resources. It opens independently as a local file, without a server, build or package installation.
@@ -60,5 +68,11 @@ The first full browser replay, [run 48189962127](https://github.com/techrote/aut
 The [revised direct-file replay, run 48192529629](https://github.com/techrote/autoart/actions/runs/48192529629), at qualification commit `bfaddef477111e5abf3830c02bde363b98e3d561`, passed all four Chromium/Firefox desktop/mobile encounters, with **35 checks per encounter**. It verified the keyboard successor after extraction, actual Arrow/Space choice order, all nine long words and holes, voluntary and automatic sealing, native reset, pause/resume, a genuine resize of a suspended flight, reduced motion and no horizontal overflow. There were no page exceptions, console errors or HTTP/HTTPS requests. The qualified HTML blob is `3fa0d4c132f04f781acbe331b24adfb83c534836`.
 
 The specialist independently inspected the corrected 280-pixel five-word and nine-long-word images. The first public words now appear within the short portrait viewport beneath the entire private letter; the longer composition continues vertically, and the seal remains below its words. No physical Windows, Safari or screen-reader encounter is claimed. Actual headless browser evidence remains distinct from the stub-based state witness.
+
+The real-time review at qualification commit `efbc2ed29095348ea4b5857220bf93219defbafd` used normal-motion desktop Chromium and actual elapsed time. Before and arrival images bracketed three captures wholly inside the transfer. The specialist inspected all five: the source hole stays fixed while “YOU” travels across the paper, changes scale and arrives on the public sheet. Its cream letters remain legible through their red shadow. The finite flight settles without a duplicate or residual span. These images establish the sampled transition's causal composition; they are not a frame-rate or input-latency benchmark.
+
+The [curated second encounter, run 48206000210](https://github.com/techrote/autoart/actions/runs/48206000210), at qualification commit `360fc18333bd0b0eb103b35bd5f15ccbb80be8f0`, used actual native word activations to compose the nine-word reading above. It passed **18 checks at each of two Chromium layouts**: 1440 × 900 at pixel density 1, and an emulated 390 × 844 touchscreen layout at pixel density 2. It verified exact object order, nine corresponding holes, automatic sealing and the intact “You called it a home” line. No page exceptions, console errors or remote requests were reported.
+
+The specialist inspected the actual desktop intermediate and final, and the complete dense mobile final. The full statement and its private absences remain legible together on desktop; mobile separates the fields vertically without clipping the growing poster or its seal. The nine-word final is recommended as a gallery plate because the nearly emptied middle of the private letter makes the cost of the public claim particularly clear. This additional encounter uses emulation and native browser inputs, not a physical-device touch test. The HTML remained unchanged.
 
 The parent curator owns the independent exhibition review and any resulting revisions. This companion note is not a canonical AUTOART critique.
