@@ -26,7 +26,7 @@ The functional encounters include additional 280-pixel layouts, relevant native 
 
 The complete hashes, individual check labels, browser versions, viewports, source records and original run references are in [qualification.json](evidence/qualification.json). The source map and catalogue identities are also in [source_manifest.json](source_manifest.json).
 
-The aggregate matched counts are **1575 functional checks, 134 motion checks, 380 curated checks and 820 catalogue checks**. Counts describe this verification record; visual quality was judged separately in the [curatorial review](CURATORIAL_REVIEW.md).
+The aggregate matched counts are **1575 functional checks, 134 motion checks, 380 curated checks and 932 catalogue checks**. Counts describe this verification record; visual quality was judged separately in the [curatorial review](CURATORIAL_REVIEW.md).
 
 ## Evidence that changed the work
 
