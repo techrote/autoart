@@ -42,7 +42,7 @@ Each artwork also runs independently when copied out of the exhibition into an o
 
 | Work | Action and consequence |
 |---|---|
-| [The Unsaid](works/narrative/the_unsaid.html) | Select up to nine words from a private letter to form a public poster. Each selection becomes unavailable at its source. Seal an incomplete claim or use the full allowance. |
+| [The Unsaid](works/narrative/the_unsaid.html) | Select up to nine words from a private letter to form a public poster. Each selection becomes unavailable at its source. Seal early or use the full allowance. |
 | [Parallax Commons](works/narrative/parallax_commons.html) | Adjust six bands between competing voices. Keeping a band fixes its registration; subsequent movement is redistributed among the bands still free. |
 | [Rooms for Leaving](works/narrative/rooms_for_leaving.html) | Cross rooms that fold into carried history when left. Routes disappear, including routes to rooms never entered. Stay while a door remains open, or reach a forced ending. |
 
@@ -69,6 +69,7 @@ The [verification record](VALIDATION.md) matches evidence to exact retained sour
 - 36 functional artwork encounters: nine works, two browser engines, desktop and mobile-sized layouts, with additional narrow layouts.
 - Eight actual-clock motion encounters covering every moving work. Parallax Commons is intentionally still between gestures.
 - Eighteen curated second encounters, including emulated dense mobile screens.
+- Three additional narrative readings: an early seal, initial views kept without shifting, and a stay before departure.
 - Eight final catalogue encounters covering the ordinary and single-file portable editions in both engines and layouts.
 - Exact preservation of all 144 files in the frozen anthology baseline.
 

@@ -62,11 +62,11 @@ A small damaged area can settle nearly closed. Its raw edge remains, and its bro
 
 ### [The Unsaid](works/narrative/the_unsaid.html)
 
-**Make a public claim that leaves room for departure. Notice what the private letter gives up to say it.**
+**Read what remains before taking the next word. Seal the reading when it has said enough.**
 
 Choose a word in the letter. It becomes the next word of the public sentence and leaves a dark impression behind. Order matters. So does which instance of a repeated word you choose.
 
-The gallery's **WE KEPT A PLACE WHERE SOMEONE COULD STILL LEAVE** is one reading. You can make something abrupt, awkward, coercive, incomplete or very short. **Seal this reading** lets you stop before the nine-word limit. The private remainder is part of the resulting work; it need not support the confidence of the poster.
+The gallery shows **WE EXPECTED YOU**, sealed after three words. Another recorded reading makes **WE KEPT A PLACE WHERE SOMEONE COULD STILL LEAVE**. You can make something abrupt, awkward, coercive, incomplete or very short. **Seal this reading** lets you stop before the nine-word limit. The private remainder is part of the resulting work; it need not support the confidence of the poster.
 
 ### [Parallax Commons](works/narrative/parallax_commons.html)
 

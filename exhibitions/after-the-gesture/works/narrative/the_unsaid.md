@@ -76,3 +76,10 @@ The [curated second encounter, run 48206000210](https://github.com/techrote/auto
 The specialist inspected the actual desktop intermediate and final, and the complete dense mobile final. The full statement and its private absences remain legible together on desktop; mobile separates the fields vertically without clipping the growing poster or its seal. The nine-word final is recommended as a gallery plate because the nearly emptied middle of the private letter makes the cost of the public claim particularly clear. This additional encounter uses emulation and native browser inputs, not a physical-device touch test. The HTML remained unchanged.
 
 The parent curator owns the independent exhibition review and any resulting revisions. This companion note is not a canonical AUTOART critique.
+
+
+## Final curatorial selection
+
+The later [contrary-reading encounter, run 48221404167](https://github.com/techrote/autoart/actions/runs/48221404167), selected source indices [0,27,10] and explicitly sealed **WE EXPECTED YOU** at three words. This actual offline, isolated-file Chromium encounter passed eleven case checks, with no exceptions, console errors or HTTP(S) requests. The three public tokens, three private impressions, twenty-five unextracted words, explicit seal and absent flights matched the recorded state. The HTML source remained unchanged.
+
+After independent image review, the parent, material specialist and narrative specialist preferred this early seal for the gallery. Its two-line address and red space read as deliberately complete; the three dispersed source holes preserve the visible exchange. This replaces the earlier gallery recommendation above. The nine-word plate remains a documented alternate, with its [capture](../../evidence/counter-readings/unsaid-a-place-to-leave-reference.jpg) and [provenance](../../evidence/counter-readings/unsaid-a-place-to-leave-reference.json) preserved. The final optional invitation is: **Read what remains before taking the next word. Seal the reading when it has said enough.**

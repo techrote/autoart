@@ -93,6 +93,16 @@
           "kind": "curated"
         }
       ]
+    },
+    {
+      "artifact_id": 16245557248,
+      "archive_sha256": "a1dc691c3c23bce93e7f137a538f19a84af1bb1e3db981ca8d4e3f9c1a4cd948",
+      "manifests": [
+        {
+          "path": "manifest.json",
+          "kind": "counter"
+        }
+      ]
     }
   ]
 }

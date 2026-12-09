@@ -1,0 +1,112 @@
+{
+  "key": "unsaid",
+  "work": "works/narrative/the_unsaid.html",
+  "caption": "One public reading",
+  "background": "#e9e6d9",
+  "invitation": "Make a public claim that leaves room for departure. Notice what the private letter gives up to say it.",
+  "image": "evidence/counter-readings/unsaid-a-place-to-leave-reference.jpg",
+  "source_sha256": "2e7ad3e77b832a4d46e6fcb17ba7f55549d9a1caccf515e15eb6ce66598ef92f",
+  "image_sha256": "dbb0a3cbfc1f6c191648b088b9e32019b1c08accfe3a2cb37d9ce6e856b078a5",
+  "provenance": {
+    "artifact": {
+      "id": 16238017304,
+      "name": "after-the-gesture-360fc18333bd0b0eb103b35bd5f15ccbb80be8f0",
+      "size_in_bytes": 39265158,
+      "digest": "sha256:3ea27ba54a496e21420cfb8499543a0423813a10706fe3113db2e2c03cb21f31",
+      "created_at": "2026-12-09T01:38:08Z",
+      "updated_at": "2026-12-09T01:38:08Z",
+      "expires_at": "2026-12-23T01:38:06Z"
+    },
+    "workflow_run": {
+      "id": 48206000210,
+      "repository_id": 1385312975,
+      "head_repository_id": 1385312975,
+      "head_branch": "qa/interactive-exhibition-001",
+      "head_sha": "360fc18333bd0b0eb103b35bd5f15ccbb80be8f0"
+    },
+    "archive_sha256": "3ea27ba54a496e21420cfb8499543a0423813a10706fe3113db2e2c03cb21f31",
+    "archive_bytes": 39265158,
+    "manifest": {
+      "path": "curated/manifest.json",
+      "sha256": "133a67570f3e41c8cb00c704f4f71ab6038baf71a2401ca972b7fda0484b9d2a",
+      "bytes": 445668,
+      "commit": "360fc18333bd0b0eb103b35bd5f15ccbb80be8f0",
+      "phase": "curated second encounters",
+      "started": "2026-12-09T01:37:23.038Z",
+      "finished": "2026-12-09T01:38:06.082Z",
+      "reported_failures": 0
+    },
+    "case": {
+      "file": "works/narrative/the_unsaid.html",
+      "sha256": "2e7ad3e77b832a4d46e6fcb17ba7f55549d9a1caccf515e15eb6ce66598ef92f",
+      "engine": "chromium",
+      "version": "151.0.7922.34",
+      "viewport": {
+        "name": "desktop",
+        "width": 1440,
+        "height": 900,
+        "deviceScaleFactor": 1,
+        "hasTouch": false
+      },
+      "status": "passed",
+      "passed_checks": 18
+    },
+    "snapshot": {
+      "label": "unsaid-curated-02-a-place-to-leave",
+      "path": "desktop/the_unsaid/unsaid-curated-02-a-place-to-leave.jpg",
+      "artPath": "desktop/the_unsaid/unsaid-curated-02-a-place-to-leave-art.jpg",
+      "state": {
+        "title": "The Unsaid",
+        "taken": [
+          0,
+          1,
+          18,
+          19,
+          20,
+          21,
+          22,
+          25,
+          23
+        ],
+        "publicWords": [
+          "We",
+          "kept",
+          "a",
+          "place",
+          "where",
+          "someone",
+          "could",
+          "still",
+          "leave"
+        ],
+        "remaining": 19,
+        "wordCount": 28,
+        "sealed": true,
+        "paused": true,
+        "flights": 0,
+        "pendingFrame": false,
+        "frames": 0
+      },
+      "geometry": {
+        "width": 1440,
+        "height": 900,
+        "dpr": 1,
+        "scrollWidth": 1440,
+        "canvases": []
+      }
+    },
+    "source": {
+      "bytes": 16526,
+      "git_blob_sha1": "3fa0d4c132f04f781acbe331b24adfb83c534836"
+    },
+    "image": {
+      "archive_path": "curated/desktop/the_unsaid/unsaid-curated-02-a-place-to-leave-art.jpg",
+      "bytes": 132988,
+      "width": 1440,
+      "height": 737,
+      "media_type": "image/jpeg",
+      "bytes_unchanged": true
+    }
+  },
+  "role": "Earlier gallery selection, retained as an alternate reading after the three-word early seal was chosen."
+}
