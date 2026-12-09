@@ -18,7 +18,7 @@ For a portable edition, use **[exhibition.html](exhibition.html)**. This single 
 
 Each artwork also runs independently when copied out of the exhibition into an otherwise empty folder. It needs no internet connection, account, server, installation, external font or neighbouring asset. A browser is its only runtime.
 
-**Saving an HTML keeps the work for a new encounter. It does not save the current interaction state.** Choices last while the artwork remains open. Reloading or using its explicit fresh-start control begins again. The three living works also offer PNG exports of their current views.
+**Saving an HTML keeps the work for a new encounter. It does not save the current interaction state.** Choices last while the artwork remains open. Reloading or using its explicit fresh-start control begins again. The three living works also offer PNG exports of their current views. The portable edition embeds the three root documents; the complete ZIP includes the paired artwork notes and preserves the documents’ relative links.
 
 ## The works
 
@@ -60,7 +60,7 @@ Exactly three specialist agents developed three works each, with independent art
 
 The [curatorial review](CURATORIAL_REVIEW.md) records a verdict and a reservation for every retained work. It explains why the early wash became a depleted monotype, why the Ridge’s troughs and regular combs were softened, why Sediment needed a legible altered bank, and why Mending needed damage that remained visible after fragments reclosed. It also distinguishes improvements to the artworks from corrections to the test witnesses.
 
-Each HTML has a companion Markdown note beside it. Those notes describe its formal proposal, mechanisms, controls, model limits, source investigations, browser evidence and revisions. They are new exhibition notes; none replaces or impersonates an existing serial critique.
+The complete ZIP includes a companion Markdown note beside each HTML. Those paired notes describe its formal proposal, mechanisms, controls, model limits, source investigations, browser evidence and revisions. They are new exhibition notes; none replaces or impersonates an existing serial critique.
 
 ## Verification and its limits
 

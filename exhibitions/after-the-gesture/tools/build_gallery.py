@@ -95,12 +95,12 @@ class Structure(HTMLParser):
             raise BuildError("Unclosed HTML elements in gallery: " +
                              ", ".join(n.tag for n in self.stack[-5:]))
 
-    def offset(self):
+    def source_offset(self):
         line, column = self.getpos()
         return self.line_starts[line - 1] + column
 
     def handle_starttag(self, tag, attrs):
-        start = self.offset()
+        start = self.source_offset()
         parent = self.stack[-1] if self.stack else None
         node = Node(tag, attrs, start, start + len(self.get_starttag_text()), parent)
         if parent:
@@ -118,7 +118,7 @@ class Structure(HTMLParser):
         if not self.stack or self.stack[-1].tag != tag:
             raise BuildError("Unexpected closing HTML tag: " + tag)
         node = self.stack.pop()
-        node.close_start = self.offset()
+        node.close_start = self.source_offset()
         closing_end = self.source.find(">", node.close_start)
         if closing_end < 0:
             raise BuildError("Incomplete closing HTML tag: " + tag)

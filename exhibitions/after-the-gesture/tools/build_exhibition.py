@@ -78,6 +78,9 @@ def make_portable(index: str, sources: dict[str, str]) -> str:
         label = html.escape("Save " + html.unescape(title) + " as HTML", quote=True)
         return anchor + f'<a class="save" aria-label="{label}" href="{file}" download="{Path(file).name}">Save HTML ↓</a>'
 
+    opening_files = re.findall(r'<a\b[^>]*class="open"[^>]*href="(works/[^"]+\.html)"[^>]*>', index)
+    if len(opening_files) != 9 or set(opening_files) != set(WORKS):
+        raise ValueError("Opening links must name each retained work exactly once")
     portable, links = re.subn(r'<a\b[^>]*class="open"[^>]*>.*?</a>', add_download, index)
     if links != 9:
         raise ValueError("The catalogue must offer one opening link for each work")
