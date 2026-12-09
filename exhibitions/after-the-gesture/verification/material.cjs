@@ -146,6 +146,19 @@ module.exports = [
       check(vectors(s.remaining, first.remaining, 0), 'New plate restores the exact seeded source');
       check(s.pressureTotal === first.pressureTotal, 'New plate clears the old pressure');
       plateConservation(s, check, 'new edition');
+      const originalViewport = page.viewportSize();
+      await page.setViewportSize({ width: 280, height: 740 });
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await page.waitForTimeout(80);
+      const narrow = await inspect(page);
+      check(narrow.plateBox.y >= 28, 'small-screen source label has space above the metal frame');
+      check(narrow.proofBox.y - narrow.plateBox.y - narrow.plateBox.h >= 34,
+        'small-screen paper label does not overlap the source frame');
+      check(narrow.shelfBoxes[0].y - narrow.proofBox.y - narrow.proofBox.h >= 25,
+        'small-screen archive remains separate from the receiving paper');
+      await snapshot('plate-narrow-opening');
+      await page.setViewportSize(originalViewport);
+      await page.waitForTimeout(80);
     }
   },
   {
@@ -231,7 +244,10 @@ module.exports = [
       check(close((await inspect(page)).rainX, movedRain), 'right bracket returns the rain placement');
       // The later critical image asks what continued weather does to the scored shoulder.
       await page.mouse.click(currentBox.x + geom.x + geom.w * opening.rainX, currentBox.y + geom.y + geom.h * .07);
-      check(close((await inspect(page)).rainX, opening.rainX), 'rain can return to the previously weakened shoulder');
+      const returnedRain = (await inspect(page)).rainX;
+      const returnPixelError = Math.abs(returnedRain - opening.rainX) * geom.w;
+      check(returnPixelError <= 1.1, 'rain returns to the previously weakened shoulder within one CSS-pixel input precision',
+        { requested: opening.rainX, actual: returnedRain, cssPixelError: returnPixelError });
       await page.locator('#work').focus();
       await page.keyboard.press('R');
       await page.keyboard.press('R');
