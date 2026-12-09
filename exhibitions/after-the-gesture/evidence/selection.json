@@ -1998,7 +1998,7 @@
   "provenance": {
     "schema_version": 1,
     "repository": "techrote/autoart",
-    "checkout_commit": "ab06bd13e53a6cb139bd1c092a84ea27c176c254",
+    "checkout_commit": "44ebc8798e3e545d6505c3be97856fcd99517cc8",
     "plan": {
       "path": "evidence/selection_plan.json",
       "sha256": "29442520f0492a4e37276a9d4adb30dc65cb988f3d41591f827625ff0bfb75ed",
