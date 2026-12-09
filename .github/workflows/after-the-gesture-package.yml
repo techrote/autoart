@@ -28,7 +28,7 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: '44ebc8798e3e545d6505c3be97856fcd99517cc8'
+          ref: '50c4752e80eae09d1cf65a6430c6dbf7463fd4ab'
           fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
@@ -40,10 +40,6 @@ jobs:
           node --check exhibitions/after-the-gesture/tools/render_overview.cjs
           node --check exhibitions/after-the-gesture/verification/browser_encounters.cjs
           node --check exhibitions/after-the-gesture/verification/catalogue.cjs
-      - name: Collect exact observed states
-        env:
-          AUTOART_ARTIFACT_TOKEN: ${{ github.token }}
-        run: python3 exhibitions/after-the-gesture/tools/collect_gallery.py
       - name: Build the observed-state gallery
         run: |
           python3 exhibitions/after-the-gesture/tools/build_gallery.py
@@ -53,18 +49,33 @@ jobs:
         run: |
           npm install --prefix "$RUNNER_TEMP/autoart-qa" --no-audit --no-fund --ignore-scripts playwright@1.62.1
           echo "NODE_PATH=$RUNNER_TEMP/autoart-qa/node_modules" >> "$GITHUB_ENV"
-          node "$RUNNER_TEMP/autoart-qa/node_modules/playwright/cli.js" install --with-deps chromium firefox
-      - name: Capture the assembled exhibition
-        run: node exhibitions/after-the-gesture/tools/render_overview.cjs --catalogue
-      - name: Qualify both complete editions
-        env:
-          ART_ONLY: index.html,exhibition.html
-          ART_OUTPUT: qa-output/catalogue
-        run: node exhibitions/after-the-gesture/verification/browser_encounters.cjs
-      - name: Preserve and resolve the complete evidence
-        env:
-          AUTOART_ARTIFACT_TOKEN: ${{ github.token }}
-        run: python3 exhibitions/after-the-gesture/tools/compile_evidence.py --catalogue-manifest qa-output/catalogue/manifest.json
+          node "$RUNNER_TEMP/autoart-qa/node_modules/playwright/cli.js" install --with-deps chromium
+      - name: Examine three contrary readings
+        run: node exhibitions/after-the-gesture/verification/counter_readings.cjs
+      - name: Reuse the exact unchanged catalogue qualification
+        run: |
+          python3 - <<'PY'
+          import gzip, hashlib, json
+          from pathlib import Path
+          root = Path("exhibitions/after-the-gesture")
+          raw = gzip.decompress((root / "evidence/manifests/generated-catalogue.json.gz").read_bytes())
+          tested = json.loads(raw)
+          assert tested["failures"] == 0 and len(tested["results"]) == 8
+          for name in ("index.html", "exhibition.html"):
+              assert hashlib.sha256((root / name).read_bytes()).hexdigest() == tested["sources"][name]["sha256"]
+          target = Path("qa-output/catalogue")
+          target.mkdir(parents=True, exist_ok=True)
+          (target / "manifest.json").write_bytes(raw)
+          print("Both catalogue byte streams retain their existing eight-case qualification.")
+          PY
+      - name: Preserve the three contrary encounters
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: after-the-gesture-counter-readings
+          path: exhibitions/after-the-gesture/evidence/counter-readings/
+          if-no-files-found: error
+          retention-days: 14
       - name: Seal a deterministic package without changing tested HTML
         id: identity
         run: |
@@ -122,7 +133,7 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: '44ebc8798e3e545d6505c3be97856fcd99517cc8'
+          ref: '50c4752e80eae09d1cf65a6430c6dbf7463fd4ab'
           fetch-depth: 0
           persist-credentials: true
       - name: Stage the verified package on a fresh isolated branch

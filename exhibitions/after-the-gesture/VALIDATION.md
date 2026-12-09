@@ -10,7 +10,7 @@ This record resolves evidence against the **exact retained HTML sources**. It do
 - **8 generated-catalogue cases:** ordinary and portable editions in both engines and both standard layouts.
 - **144 historical file identities:** every baseline Git blob remains exact.
 
-The functional encounters include additional 280-pixel layouts, relevant native controls, changed states, hold, resize preservation, reset and exports where supplied. Each artwork is copied into an otherwise empty directory. The portable catalogue is also qualified as a literal single file; its opened works and individual downloads preserve their exact source bytes.
+The functional encounters include additional 280-pixel layouts, relevant native controls, changed states, hold, resize preservation, reset and exports where supplied. The catalogue also checks its intermediate 680-pixel card layout and all three cross-direction routes. Each artwork is copied into an otherwise empty directory. The portable catalogue is also qualified as a literal single file; its opened works and individual downloads preserve their exact source bytes.
 
 | Retained work | Engine/layout cases | Functional checks | SHA-256 prefix |
 |---|---:|---:|---|
