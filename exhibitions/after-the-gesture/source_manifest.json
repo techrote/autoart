@@ -13,9 +13,9 @@
     {
       "file": "works/living/the_dividing_ridge.html",
       "title": "The Dividing Ridge — After the Gesture",
-      "bytes": 20171,
-      "sha256": "1da8af95725e6580c3b25f97fa7024357775ae2cb471ee3ec72433d0bfe95684",
-      "git_blob": "360eb2ecb6ca379dbf363ca6cf6e7618a0931696"
+      "bytes": 20801,
+      "sha256": "27b2dc8d63dd3b6ec3e8e9991895d467279e52bbd11e690c16ec3c4805c0401b",
+      "git_blob": "969f3abd0adfdaa130fee70491279bc36c461aab"
     },
     {
       "file": "works/living/the_unfinished_canopy.html",
@@ -69,14 +69,14 @@
   ],
   "catalogues": {
     "index.html": {
-      "bytes": 20357,
-      "sha256": "3d48ac7ccf6bba266f38696d1425425f0b45aac6cdf2311beebc8a299e353cdd",
-      "git_blob": "97b02a086fc203436738707eb705578219b73095"
+      "bytes": 20329,
+      "sha256": "57d09af5052724d20fa8030fdf7188a31dcf23c2468cd3f36503828ff65157bd",
+      "git_blob": "ab980966f95be0de98699535b577ef88cf295f61"
     },
     "exhibition.html": {
-      "bytes": 242704,
-      "sha256": "d0d0d3984ff5c8140de486153055fe5895d92800ed249aa99ad49a61172f8d52",
-      "git_blob": "a9110ef6af7a5447b502e7bb1352dbbc30164128"
+      "bytes": 243462,
+      "sha256": "fff5591f028a83cfb07717d51b08c99a7ca06fe35c4234ed1d1a1b209c430c7b",
+      "git_blob": "577d96c51287a0e76718b5cf6e348fcbdf110344"
     }
   },
   "rebuild": "python3 tools/build_exhibition.py"

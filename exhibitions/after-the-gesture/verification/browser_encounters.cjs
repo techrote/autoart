@@ -11,7 +11,10 @@ const files=fs.readdirSync(path.join(root,'works'),{recursive:true}).filter(p=>p
 const catalogues=['index.html',...(fs.existsSync(path.join(root,'exhibition.html'))?['exhibition.html']:[])];
 const studyRoot=path.join(root,'verification/studies');
 const studies=fs.existsSync(studyRoot)?fs.readdirSync(studyRoot).filter(p=>p.endsWith('.html')).map(p=>'verification/studies/'+p).sort():[];
-const encounters=[...catalogues,...files,...studies];
+const allEncounters=[...catalogues,...files,...studies];
+const requested=(process.env.ART_ONLY||'').split(',').map(s=>s.trim()).filter(Boolean);
+for(const file of requested)assert(allEncounters.includes(file),'Unknown requested encounter: '+file);
+const encounters=requested.length?allEncounters.filter(file=>requested.includes(file)):allEncounters;
 const isolatedFiles=new Map();
 const isolationRoot=fs.mkdtempSync(path.join(os.tmpdir(),'after-the-gesture-isolated-'));
 for(const file of [...files,...studies]){
@@ -19,11 +22,11 @@ for(const file of [...files,...studies]){
  const target=path.join(folder,path.basename(file));fs.copyFileSync(path.join(root,file),target);isolatedFiles.set(file,target);
 }
 const sources={};
-for(const file of encounters){const bytes=fs.readFileSync(path.join(root,file));sources[file]={bytes:bytes.length,sha256:crypto.createHash('sha256').update(bytes).digest('hex'),gitBlob:crypto.createHash('sha1').update(Buffer.from('blob '+bytes.length+'\0')).update(bytes).digest('hex')};}
+for(const file of allEncounters){const bytes=fs.readFileSync(path.join(root,file));sources[file]={bytes:bytes.length,sha256:crypto.createHash('sha256').update(bytes).digest('hex'),gitBlob:crypto.createHash('sha1').update(Buffer.from('blob '+bytes.length+'\0')).update(bytes).digest('hex')};}
 const historical=execFileSync('git',['ls-tree','-r',base],{encoding:'utf8'}).trim().split('\n').map(line=>{const [metadata,file]=line.split('\t');return {file,blob:metadata.split(' ')[2]};});
 for(const item of historical){assert.equal(execFileSync('git',['hash-object',item.file],{encoding:'utf8'}).trim(),item.blob,'Historical file changed: '+item.file);}
 assert.equal(files.length,9,'The exhibition must contain nine independent artwork HTML files');
-const manifest={commit:process.env.GITHUB_SHA||execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),base,started:new Date().toISOString(),sources,historicalFilesChecked:historical.length,retainedWorks:files,comparativeStudies:studies,phase:'direct-file browser encounters',reviewImages:{format:'jpeg',quality:90,scale:1},results:[]};
+const manifest={commit:process.env.GITHUB_SHA||execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),base,started:new Date().toISOString(),sources,historicalFilesChecked:historical.length,retainedWorks:files,comparativeStudies:studies,testedFiles:encounters,scope:requested.length?'explicit subset':'all catalogues and works',phase:'direct-file browser encounters',reviewImages:{format:'jpeg',quality:90,scale:1},results:[]};
 fs.writeFileSync(path.join(out,'manifest.json'),JSON.stringify(manifest,null,2)+'\n');
 const plans=new Map();
 for(const name of ['living','material','narrative','catalogue','ridge-study']){const p=path.join(root,'verification',name+'.cjs');if(fs.existsSync(p))for(const plan of require(p))plans.set(plan.file,plan);}
