@@ -73,9 +73,15 @@ These are actual browser observations, not frame-rate guarantees. The same tempo
 
 ## An optional second encounter
 
-Open one small seam. Mend it before asking its neighbour to move.
+Open one small seam. Mend it before pulling the neighbouring fragment.
 
-The native-input score in `verification/material-curated.cjs` makes one pull, repairs its adjacent seam, selects the neighbouring fragment and applies one later load. It records the stored repair distance and the changes elsewhere. This invitation gives the early repair a chance to shape what comes next; it does not ask the visitor to maximize damage.
+The native-input score in `verification/material-curated.cjs` was executed in [run 48206000210](https://github.com/techrote/autoart/actions/runs/48206000210), source 360fc18333bd0b0eb103b35bd5f15ccbb80be8f0. Both Chromium encounters passed all 19 checks: desktop at 1440 × 900 with device scale factor 1, and a 390 × 844 viewport with factor 2 and touch capability enabled. Native buttons and keyboard handling acted on the unchanged single-file artwork. These browser contexts are not a physical-phone certification.
+
+The first held pull opened three joins. Early mending left two open joins and one copper repair between cells 30 and 31, storing a 7.613569929750043-unit rest span. The visitor then selected cell 31 and pulled it downward once. Ten original joins were open afterward; the earlier repair kept exactly the same stored span, both pins stayed fixed, and the inspected state remained finite. The two viewport encounters produced the same mechanical state.
+
+The specialist reviewed all three stages in both layouts. This is a useful quieter encounter: the copper is placed while the panel is still nearly whole, then a horizontal opening and displaced neighbouring passage interrupt the glaze. It should not be enlarged artificially to resemble the later ruin. The earlier equal-time model comparison remains the evidence isolating repair's structural effect; this sequence records a real encounter rather than claiming an unrun browser counterfactual.
+
+For a single gallery image, the stronger recommendation remains `mending-repaired-and-pulled-again` from source 8de0baaa3ec0572f52c32065150db2c8c0df4c26. It uses the same accepted HTML and makes the absence, suspended fragments and long copper connection immediately legible. The new early-repair sequence is retained as a second way to encounter the work, not substituted for that stronger standalone composition.
 
 ## Deliberate limits
 

@@ -44,6 +44,14 @@ A reduced-motion session starts held. An explicit resume allows movement; a live
 
 Room memory is current-session state. Enter again or reloading discards that walk. There is no browser storage, collection of travel histories, account, telemetry or network request.
 
+## One possible second encounter
+
+> Carry silence and distance into the open air. Stay while a door remains open, and notice where welcome has become unreachable.
+
+One short walk goes from the Hall through the Music room and Window room to the Roof garden. At the Window room, the Roof garden and Vestibule are both available. Crossing to the garden removes the Window room and disconnects the still-untouched Vestibule. Choosing to stay then leaves the Stair as an unchosen threshold; the Archive also remained reachable when the walk was ended.
+
+The carried order is elsewhere, silence, distance. Weather belongs to the place where the visitor stops, and welcome remains in a room never entered. This voluntary ending gives a different shape to the house from the longer route that finishes in the Vestibule with the Archive unreachable. Neither itinerary is a solution the work demands.
+
 ## Construction and limits
 
 The full artwork is contained in one HTML file. Inline Canvas 2D drawing supplies the architectural image; native HTML buttons, status and narrative text supply the corresponding operation. System fonts and local geometry are the only assets. No server or build is required.
@@ -67,5 +75,11 @@ A subsequent editorial review found an independent narrative problem: “stayed�
 The [revised direct-file replay, run 48192529629](https://github.com/techrote/autoart/actions/runs/48192529629), at qualification commit `bfaddef477111e5abf3830c02bde363b98e3d561`, passed all four Chromium/Firefox desktop/mobile encounters, with **50 checks per encounter**. The actual pointer replay rejected a drag before accepting a completed tap. Native keyboard operations, held movement, both ending reasons, exact carried order, the untouched Archive, text-summary opening, resize preservation and the settled canvas's exact pixel equality all passed. There were no page exceptions, console errors or HTTP/HTTPS requests. The qualified HTML blob is `97f279214c0be289fa46ca77f529266ae966b485`.
 
 The specialist independently inspected the revised desktop chosen-stay and mobile forced-end images with their text histories open. The Attic keeps its unchosen threshold in the prose; the Vestibule states that none remains and names the untouched Archive. The expanded text account stays subordinate to the house while preserving the entire route. No physical Windows, Safari or screen-reader test is claimed.
+
+The real-time review at qualification commit `efbc2ed29095348ea4b5857220bf93219defbafd` used normal-motion desktop Chromium and actual elapsed time. A Hall-to-Music-room crossing produced before and arrival images and three captures wholly inside the transition. The specialist inspected all five. The visitor's move, contracting ochre floor and lasting dark Hall trace make the departure legible. The carried envelope appears at departure while the floor contracts separately: this is a stylised removal with a memory record, not one continuous physical fold travelling into a tray. The sampled transition settles and the door choices become available again. These frames are not a performance benchmark.
+
+The [curated second encounter, run 48206000210](https://github.com/techrote/autoart/actions/runs/48206000210), at qualification commit `360fc18333bd0b0eb103b35bd5f15ccbb80be8f0`, replayed the short Roof garden walk above using actual native door and stay buttons. Both Chromium layouts passed **18 checks each**: desktop 1440 × 900 at pixel density 1, and an emulated 390 × 844 touchscreen layout at pixel density 2. The witness verified both choices at the Window room, the subsequently disconnected untouched Vestibule, the still-reachable Archive, the voluntary ending reason and the exact ordered text history. No page exceptions, console errors or remote requests were reported.
+
+The specialist inspected the actual desktop intermediate and final and the complete dense mobile final with its text history open. Three removed floors, the dim intact Vestibule, the bright remaining rooms and three carried envelopes stay distinct. The prose says that staying was chosen while one threshold remained open; it does not claim that the Vestibule was visited. This short final is recommended as a gallery plate because a substantial remaining house makes the difference between removal and inaccessibility readily visible. The additional narrow encounter is emulation, not a physical-device touch test. The HTML remained unchanged.
 
 The parent curator is responsible for the independent exhibition review. This note is not an historical AUTOART critique.

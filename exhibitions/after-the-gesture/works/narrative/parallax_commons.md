@@ -40,6 +40,14 @@ There is no automatic animation to pause. Reduced-motion users receive the same 
 
 All decisions are held only in the currently open file. Reloading or Unbind all starts a new sheet. No browser storage or network connection records the reading.
 
+## One possible second encounter
+
+> Let parts of “I kept” and “through me” share a sheet. Leave the room, the road and the last word in dispute, even after every band is kept.
+
+A deliberately mixed sheet can favour “I / KEPT” near the top and “THROUGH / ME” below, while retaining equal mixtures between “A ROOM” and “A ROAD,” and between “YOU” and “FIRST.” Keeping those unresolved bands preserves the uncertainty as part of the finished object.
+
+The two prints continue to interrupt individual letters. The diagonal road crosses the curved architecture, and neither source becomes a clean transcription of the other. This proposed encounter supplies one chosen arrangement among many; it does not make legibility or agreement a winning condition.
+
 ## Construction and bounds
 
 Six scalar registration values remain between −1 and 1 and sum to zero. A local change is limited by the counter-capacity of the other unfixed bands. Equal-share redistribution proceeds among those that still have room, so one saturated band does not silently erase the conservation rule. Kept bands retain their exact values.
@@ -61,5 +69,11 @@ The specialist inspected actual desktop and mobile opening images. The curator a
 The [revised direct-file replay, run 48192529629](https://github.com/techrote/autoart/actions/runs/48192529629), at qualification commit `bfaddef477111e5abf3830c02bde363b98e3d561`, repeated the complete encounter after the shared resize witness was made explicit. All four engine/layout cases passed again, with **29 checks per encounter** and no page exceptions, console errors or HTTP/HTTPS requests. The qualified HTML remains the unchanged blob `f437f5e5726728b6187d6c3b73e67dab37aaf476`.
 
 These are real headless Chromium/Firefox results on the qualification runner. They are not a claim of physical Windows, Safari or screen-reader testing. The independent exhibition review records the curator's judgment separately from these verification facts.
+
+The [curated second encounter, run 48206000210](https://github.com/techrote/autoart/actions/runs/48206000210), at qualification commit `360fc18333bd0b0eb103b35bd5f15ccbb80be8f0`, negotiated the mixed sheet above using actual native range-arrow operations and keep buttons. Its target registrations were `[-0.8, -0.4, 0, 0.4, 0.8, 0]`, kept in band order 1, 5, 2, 4, 3, 6. The final floating-point sum was approximately 6.66 × 10⁻¹⁶; all six views were fixed and none was at an extreme. No internal artwork state was written.
+
+Both Chromium encounters passed **33 checks each**: desktop 1440 × 900 at pixel density 1, and an emulated 390 × 844 touchscreen layout at pixel density 2. No page exceptions, console errors or remote requests were reported. The specialist inspected the actual desktop intermediate and final and the complete dense mobile final. The chosen fragments remain interrupted rather than magically resolving into a single sentence. The graded final is recommended as a gallery plate for the sustained tension between the room geometry, the diagonal road and the unresolved text. Its broad windows remain distinct at the narrower size.
+
+Parallax Commons was deliberately excluded from the separate real-time motion review: its stillness is an authored condition, and the actual browser replays already require pixel-identical settled states. The additional narrow encounter is emulation, not a physical-device touch test. The HTML remained unchanged.
 
 This note documents the work and its limits. The separate exhibition review does not replace or rename an historical AUTOART critique.

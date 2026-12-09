@@ -33,7 +33,7 @@ There are at most thirty-six rooms. The diagram, allotments and identities survi
 - Select **Grant space**, then click a room to give it a larger share.
 - Select **Divide**, then click a sufficiently large room to split its share.
 - Focus the house with Tab. Arrow keys select a spatial neighbour; Enter performs the chosen action. Keys 1 and 2 select Grant and Divide.
-- **Hold**, or Space while the house has focus, stops automatic wall movement.
+- **Hold walls**, or Space while the house has focus, stops automatic wall movement. **Let walls move** resumes it.
 - While held, a deliberate action produces a new still equilibrium. Reduced motion begins in this mode.
 - **New house** restores the original twenty rooms.
 - **Keep image** saves a 1500 × 1150 PNG without selection outlines or controls.
@@ -54,7 +54,15 @@ Actual opening and acted screenshots established the common-cost composition and
 
 The updated HTML, blob `06862a18189c119120ea6a32984a75a16af2281a`, passed all four Chromium/Firefox × desktop/mobile encounters in [browser run 48192529629](https://github.com/techrote/autoart/actions/runs/48192529629). That replay included the exact four-Enter sequence without intervening animation frames, actual grants/divisions to capacity, focused native-button Space/Enter, modified-key rejection, reduced-motion changes, held pixel stability, responsive canvas extent, preservation of canonical geometry on resize, exact reset and valid PNG downloads. All four cases reported no page exceptions, console errors, network requests or horizontal overflow at 280 pixels. The stronger paced intermediate-frame replay subsequently passed all four engine/layout cases in [browser run 48201038596](https://github.com/techrote/autoart/actions/runs/48201038596). After the four rapid divisions, twelve separately advanced frame intervals each retained positive room areas, and the final wall state met the allocation tolerance. This controlled-clock replay establishes intermediate invariants; it is not a real-time motion measurement.
 
-A separate normal-motion Chromium desktop encounter used the actual page clock. Five inspected frames followed one grant from the resting floor through the common redistribution to settlement. The selected room grew from approximately 0.09933 through 0.11580, 0.12184 and 0.12479 to 0.12528 of the floor; surrounding walls moved coherently and the frame chain slept after settlement. The later two-centre curated encounter is authored but awaits its own actual image review.
+A separate normal-motion Chromium desktop encounter used the actual page clock. Five inspected frames followed one grant from the resting floor through the common redistribution to settlement. The selected room grew from approximately 0.09933 through 0.11580, 0.12184 and 0.12479 to 0.12528 of the floor; surrounding walls moved coherently and the frame chain slept after settlement. The later two-centre encounter passed in Chromium at desktop 1440 × 900 and at an emulated 390 × 844 viewport with device scale factor 2 in [browser run 48206000210](https://github.com/techrote/autoart/actions/runs/48206000210). Both variants used the existing native controls and browser-dispatched pointer events, with wall motion held.
+
+Six chosen grants first produced two large claims, the largest occupying 0.19143847 of the floor. Dividing that claim, granting its original room once more and dividing a distant edge room produced **22 rooms, nine accepted changes and two lasting new walls**. In both layouts the final smallest area was **0.01592558**, the largest **0.12171346**, and their ratio approximately **7.64**. Total area remained one; every cell was finite and nonempty; maximum allocation error was **0.00004696**. The held frame chain was asleep.
+
+All three full-size stages were independently inspected in both layouts. The final **rooms-curated-an-unequal-house** state is the recommended gallery plate: the large diagonal division balances the two lavender territories, and the small new room at the lower edge makes the scale difference tangible. Fine terraces and every wall remain legible in the narrow composition. The encounter produced no page exceptions, console errors or network requests, and the artwork was encountered alone in its directory.
+
+Following this review, the animation button's wording was clarified to **Let walls move / Hold walls**. The former held-state word “Release” could be mistaken for surrendering floor area. This final copy refinement changes only the initial button text and its two state labels; the model, rendering, pressed state and event handling are unchanged.
+
+**Optional visitor invitation:** Grant a room space, then divide it. Follow the walls that move elsewhere.
 
 ## Limits
 

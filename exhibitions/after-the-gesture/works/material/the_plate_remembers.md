@@ -67,9 +67,22 @@ The brief plain uncovering was retained. The worked passage becomes pale on the 
 
 ## An optional second encounter
 
-Give the ochre body to the first sheet, the ribbon to the second, and the rising dark form to the third. Let the fourth take what is left; then look back at the first.
+Rub a different passage of the plate before each of the first three lifts. Lift the fourth without rubbing; then look back at the first proof.
 
-The native-input score in `verification/material-curated.cjs` follows that invitation and records per-sheet pigment quantities. It treats pigment mass and perceived colour as different observations. It is an authored way into the finite plate, not a prescribed successful edition.
+The native-input score in `verification/material-curated.cjs` was executed in [run 48206000210](https://github.com/techrote/autoart/actions/runs/48206000210), source 360fc18333bd0b0eb103b35bd5f15ccbb80be8f0. Both Chromium encounters passed all 28 checks: desktop at 1440 × 900 with device scale factor 1, and a 390 × 844 viewport with factor 2 and touch capability enabled. The score used native pointer and keyboard inputs; the second context is a browser viewport, not a physical-phone certification. Each artwork remained the only file in its directory and its bytes stayed unchanged.
+
+The first three rubbings followed the ochre body, red ribbon and rising dark form; the fourth used the plate's default light contact. The actual desktop transfer shares were:
+
+| Proof | Ochre pigment | Red pigment | Dark pigment |
+|---|---:|---:|---:|
+| Body | 57.6% | 24.6% | 17.8% |
+| Ribbon | 22.0% | 54.5% | 23.5% |
+| Rising form | 13.1% | 29.4% | 57.5% |
+| Unrubbed remainder | 38.8% | 34.8% | 26.4% |
+
+These are shares of transferred pigment mass, not percentages of perceived colour or isolated masks. Overlapping forms still transfer together where pressure reaches them. The dense narrow encounter produced the same balances to the displayed precision. Each lift conserved its three inventories, and looking back at the first proof did not restore the source.
+
+The specialist reviewed all five stages at full desktop and dense narrow resolution. The second proof's forceful red band and the third proof's dark rising form establish distinct priorities; the fourth becomes a pale remainder rather than another equally saturated copy. The gallery recommendation is `edition-look-back-at-the-first`: the vivid first sheet, the source depleted by all four lifts, and four visibly different retained proofs coexist. This is one way into the finite plate, not a prescribed successful edition.
 
 ## Deliberate limits
 

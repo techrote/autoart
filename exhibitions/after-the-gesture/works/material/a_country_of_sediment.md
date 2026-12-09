@@ -97,9 +97,28 @@ The visible sequence was retained: water gathers, the rain ends first, and the r
 
 ## An optional second encounter
 
-Score the low bank and let one storm take it away. Move the rain uphill, then watch new ground arrive at the old weakness.
+Score the cliff's foot and rain on it once. Move the rain a little uphill; watch new ground arrive at the old scar.
 
-The native-input score in `verification/material-curated.cjs` records a particular marked coordinate before weather, after its mineral has left, and after uphill deposition reaches it again. Its witness uses the public surface profile and unchanged score inventory; it does not claim to identify individual transported grains.
+The native-input score in `verification/material-curated.cjs` was executed in [run 48206000210](https://github.com/techrote/autoart/actions/runs/48206000210), source 360fc18333bd0b0eb103b35bd5f15ccbb80be8f0. Both Chromium encounters passed all 26 checks: desktop at 1440 × 900 with device scale factor 1, and a 390 × 844 viewport with factor 2 and touch capability enabled. The replay changed material only through the actual canvas and native buttons; it did not rewrite the source or assign simulation state. These browser contexts are not physical-phone certification.
+
+The score runs along the low bank, with the first rain centred at 66% across the section. Rain then moves uphill to 55% for two further storms. At column 221, layer 36, an actual marked coordinate began occupied, became empty, and was occupied again:
+
+| Observation | Surface height at the marked column |
+|---|---:|
+| Before weather | 38.00000 cells |
+| After the low-bank storm | 34.77066 cells |
+| After the first uphill storm | 41.21311 cells |
+| After the second uphill storm | 42.93380 cells |
+
+The dense narrow encounter agreed to four decimal places. All 397 scored coordinates remained recorded. The largest observed mineral-inventory error in either encounter was approximately 2.2 × 10^-11. Crossing below layer 36 and later above 37 establishes vacancy and reoccupation of that cell in this height-field model. It does not establish the identity of individual grains; weakness belongs to the place.
+
+The specialist reviewed all four actual stages at desktop and dense narrow resolution. The later curved lower bank, separated dotted former edge and warm deposit make a restrained, legible local change. The gallery recommendation is `old-weakness-04-the-new-ground-remains`. The single image shows relocation; the recorded sequence and surface witness support the more specific claim about the old scar. These are held storm aftermaths with water still present, not images falsely labelled as completely dry.
+
+### Current-source temporal confirmation
+
+The same run repeated the actual-clock storm encounter against the exact accepted HTML, including its revised label clearance. All 21 checks passed. At the end-of-rain observation, 485 model steps and 12.215 wall seconds had elapsed: the 480-step shower had ended and water was still moving. The section reached its own rest at 50.85 model seconds, observed at 51.018 wall seconds, with approximately 0.00264 water units and 0.000095 suspended mineral units remaining. Mineral error was approximately -3.6 × 10^-11 units.
+
+The specialist reviewed the end-of-rain and dry-rest frames. The dry section keeps its altered shoulder, lower deposit and separated former contour. This repeats the earlier temporal conclusion on the exact accepted source; it does not change the model's rates or present screenshot timing as a benchmark.
 
 ## Deliberate limits
 
