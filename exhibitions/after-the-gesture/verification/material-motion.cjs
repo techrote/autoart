@@ -63,7 +63,7 @@ module.exports = [
 
       // The unhurried after-movement is part of this object. Wait for its own
       // sleep condition; do not manufacture a stopped picture with Hold.
-      await page.waitForFunction(() => !window.__artwork.inspect().running, null, { timeout: 45000 });
+      await page.waitForFunction(() => !window.__artwork.inspect().running, null, { timeout: 45000, polling: 200 });
       const settled = await inspect(page);
       check(!settled.paused && settled.finite && settled.pulls === 1 && settled.broken >= opened.broken,
         'the single pull reaches its own settled state without undoing fracture',
@@ -119,7 +119,7 @@ module.exports = [
         { middle: middle.peel, later: later.peel });
       await snapshot('plate-reveal-later');
 
-      await page.waitForFunction(() => window.__artwork.inspect().peel === 1, null, { timeout: 5000 });
+      await page.waitForFunction(() => window.__artwork.inspect().peel === 1, null, { timeout: 5000, polling: 50 });
       await page.waitForTimeout(70);
       const printed = await inspect(page);
       check(printed.proofs === 1 && !printed.paused && printed.pendingFrames === 0,
@@ -168,7 +168,7 @@ module.exports = [
       minerals(middle, check, 'middle rain');
       await snapshot('sediment-in-the-rain');
 
-      await page.waitForFunction(() => window.__artwork.inspect().storm === 0, null, { timeout: 25000 });
+      await page.waitForFunction(() => window.__artwork.inspect().storm === 0, null, { timeout: 25000, polling: 150 });
       const stoppedRain = await inspect(page);
       check(stoppedRain.storms === 1 && stoppedRain.ticks >= 480 && !stoppedRain.paused,
         'the shower ends itself after its finite weather inventory',
@@ -177,11 +177,11 @@ module.exports = [
 
       // Follow the actual remaining water and settling mineral all the way to
       // the work's own rest condition. This observation never calls Hold.
-      await page.waitForFunction(() => !window.__artwork.inspect().running, null, { timeout: 65000 });
+      await page.waitForFunction(() => !window.__artwork.inspect().running, null, { timeout: 65000, polling: 250 });
       const dry = await inspect(page);
       minerals(dry, check, 'dry after-weather section');
       check(!dry.paused && dry.waterMass < .0051 && dry.suspendedMass < .00011,
-        'water and carried mineral reach the section own rest condition',
+        'water and carried mineral reach their own rest condition',
         { wallSeconds: (Date.now() - started) / 1000, modelSeconds: dry.ticks / 40, water: dry.waterMass, suspended: dry.suspendedMass });
       check(dry.scored === scored.scored && dry.storms === 1, 'the single storm retains every earlier material score');
       check(dry.surface.some((h, i) => h < initial.surface[i] - .2) && dry.surface.some((h, i) => h > initial.surface[i] + .2),
