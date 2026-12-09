@@ -26,18 +26,20 @@ async function record(page,check,snapshot,label,start,read,valid){
  return {label,before,after};
 }
 function assessment(check,title,samples,inMotion,changed,questions){
- const active=samples.filter(s=>inMotion(s.before)||inMotion(s.after));
+ const active=samples.filter(s=>inMotion(s.before)&&inMotion(s.after));
+ const boundaries=samples.filter(s=>inMotion(s.before)!==inMotion(s.after));
  const positions=active.map(s=>changed(s.before)).filter(Boolean);
  const distinct=new Set(positions.map(x=>JSON.stringify(x))).size;
  const result={
   title,
   sampleCount:samples.length,
   activeSampleCount:active.length,
+  boundarySampleCount:boundaries.length,
   distinctRecordedPositions:distinct,
   sampling:active.length>=2&&distinct>=2?'sufficient':'inconclusive',
   visualJudgment:'Pending inspection of these actual temporal frames.',
   questions,
-  note:'An inconclusive sample means capture overhead missed phases; it is not an artwork failure. The artwork clock was neither stopped nor slowed.',
+  note:'Only captures bracketed by two moving states count as guaranteed active samples. A capture crossing arrival is recorded separately. Inconclusive timing is not an artwork failure. The artwork clock was neither stopped nor slowed.',
   frames:samples.map(s=>({
    label:s.label,fromMs:s.before.elapsedMs,toMs:s.after.elapsedMs,
    before:s.before.state,after:s.after.state
