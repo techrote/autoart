@@ -1,6 +1,6 @@
 {
   "purpose": "Visual review of the built gallery using actual Chromium viewport captures.",
-  "index_sha256": "7522354c8fac9212d91abc9665f57569dfa358c45e81aabedc6e7170803f988e",
+  "index_sha256": "cdd470f0a1de42fa9aa7bfe096b25fea5a4695276a61394e9040d14047eee9ad",
   "browser": "chromium",
   "browser_version": "151.0.7922.34",
   "limits": "Desktop and emulated narrow viewports at one device pixel per CSS pixel. These captures are visual evidence, not an additional functional test suite or physical-device test.",
@@ -53,8 +53,8 @@
       "scroll_y": 1138,
       "document_width": 1440,
       "document_height": 3122,
-      "sha256": "ba4c3dcd295ce04dbe83a242298f60049eb84be20a607c423544beff2ea3d49b",
-      "bytes": 177330
+      "sha256": "9605230bce4807a7483a28114741868c89cd72a268eb093cd5ae28fd8998ec4a",
+      "bytes": 175491
     },
     {
       "name": "narrative-desktop",
@@ -70,8 +70,8 @@
       "scroll_y": 1802,
       "document_width": 1440,
       "document_height": 3122,
-      "sha256": "1237a66ae386204a12d8aff11d9bf0f7fe3f59739af9cbcb0969805a8c31f82c",
-      "bytes": 166860
+      "sha256": "2b070ba2ad8753999fffab7f2a4dca325a04f5cbfd30e5002b4d44635a8cf973",
+      "bytes": 159761
     },
     {
       "name": "routes-desktop",
@@ -99,8 +99,8 @@
         "height": 900,
         "deviceScaleFactor": 1
       },
-      "sha256": "adda5b29140cb1d50cd46eb149312380d3a3d40d81e8d864053ecd5df05b85a6",
-      "bytes": 99802
+      "sha256": "1ff7d41ccd10c248e7497aeaa9c07a20ab79735b925e3a5ba173c6ee89f0add7",
+      "bytes": 95887
     },
     {
       "name": "opening-mobile",

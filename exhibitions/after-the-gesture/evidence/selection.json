@@ -1643,39 +1643,39 @@
     {
       "key": "unsaid",
       "work": "works/narrative/the_unsaid.html",
-      "caption": "One public reading",
+      "caption": "A reading, sealed early",
       "background": "#e9e6d9",
-      "invitation": "Make a public claim that leaves room for departure. Notice what the private letter gives up to say it.",
+      "invitation": "Read what remains before taking the next word. Seal the reading when it has said enough.",
       "image": "evidence/plates/unsaid.jpg",
       "source_sha256": "2e7ad3e77b832a4d46e6fcb17ba7f55549d9a1caccf515e15eb6ce66598ef92f",
-      "image_sha256": "dbb0a3cbfc1f6c191648b088b9e32019b1c08accfe3a2cb37d9ce6e856b078a5",
+      "image_sha256": "1cadacb492e7b25b3bab92addb41a5d0fed4c0fd72ac5d1ebc9f57947d5c7cc6",
       "provenance": {
         "artifact": {
-          "id": 16238017304,
-          "name": "after-the-gesture-360fc18333bd0b0eb103b35bd5f15ccbb80be8f0",
-          "size_in_bytes": 39265158,
-          "digest": "sha256:3ea27ba54a496e21420cfb8499543a0423813a10706fe3113db2e2c03cb21f31",
-          "created_at": "2026-12-09T01:38:08Z",
-          "updated_at": "2026-12-09T01:38:08Z",
-          "expires_at": "2026-12-23T01:38:06Z"
+          "id": 16245557248,
+          "name": "after-the-gesture-counter-readings",
+          "size_in_bytes": 529141,
+          "digest": "sha256:a1dc691c3c23bce93e7f137a538f19a84af1bb1e3db981ca8d4e3f9c1a4cd948",
+          "created_at": "2026-12-09T03:31:12Z",
+          "updated_at": "2026-12-09T03:31:12Z",
+          "expires_at": "2026-12-23T03:31:11Z"
         },
         "workflow_run": {
-          "id": 48206000210,
+          "id": 48221404167,
           "repository_id": 1385312975,
           "head_repository_id": 1385312975,
           "head_branch": "qa/interactive-exhibition-001",
-          "head_sha": "360fc18333bd0b0eb103b35bd5f15ccbb80be8f0"
+          "head_sha": "f5f7662948af0922d46ec6446963be0fda794000"
         },
-        "archive_sha256": "3ea27ba54a496e21420cfb8499543a0423813a10706fe3113db2e2c03cb21f31",
-        "archive_bytes": 39265158,
+        "archive_sha256": "a1dc691c3c23bce93e7f137a538f19a84af1bb1e3db981ca8d4e3f9c1a4cd948",
+        "archive_bytes": 529141,
         "manifest": {
-          "path": "curated/manifest.json",
-          "sha256": "133a67570f3e41c8cb00c704f4f71ab6038baf71a2401ca972b7fda0484b9d2a",
-          "bytes": 445668,
-          "commit": "360fc18333bd0b0eb103b35bd5f15ccbb80be8f0",
-          "phase": "curated second encounters",
-          "started": "2026-12-09T01:37:23.038Z",
-          "finished": "2026-12-09T01:38:06.082Z",
+          "path": "manifest.json",
+          "sha256": "b6c253d396e4967af6f6a6e6bd2f06dfb2edadf9094af56bc0f61e10b320c8ec",
+          "bytes": 59831,
+          "commit": "f5f7662948af0922d46ec6446963be0fda794000",
+          "phase": "curated counter-readings",
+          "started": "2026-12-09T03:31:08.127Z",
+          "finished": "2026-12-09T03:31:10.837Z",
           "reported_failures": 0
         },
         "case": {
@@ -1686,42 +1686,48 @@
           "viewport": {
             "name": "desktop",
             "width": 1440,
-            "height": 900,
-            "deviceScaleFactor": 1,
-            "hasTouch": false
+            "height": 900
           },
           "status": "passed",
-          "passed_checks": 18
+          "passed_checks": 11
         },
         "snapshot": {
-          "label": "unsaid-curated-02-a-place-to-leave",
-          "path": "desktop/the_unsaid/unsaid-curated-02-a-place-to-leave.jpg",
-          "artPath": "desktop/the_unsaid/unsaid-curated-02-a-place-to-leave-art.jpg",
+          "label": "unsaid-counter-we-expected-you",
+          "path": "unsaid-counter-we-expected-you.jpg",
+          "artPath": "unsaid-counter-we-expected-you-art.jpg",
           "state": {
             "title": "The Unsaid",
             "taken": [
               0,
-              1,
-              18,
-              19,
-              20,
-              21,
-              22,
-              25,
-              23
+              27,
+              10
             ],
             "publicWords": [
               "We",
-              "kept",
-              "a",
-              "place",
-              "where",
-              "someone",
-              "could",
-              "still",
-              "leave"
+              "expected",
+              "You"
             ],
-            "remaining": 19,
+            "remaining": 25,
+            "wordCount": 28,
+            "sealed": true,
+            "paused": true,
+            "flights": 0,
+            "pendingFrame": false,
+            "frames": 0
+          },
+          "stateBeforeCapture": {
+            "title": "The Unsaid",
+            "taken": [
+              0,
+              27,
+              10
+            ],
+            "publicWords": [
+              "We",
+              "expected",
+              "You"
+            ],
+            "remaining": 25,
             "wordCount": 28,
             "sealed": true,
             "paused": true,
@@ -1730,11 +1736,33 @@
             "frames": 0
           },
           "geometry": {
-            "width": 1440,
-            "height": 900,
-            "dpr": 1,
-            "scrollWidth": 1440,
-            "canvases": []
+            "selector": ".spread",
+            "box": {
+              "x": 0,
+              "y": 86,
+              "width": 1440,
+              "height": 726
+            },
+            "viewport": {
+              "name": "desktop",
+              "width": 1440,
+              "height": 900
+            },
+            "deviceScaleFactor": 1
+          },
+          "image": {
+            "type": "jpeg",
+            "quality": 92,
+            "bytes": 112328,
+            "sha256": "d88c50f18048f423c8051a2f3909998b171a1ef38105247f4439470f09592a3d",
+            "git_blob": "a6e071037a9b71b5ed7c3da6dd0e0429bc71f64a"
+          },
+          "artImage": {
+            "type": "jpeg",
+            "quality": 92,
+            "bytes": 91896,
+            "sha256": "1cadacb492e7b25b3bab92addb41a5d0fed4c0fd72ac5d1ebc9f57947d5c7cc6",
+            "git_blob": "6f3fa6e8ab7050afec4dffd4cb84298539ca0f5a"
           }
         },
         "source": {
@@ -1742,10 +1770,10 @@
           "git_blob_sha1": "3fa0d4c132f04f781acbe331b24adfb83c534836"
         },
         "image": {
-          "archive_path": "curated/desktop/the_unsaid/unsaid-curated-02-a-place-to-leave-art.jpg",
-          "bytes": 132988,
+          "archive_path": "unsaid-counter-we-expected-you-art.jpg",
+          "bytes": 91896,
           "width": 1440,
-          "height": 737,
+          "height": 726,
           "media_type": "image/jpeg",
           "bytes_unchanged": true
         }
@@ -1998,11 +2026,11 @@
   "provenance": {
     "schema_version": 1,
     "repository": "techrote/autoart",
-    "checkout_commit": "44ebc8798e3e545d6505c3be97856fcd99517cc8",
+    "checkout_commit": "49383c58b22753bb4a4c2ae3a15dd7bd18d6ff4f",
     "plan": {
       "path": "evidence/selection_plan.json",
-      "sha256": "29442520f0492a4e37276a9d4adb30dc65cb988f3d41591f827625ff0bfb75ed",
-      "bytes": 5171
+      "sha256": "f7a81e98e0437200291bfda34931f1966cf7186e80392e8937bb2e24d01e5984",
+      "bytes": 5150
     },
     "collector_sha256": "34f7cec5755f488704a2a02b167d89b0076fe6832828c8dea24b65b54d9d15d9",
     "method": "Exact artwork JPEG bytes selected from hash-verified native browser artifacts."
