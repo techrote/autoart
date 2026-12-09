@@ -279,6 +279,17 @@ async function reviewCatalogue(browser, root) {
         manifest.images[manifest.images.length - 1].disclosure =
           await score.locator('summary').getAttribute('aria-label');
       }
+      const route=page.locator('details.route').first();
+      await route.locator('summary').click();
+      await page.locator('#routes').evaluate(section=>section.scrollIntoView({block:'start'}));
+      await capture('routes-' + variant.name, 'The first cross-direction route opened with a browser click');
+      if (variant.name === 'desktop') {
+        await page.setViewportSize({width:680,height:900});
+        await page.locator('[data-art="sediment"]').evaluate(plate=>plate.closest('article').scrollIntoView({block:'start'}));
+        await decodeGalleryImages(page);
+        const image=await jpeg(page,path.join(destination,'material-intermediate.jpg'));
+        manifest.images.push({name:'material-intermediate',file:'material-intermediate.jpg',encounter:'Material card in the intermediate two-column gallery layout',viewport:{width:680,height:900,deviceScaleFactor:1},...image});
+      }
       if (pageErrors.length) throw new Error('Gallery capture page error: ' + pageErrors.join('\n'));
     } finally {
       await context.close();

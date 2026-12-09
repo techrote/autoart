@@ -69,14 +69,14 @@
   ],
   "catalogues": {
     "index.html": {
-      "bytes": 20329,
-      "sha256": "57d09af5052724d20fa8030fdf7188a31dcf23c2468cd3f36503828ff65157bd",
-      "git_blob": "ab980966f95be0de98699535b577ef88cf295f61"
+      "bytes": 1722790,
+      "sha256": "95ab97f1f803c0ed30b9615c2a9c60d9b86a4282aeabde2bdf53aefa4e0260a7",
+      "git_blob": "2b8cfe184040c286a320a65c48f8ff4b64e70b8b"
     },
     "exhibition.html": {
-      "bytes": 243481,
-      "sha256": "23424732704a9d415510ed280c249dbcd36cfae72e446961f58c246b3a13fc4c",
-      "git_blob": "898235c9005f04551f73c040dbe15298ffe307cd"
+      "bytes": 1966693,
+      "sha256": "98badea9efdefb2a0332f4200ff7e58bcd6a1332ee7c5249533f997a1a9ffde2",
+      "git_blob": "13f7cc86e5689c827a4955d299fa94d70c32cfa1"
     }
   },
   "rebuild": "python3 tools/build_exhibition.py"

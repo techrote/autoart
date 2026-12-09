@@ -4,7 +4,7 @@
 
 Nine independent browser artworks in three conversations: living structures, material consequences, and language and passage. Each begins with a legible situation. Your gesture alters what another gesture can do.
 
-A room gains space at its neighbours’ expense. A printing plate gives away pigment it cannot give twice. A word enters a public claim and leaves a private sentence incomplete. The exhibition asks you to stay long enough to meet the consequences.
+A room gains space at the rest of the house’s expense. A printing plate gives away pigment it cannot give twice. A word enters a public claim and leaves a private sentence incomplete. The exhibition asks you to stay long enough to meet the consequences.
 
 ![Nine observed states from the finished artworks](evidence/exhibition-overview.jpg)
 
@@ -34,7 +34,7 @@ Each artwork also runs independently when copied out of the exhibition into an o
 
 | Work | Action and consequence |
 |---|---|
-| [The Plate Remembers](works/material/the_plate_remembers.html) | Rub a finite three-pigment plate and lift a proof. Transfer removes pigment from the source. Four impressions form an edition whose later sheets cannot repeat the first. |
+| [The Plate Remembers](works/material/the_plate_remembers.html) | Rub a finite three-pigment plate and lift a proof. Transfer removes pigment from the source. Four impressions form an edition whose later sheets encounter a progressively depleted source. |
 | [A Country of Sediment](works/material/a_country_of_sediment.html) | Score a layered bank and bring a finite spell of rain. Water transports and settles material. The old contour and scar give the altered ground a remembered place. |
 | [The Mending Line](works/material/the_mending_line.html) | Load, tear and mend a suspended sheet. Copper repairs retain displaced rest lengths and cannot break again in this model; the next load encounters a different structure. |
 
@@ -48,7 +48,7 @@ Each artwork also runs independently when copied out of the exhibition into an o
 
 ## Enter again
 
-The catalogue offers one optional **Another way in** for each work. These invitations explore a consequence; they are not instructions for reproducing a screenshot.
+The catalogue offers one optional **Another way in** for each work, plus three short **Routes** that connect the directions. These invitations explore a consequence; they are not instructions for reproducing a screenshot.
 
 [ENCOUNTERS.md](ENCOUNTERS.md) collects those invitations, the actual keyboard controls, and three routes that connect works across the exhibition. You can compare the common floor in Borrowed Rooms with the common registration in Parallax Commons, the finite plate with the private letter, or a pruned canopy with an itinerary that cannot retrace its doors.
 
