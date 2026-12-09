@@ -50,7 +50,9 @@ A seventeen-edit mixed raise/cut witness retained finite heights, the stated hei
 
 A separate causal witness cut from normalized (0.20, 0.93) to (0.35, 0.75). It changed the west/south/east catchments from **3292 / 4495 / 2773** to **5542 / 2245 / 2773**: 2,250 upstream cells changed receiving outfall. This distinguishes a real nonlocal routing change from an aesthetic line overlay. Other tested strokes changed hundreds of local reaches while retaining broadly similar catchment shares; not every ridge crosses a watershed divide.
 
-At this note checkpoint, direct browser rendering, screenshot critique, actual pointer and keyboard dispatch, PNG decoding and display performance remain to be qualified. The model witnesses do not establish those paths. This section will be updated after the actual exhibition browser review.
+The first actual screenshot review revealed a mobile intrinsic-canvas sizing defect. The canvas now fills its stage explicitly and observes stage size changes. The corrected HTML, blob `360eb2ecb6ca379dbf363ca6cf6e7618a0931696`, passed all four Chromium/Firefox × desktop/mobile encounters in [browser run 48192529629](https://github.com/techrote/autoart/actions/runs/48192529629). Actual pointer and keyboard terrain changes, native focused-button activation, modified-key rejection, reduced-motion changes, pixel-identical held state, responsive plate extent, exact resize/reset state and valid PNG exports were exercised. All four cases reported no page exceptions, console errors, network requests or horizontal overflow at 280 pixels.
+
+Full-size opening and catchment-capture images were critically reviewed. The changed receiving outfall and bar clearly communicate nonlocal consequence; the long parallel tributaries and near-black relief troughs remain compositional weaknesses. A separate study changes routing and terrain articulation for an actual browser comparison before any adoption. The corrected mobile map fills its intended plate, while that formal comparison remains pending.
 
 ## Limits
 

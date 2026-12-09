@@ -22,13 +22,13 @@ The initial plant is already substantial; it does not ask the viewer to grow a s
 
 ## Mechanism
 
-A bounded space-colonization rule grows a tree toward a fixed field of opportunities and a smaller field around the movable aperture. Nearby opportunities influence a branch direction, and sufficiently close ones are consumed. Existing branch coordinates remain fixed. A few leaders can seek a distant aperture after a severe cut.
+A bounded space-colonization rule grows a tree toward a fixed field of opportunities and a smaller field around the movable aperture. Nearby opportunities influence a branch direction, and sufficiently close ones are consumed. Moving the aperture replaces its local field with 180 fresh opportunities; it does not replenish the consumed fixed field. Pruning replenishes neither field. Existing branch coordinates remain fixed. A few leaders can seek a distant aperture after a severe cut.
 
-The authored opening contains 1,840 connected segments and 224 terminal leaf fans. The tree can hold at most 2,400 segments. Growth runs in discrete steps; it becomes computationally still when the current growth settles, while held or when the document is hidden.
+The authored opening contains 1,840 connected nodes and 224 terminal leaf fans. The tree can hold at most 2,400 nodes. Growth runs in discrete steps; it becomes computationally still when the current growth settles, while held or when the document is hidden.
 
 Pruning uses the actual branch geometry. A cut flags intersected segments and removes their complete descendant subtrees. Surviving parents are remapped, child counts are recomputed and the connected tree remains ordered from root to tips. The first four basal links are retained so the work still has a living root.
 
-Removed branch traces are accumulated in one fixed 1200 × 1200 transparent canvas, rather than retained as an ever-growing vector history. The growth arrays and attraction fields are bounded. No persistence, account, network access, font or sibling file is required.
+Removed branch traces are accumulated in one fixed 1200 × 1200 transparent canvas, rather than retained as an ever-growing vector history. The growth arrays and attraction fields are bounded. An unfinished pointer gesture holds at most 256 points. No persistence, account, network access, font or sibling file is required.
 
 The rule is a mathematical fiction, not a biological simulation. “Opportunity,” “light” and “spent” name relationships inside this authored system.
 
@@ -48,11 +48,15 @@ Only unmodified primary pointer actions are accepted. Pointer cancellation, blur
 
 The exact inline JavaScript compiled in the code-mode V8 runtime. The pure branching model extracted from the same HTML executed there.
 
-One causal witness moved the aperture from (0.73, 0.25) to (0.85, 0.70), then advanced thirty steps. The canopy grew from 1,840 to 2,048 connected segments. A lower-limb stroke from (0.31, 0.73) to (0.44, 0.65) removed 2,010 descendants, leaving 38 segments and retaining the already consumed opportunity state. One hundred further steps grew 197 connected segments along a different geometry. Reset restored the exact initial geometry hash, counts, light and opportunity state.
+One causal witness moved the aperture from (0.73, 0.25) to (0.85, 0.70), then advanced thirty steps. The canopy grew from 1,840 to 2,048 connected nodes. A lower-limb stroke from (0.31, 0.73) to (0.44, 0.65) removed 2,010 descendants, leaving 38 nodes and retaining the already consumed opportunity state. One hundred further steps left 197 connected nodes along a different geometry. Reset restored the exact initial geometry hash, counts, light and opportunity state.
 
-All recorded states remained finite and connected, with every non-root parent preceding its child. The 2,400-segment bound is enforced before every addition.
+All recorded states remained finite and connected, with every non-root parent preceding its child. The 2,400-node bound is enforced before every addition.
 
-At this note checkpoint, direct browser rendering, screenshot critique, actual pointer and keyboard dispatch, ghost-layer appearance, PNG decoding and display performance remain to be qualified. The numerical/model witness does not establish those paths. This section will be updated only after the actual exhibition browser review.
+Actual Chromium and Firefox mobile replays of the first checkpoint exercised aperture placement, connected pruning, different regrowth, exact reset, native Space/Enter on buttons, keyboard hand movement, modified-key rejection, reduced-motion changes, resize state preservation, the 2,400-node capacity, stable held pixels and PNG downloads. Chromium also dispatched an actual touchscreen tap. Both mobile functional runs completed without page exceptions, console errors or network requests. Desktop acted screenshots showed the new lower-right branch and the faint complete ghost after severe loss.
+
+That same survey exposed a canvas sizing defect: the mobile image occupied a short strip at the top of its taller plate, and the desktop canvas could intercept controls. The canvas now fills its stage explicitly and observes stage size changes. The revised HTML, blob `7627350bef7674a3036e575c5ef14c7b3982efce`, then passed all four Chromium/Firefox × desktop/mobile encounters in [browser run 48192529629](https://github.com/techrote/autoart/actions/runs/48192529629), including the responsive plate bounds, exact resize/reset behavior and actual PNG exports. All four cases reported no page exceptions, console errors or network requests. The corrected mobile opening and a 280-pixel capacity state were independently inspected: the full tree, fine foliage, aperture and wrapping controls remained legible.
+
+A gentler source-model encounter removes a peripheral left limb with a stroke from (0.29, 0.45) to (0.42, 0.48): 448 of 1,840 nodes are removed, leaving most of the crown intact. Placing light at (0.14, 0.72) and allowing forty-eight steps adds 195 segments along a different lower branch. Small endpoint perturbations retained a substantial surviving crown and connected growth. The revised actual-browser plan records this encounter alongside the severe loss; that new encounter remains to be reviewed in the browser.
 
 ## Limits
 
