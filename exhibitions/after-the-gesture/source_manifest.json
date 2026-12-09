@@ -1,0 +1,83 @@
+{
+  "exhibition": "INTERACTIVE-EXHIBITION-RENAISSANCE-001",
+  "title": "After the Gesture",
+  "anthology_base": "79f8ce21884125179d5106976edf2714322e5920",
+  "artworks": [
+    {
+      "file": "works/living/borrowed_rooms.html",
+      "title": "Borrowed Rooms — After the Gesture",
+      "bytes": 20774,
+      "sha256": "cd6b55d8aa44bc9e40e321e323ef7ec2bfbea22ff9cfeba659a08be60b850c6d",
+      "git_blob": "06862a18189c119120ea6a32984a75a16af2281a"
+    },
+    {
+      "file": "works/living/the_dividing_ridge.html",
+      "title": "The Dividing Ridge — After the Gesture",
+      "bytes": 20171,
+      "sha256": "1da8af95725e6580c3b25f97fa7024357775ae2cb471ee3ec72433d0bfe95684",
+      "git_blob": "360eb2ecb6ca379dbf363ca6cf6e7618a0931696"
+    },
+    {
+      "file": "works/living/the_unfinished_canopy.html",
+      "title": "The Unfinished Canopy — After the Gesture",
+      "bytes": 21792,
+      "sha256": "e696c6ad9f0a281e740bb0b0583ed43f28df357519228cfd64c65b6a0cc33573",
+      "git_blob": "7627350bef7674a3036e575c5ef14c7b3982efce"
+    },
+    {
+      "file": "works/material/the_plate_remembers.html",
+      "title": "The Plate Remembers — After the Gesture",
+      "bytes": 21234,
+      "sha256": "dce54c4bf6a6d3cb0c3aef1bd2bc0201a2c4decf2f518c6bcaf31b07410ad25d",
+      "git_blob": "e21b880a9629dee2ae70b5c2d40de86118da4141"
+    },
+    {
+      "file": "works/material/a_country_of_sediment.html",
+      "title": "A Country of Sediment — After the Gesture",
+      "bytes": 21206,
+      "sha256": "bd97e6ebf64db5ad8d1af266e6292a2ea782938793c3835ddc38aa2c9bdd21e0",
+      "git_blob": "23795021e1449058b4365b534df7080fb567a593"
+    },
+    {
+      "file": "works/material/the_mending_line.html",
+      "title": "The Mending Line — After the Gesture",
+      "bytes": 23921,
+      "sha256": "c38142bf01589f847c50b5b63efdca31b586631ef1b27bc33cfc509fa3285bb7",
+      "git_blob": "08ea71c3fd02ab9d69c49f5985541d375db4da12"
+    },
+    {
+      "file": "works/narrative/the_unsaid.html",
+      "title": "The Unsaid — After the Gesture",
+      "bytes": 16526,
+      "sha256": "2e7ad3e77b832a4d46e6fcb17ba7f55549d9a1caccf515e15eb6ce66598ef92f",
+      "git_blob": "3fa0d4c132f04f781acbe331b24adfb83c534836"
+    },
+    {
+      "file": "works/narrative/parallax_commons.html",
+      "title": "Parallax Commons — After the Gesture",
+      "bytes": 15958,
+      "sha256": "de41f7d363dc5e05c6b3e7f05027b4fbb8ef6fa839dbdf68bc66296296bc6bc7",
+      "git_blob": "f437f5e5726728b6187d6c3b73e67dab37aaf476"
+    },
+    {
+      "file": "works/narrative/rooms_for_leaving.html",
+      "title": "Rooms for Leaving — After the Gesture",
+      "bytes": 25568,
+      "sha256": "2282d322b38516bcf5465fe7deebd94a29ee80a75cc31507ac077ee2dd728fa1",
+      "git_blob": "97f279214c0be289fa46ca77f529266ae966b485"
+    }
+  ],
+  "catalogues": {
+    "index.html": {
+      "bytes": 21416,
+      "sha256": "21e4d6893c1ffb9e9ba4f1fd6e957592c2b4473e42bec63af2de90a7873fe8b5",
+      "git_blob": "c31b74a3163146484fe936add57b9b5a3d5034ff"
+    },
+    "exhibition.html": {
+      "bytes": 237038,
+      "sha256": "dea7d054e521759115f072a69aa0a9641aadb213026fbc5d5517a0e017a1dec3",
+      "git_blob": "f0fe9d9c2b718408ad607f94e1459348cf965b72"
+    }
+  },
+  "rebuild": "python3 tools/build_exhibition.py"
+}

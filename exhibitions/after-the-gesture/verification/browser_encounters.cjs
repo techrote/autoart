@@ -7,15 +7,19 @@ const root=path.resolve('exhibitions/after-the-gesture'),out=path.resolve(proces
 fs.mkdirSync(out,{recursive:true});
 const base='79f8ce21884125179d5106976edf2714322e5920';
 const files=fs.readdirSync(path.join(root,'works'),{recursive:true}).filter(p=>p.endsWith('.html')).map(p=>'works/'+p).sort();
+const catalogues=['index.html',...(fs.existsSync(path.join(root,'exhibition.html'))?['exhibition.html']:[])];
+const studyRoot=path.join(root,'verification/studies');
+const studies=fs.existsSync(studyRoot)?fs.readdirSync(studyRoot).filter(p=>p.endsWith('.html')).map(p=>'verification/studies/'+p).sort():[];
+const encounters=[...catalogues,...files,...studies];
 const sources={};
-for(const file of ['index.html',...files]){const bytes=fs.readFileSync(path.join(root,file));sources[file]={bytes:bytes.length,sha256:crypto.createHash('sha256').update(bytes).digest('hex'),gitBlob:crypto.createHash('sha1').update(Buffer.from('blob '+bytes.length+'\0')).update(bytes).digest('hex')};}
+for(const file of encounters){const bytes=fs.readFileSync(path.join(root,file));sources[file]={bytes:bytes.length,sha256:crypto.createHash('sha256').update(bytes).digest('hex'),gitBlob:crypto.createHash('sha1').update(Buffer.from('blob '+bytes.length+'\0')).update(bytes).digest('hex')};}
 const historical=execFileSync('git',['ls-tree','-r',base],{encoding:'utf8'}).trim().split('\n').map(line=>{const [metadata,file]=line.split('\t');return {file,blob:metadata.split(' ')[2]};});
 for(const item of historical){assert.equal(execFileSync('git',['hash-object',item.file],{encoding:'utf8'}).trim(),item.blob,'Historical file changed: '+item.file);}
 assert.equal(files.length,9,'The exhibition must contain nine independent artwork HTML files');
-const manifest={commit:process.env.GITHUB_SHA||execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),base,started:new Date().toISOString(),sources,historicalFilesChecked:historical.length,phase:'direct-file browser encounters',reviewImages:{format:'jpeg',quality:90,scale:1},results:[]};
+const manifest={commit:process.env.GITHUB_SHA||execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),base,started:new Date().toISOString(),sources,historicalFilesChecked:historical.length,retainedWorks:files,comparativeStudies:studies,phase:'direct-file browser encounters',reviewImages:{format:'jpeg',quality:90,scale:1},results:[]};
 fs.writeFileSync(path.join(out,'manifest.json'),JSON.stringify(manifest,null,2)+'\n');
 const plans=new Map();
-for(const name of ['living','material','narrative']){const p=path.join(root,'verification',name+'.cjs');if(fs.existsSync(p))for(const plan of require(p))plans.set(plan.file,plan);}
+for(const name of ['living','material','narrative','catalogue','ridge-study']){const p=path.join(root,'verification',name+'.cjs');if(fs.existsSync(p))for(const plan of require(p))plans.set(plan.file,plan);}
 const save=()=>fs.writeFileSync(path.join(out,'manifest.json'),JSON.stringify(manifest,null,2)+'\n');
 const clean=s=>String(s).replace(/[^a-z0-9_-]+/gi,'-').slice(0,95);
 (async()=>{
@@ -25,7 +29,7 @@ const clean=s=>String(s).replace(/[^a-z0-9_-]+/gi,'-').slice(0,95);
   try{
    browser=await launch.launch({headless:true});
    for(const viewport of [{name:'desktop',width:1440,height:900},{name:'mobile',width:390,height:844}]){
-    for(const file of ['index.html',...files]){
+    for(const file of encounters){
      const stem=clean(path.basename(file,'.html')),dir=path.join(out,engine,viewport.name,stem);
      fs.mkdirSync(dir,{recursive:true});
      const row={engine,version:browser.version(),viewport,file,sha256:sources[file].sha256,checks:[],snapshots:[],errors:[],remoteRequests:[],consoleErrors:[],status:'running'};
@@ -72,7 +76,7 @@ const clean=s=>String(s).replace(/[^a-z0-9_-]+/gi,'-').slice(0,95);
       const plan=plans.get(file);
       if(plan){row.functionalReplay=true;await plan.exercise({page,check,snapshot,download,viewport,engine});}
       else{row.functionalReplay=false;}
-      if(file!=='index.html'){
+      if(!catalogues.includes(file)){
        await page.setViewportSize({width:280,height:640});await page.waitForTimeout(80);
        const small=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth}));
        check(small.scroll<=small.width+1,'No horizontal overflow at 280 pixels',small);
