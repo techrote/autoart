@@ -58,6 +58,8 @@ The parent curator's [actual direct-file browser replay, run 48189962127](https:
 
 The specialist inspected actual desktop and mobile opening images. The curator also inspected the acted six-band sheet and retained its unresolved graphic tension: the kept selections remain visible without autonomous motion. The authored HTML did not require an optical or input correction after these encounters.
 
+The [revised direct-file replay, run 48192529629](https://github.com/techrote/autoart/actions/runs/48192529629), at qualification commit `bfaddef477111e5abf3830c02bde363b98e3d561`, repeated the complete encounter after the shared resize witness was made explicit. All four engine/layout cases passed again, with **29 checks per encounter** and no page exceptions, console errors or HTTP/HTTPS requests. The qualified HTML remains the unchanged blob `f437f5e5726728b6187d6c3b73e67dab37aaf476`.
+
 These are real headless Chromium/Firefox results on the qualification runner. They are not a claim of physical Windows, Safari or screen-reader testing. The independent exhibition review records the curator's judgment separately from these verification facts.
 
 This note documents the work and its limits. The separate exhibition review does not replace or rename an historical AUTOART critique.
