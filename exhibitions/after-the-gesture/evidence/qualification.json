@@ -13464,7 +13464,7 @@
     "catalogue": [
       {
         "file": "exhibition.html",
-        "sha256": "98badea9efdefb2a0332f4200ff7e58bcd6a1332ee7c5249533f997a1a9ffde2",
+        "sha256": "d2e55c3de52886e62ddd5f973b274a4ab51433ea8ba46f188793694ac739efd8",
         "engine": "chromium",
         "version": "151.0.7922.34",
         "viewport": {
@@ -13933,6 +13933,58 @@
             "pass": true
           },
           {
+            "label": "Three optional routes connect the artistic directions",
+            "pass": true
+          },
+          {
+            "label": "A cross-direction route opens from the keyboard",
+            "pass": true
+          },
+          {
+            "label": "Each route pairs two complete works",
+            "pass": true
+          },
+          {
+            "label": "A route uses the same qualified local work URL",
+            "pass": true
+          },
+          {
+            "label": "A route uses the same qualified local work URL",
+            "pass": true
+          },
+          {
+            "label": "A cross-direction route opens from the keyboard",
+            "pass": true
+          },
+          {
+            "label": "Each route pairs two complete works",
+            "pass": true
+          },
+          {
+            "label": "A route uses the same qualified local work URL",
+            "pass": true
+          },
+          {
+            "label": "A route uses the same qualified local work URL",
+            "pass": true
+          },
+          {
+            "label": "A cross-direction route opens from the keyboard",
+            "pass": true
+          },
+          {
+            "label": "Each route pairs two complete works",
+            "pass": true
+          },
+          {
+            "label": "A route uses the same qualified local work URL",
+            "pass": true
+          },
+          {
+            "label": "A route uses the same qualified local work URL",
+            "pass": true
+          },
+          {
             "label": "Catalogue-opened artworks make no remote requests",
             "pass": true
           },
@@ -13993,6 +14045,14 @@
             "pass": true
           },
           {
+            "label": "The intermediate two-column card layout stays within the page",
+            "pass": true
+          },
+          {
+            "label": "Intermediate titles remain within their own cards",
+            "pass": true
+          },
+          {
             "label": "The complete catalogue fits a 280-pixel viewport",
             "pass": true
           },
@@ -14016,6 +14076,11 @@
             "artPath": null
           },
           {
+            "label": "catalogue-intermediate-680",
+            "path": "chromium/desktop/exhibition/catalogue-intermediate-680.jpg",
+            "artPath": null
+          },
+          {
             "label": "catalogue-narrow",
             "path": "chromium/desktop/exhibition/catalogue-narrow.jpg",
             "artPath": null
@@ -14029,16 +14094,16 @@
         "evidence": {
           "kind": "functional",
           "member": "manifest.json",
-          "raw_sha256": "e4a4f6eb5ce952e48474ad6f36282d6ceb0226222f0e5b4ab4efd75da96e64a5",
-          "workflow_commit": "d0ba5cf6b649396e8d6f73b5ae63bf3257be844c",
-          "checkout_commit": "204e4c26a6e265a0902a8cbdbb490d435911e6f7",
+          "raw_sha256": "235f5c9429b17eb0a29907cd5c3abb2e13aba441739ff12acbe5cb3fe057935c",
+          "workflow_commit": "99b76e73bb713a15cc38a54205d6c7e97d9e4a3a",
+          "checkout_commit": "ab06bd13e53a6cb139bd1c092a84ea27c176c254",
           "note": "Generated catalogue checked before its build commit; actual source hashes identify the tested bytes.",
           "preserved": "evidence/manifests/generated-catalogue.json.gz"
         }
       },
       {
         "file": "exhibition.html",
-        "sha256": "98badea9efdefb2a0332f4200ff7e58bcd6a1332ee7c5249533f997a1a9ffde2",
+        "sha256": "d2e55c3de52886e62ddd5f973b274a4ab51433ea8ba46f188793694ac739efd8",
         "engine": "chromium",
         "version": "151.0.7922.34",
         "viewport": {
@@ -14504,6 +14569,58 @@
           },
           {
             "label": "Individual download is byte-identical to the independent artwork",
+            "pass": true
+          },
+          {
+            "label": "Three optional routes connect the artistic directions",
+            "pass": true
+          },
+          {
+            "label": "A cross-direction route opens from the keyboard",
+            "pass": true
+          },
+          {
+            "label": "Each route pairs two complete works",
+            "pass": true
+          },
+          {
+            "label": "A route uses the same qualified local work URL",
+            "pass": true
+          },
+          {
+            "label": "A route uses the same qualified local work URL",
+            "pass": true
+          },
+          {
+            "label": "A cross-direction route opens from the keyboard",
+            "pass": true
+          },
+          {
+            "label": "Each route pairs two complete works",
+            "pass": true
+          },
+          {
+            "label": "A route uses the same qualified local work URL",
+            "pass": true
+          },
+          {
+            "label": "A route uses the same qualified local work URL",
+            "pass": true
+          },
+          {
+            "label": "A cross-direction route opens from the keyboard",
+            "pass": true
+          },
+          {
+            "label": "Each route pairs two complete works",
+            "pass": true
+          },
+          {
+            "label": "A route uses the same qualified local work URL",
+            "pass": true
+          },
+          {
+            "label": "A route uses the same qualified local work URL",
             "pass": true
           },
           {
@@ -14603,16 +14720,16 @@
         "evidence": {
           "kind": "functional",
           "member": "manifest.json",
-          "raw_sha256": "e4a4f6eb5ce952e48474ad6f36282d6ceb0226222f0e5b4ab4efd75da96e64a5",
-          "workflow_commit": "d0ba5cf6b649396e8d6f73b5ae63bf3257be844c",
-          "checkout_commit": "204e4c26a6e265a0902a8cbdbb490d435911e6f7",
+          "raw_sha256": "235f5c9429b17eb0a29907cd5c3abb2e13aba441739ff12acbe5cb3fe057935c",
+          "workflow_commit": "99b76e73bb713a15cc38a54205d6c7e97d9e4a3a",
+          "checkout_commit": "ab06bd13e53a6cb139bd1c092a84ea27c176c254",
           "note": "Generated catalogue checked before its build commit; actual source hashes identify the tested bytes.",
           "preserved": "evidence/manifests/generated-catalogue.json.gz"
         }
       },
       {
         "file": "exhibition.html",
-        "sha256": "98badea9efdefb2a0332f4200ff7e58bcd6a1332ee7c5249533f997a1a9ffde2",
+        "sha256": "d2e55c3de52886e62ddd5f973b274a4ab51433ea8ba46f188793694ac739efd8",
         "engine": "firefox",
         "version": "153.0",
         "viewport": {
@@ -15081,6 +15198,58 @@
             "pass": true
           },
           {
+            "label": "Three optional routes connect the artistic directions",
+            "pass": true
+          },
+          {
+            "label": "A cross-direction route opens from the keyboard",
+            "pass": true
+          },
+          {
+            "label": "Each route pairs two complete works",
+            "pass": true
+          },
+          {
+            "label": "A route uses the same qualified local work URL",
+            "pass": true
+          },
+          {
+            "label": "A route uses the same qualified local work URL",
+            "pass": true
+          },
+          {
+            "label": "A cross-direction route opens from the keyboard",
+            "pass": true
+          },
+          {
+            "label": "Each route pairs two complete works",
+            "pass": true
+          },
+          {
+            "label": "A route uses the same qualified local work URL",
+            "pass": true
+          },
+          {
+            "label": "A route uses the same qualified local work URL",
+            "pass": true
+          },
+          {
+            "label": "A cross-direction route opens from the keyboard",
+            "pass": true
+          },
+          {
+            "label": "Each route pairs two complete works",
+            "pass": true
+          },
+          {
+            "label": "A route uses the same qualified local work URL",
+            "pass": true
+          },
+          {
+            "label": "A route uses the same qualified local work URL",
+            "pass": true
+          },
+          {
             "label": "Catalogue-opened artworks make no remote requests",
             "pass": true
           },
@@ -15141,6 +15310,14 @@
             "pass": true
           },
           {
+            "label": "The intermediate two-column card layout stays within the page",
+            "pass": true
+          },
+          {
+            "label": "Intermediate titles remain within their own cards",
+            "pass": true
+          },
+          {
             "label": "The complete catalogue fits a 280-pixel viewport",
             "pass": true
           },
@@ -15164,6 +15341,11 @@
             "artPath": null
           },
           {
+            "label": "catalogue-intermediate-680",
+            "path": "firefox/desktop/exhibition/catalogue-intermediate-680.jpg",
+            "artPath": null
+          },
+          {
             "label": "catalogue-narrow",
             "path": "firefox/desktop/exhibition/catalogue-narrow.jpg",
             "artPath": null
@@ -15177,16 +15359,16 @@
         "evidence": {
           "kind": "functional",
           "member": "manifest.json",
-          "raw_sha256": "e4a4f6eb5ce952e48474ad6f36282d6ceb0226222f0e5b4ab4efd75da96e64a5",
-          "workflow_commit": "d0ba5cf6b649396e8d6f73b5ae63bf3257be844c",
-          "checkout_commit": "204e4c26a6e265a0902a8cbdbb490d435911e6f7",
+          "raw_sha256": "235f5c9429b17eb0a29907cd5c3abb2e13aba441739ff12acbe5cb3fe057935c",
+          "workflow_commit": "99b76e73bb713a15cc38a54205d6c7e97d9e4a3a",
+          "checkout_commit": "ab06bd13e53a6cb139bd1c092a84ea27c176c254",
           "note": "Generated catalogue checked before its build commit; actual source hashes identify the tested bytes.",
           "preserved": "evidence/manifests/generated-catalogue.json.gz"
         }
       },
       {
         "file": "exhibition.html",
-        "sha256": "98badea9efdefb2a0332f4200ff7e58bcd6a1332ee7c5249533f997a1a9ffde2",
+        "sha256": "d2e55c3de52886e62ddd5f973b274a4ab51433ea8ba46f188793694ac739efd8",
         "engine": "firefox",
         "version": "153.0",
         "viewport": {
@@ -15652,6 +15834,58 @@
           },
           {
             "label": "Individual download is byte-identical to the independent artwork",
+            "pass": true
+          },
+          {
+            "label": "Three optional routes connect the artistic directions",
+            "pass": true
+          },
+          {
+            "label": "A cross-direction route opens from the keyboard",
+            "pass": true
+          },
+          {
+            "label": "Each route pairs two complete works",
+            "pass": true
+          },
+          {
+            "label": "A route uses the same qualified local work URL",
+            "pass": true
+          },
+          {
+            "label": "A route uses the same qualified local work URL",
+            "pass": true
+          },
+          {
+            "label": "A cross-direction route opens from the keyboard",
+            "pass": true
+          },
+          {
+            "label": "Each route pairs two complete works",
+            "pass": true
+          },
+          {
+            "label": "A route uses the same qualified local work URL",
+            "pass": true
+          },
+          {
+            "label": "A route uses the same qualified local work URL",
+            "pass": true
+          },
+          {
+            "label": "A cross-direction route opens from the keyboard",
+            "pass": true
+          },
+          {
+            "label": "Each route pairs two complete works",
+            "pass": true
+          },
+          {
+            "label": "A route uses the same qualified local work URL",
+            "pass": true
+          },
+          {
+            "label": "A route uses the same qualified local work URL",
             "pass": true
           },
           {
@@ -15751,16 +15985,16 @@
         "evidence": {
           "kind": "functional",
           "member": "manifest.json",
-          "raw_sha256": "e4a4f6eb5ce952e48474ad6f36282d6ceb0226222f0e5b4ab4efd75da96e64a5",
-          "workflow_commit": "d0ba5cf6b649396e8d6f73b5ae63bf3257be844c",
-          "checkout_commit": "204e4c26a6e265a0902a8cbdbb490d435911e6f7",
+          "raw_sha256": "235f5c9429b17eb0a29907cd5c3abb2e13aba441739ff12acbe5cb3fe057935c",
+          "workflow_commit": "99b76e73bb713a15cc38a54205d6c7e97d9e4a3a",
+          "checkout_commit": "ab06bd13e53a6cb139bd1c092a84ea27c176c254",
           "note": "Generated catalogue checked before its build commit; actual source hashes identify the tested bytes.",
           "preserved": "evidence/manifests/generated-catalogue.json.gz"
         }
       },
       {
         "file": "index.html",
-        "sha256": "95ab97f1f803c0ed30b9615c2a9c60d9b86a4282aeabde2bdf53aefa4e0260a7",
+        "sha256": "fb95fd5e2b59bdb1451d010d3b42aaf0c2f7da555c12bc6fb8361448322e3c86",
         "engine": "chromium",
         "version": "151.0.7922.34",
         "viewport": {
@@ -16037,11 +16271,71 @@
             "pass": true
           },
           {
+            "label": "Three optional routes connect the artistic directions",
+            "pass": true
+          },
+          {
+            "label": "A cross-direction route opens from the keyboard",
+            "pass": true
+          },
+          {
+            "label": "Each route pairs two complete works",
+            "pass": true
+          },
+          {
+            "label": "A route uses the same qualified local work URL",
+            "pass": true
+          },
+          {
+            "label": "A route uses the same qualified local work URL",
+            "pass": true
+          },
+          {
+            "label": "A cross-direction route opens from the keyboard",
+            "pass": true
+          },
+          {
+            "label": "Each route pairs two complete works",
+            "pass": true
+          },
+          {
+            "label": "A route uses the same qualified local work URL",
+            "pass": true
+          },
+          {
+            "label": "A route uses the same qualified local work URL",
+            "pass": true
+          },
+          {
+            "label": "A cross-direction route opens from the keyboard",
+            "pass": true
+          },
+          {
+            "label": "Each route pairs two complete works",
+            "pass": true
+          },
+          {
+            "label": "A route uses the same qualified local work URL",
+            "pass": true
+          },
+          {
+            "label": "A route uses the same qualified local work URL",
+            "pass": true
+          },
+          {
             "label": "Catalogue-opened artworks make no remote requests",
             "pass": true
           },
           {
             "label": "Catalogue-opened artworks report no page exceptions",
+            "pass": true
+          },
+          {
+            "label": "The intermediate two-column card layout stays within the page",
+            "pass": true
+          },
+          {
+            "label": "Intermediate titles remain within their own cards",
             "pass": true
           },
           {
@@ -16068,6 +16362,11 @@
             "artPath": null
           },
           {
+            "label": "catalogue-intermediate-680",
+            "path": "chromium/desktop/index/catalogue-intermediate-680.jpg",
+            "artPath": null
+          },
+          {
             "label": "catalogue-narrow",
             "path": "chromium/desktop/index/catalogue-narrow.jpg",
             "artPath": null
@@ -16081,16 +16380,16 @@
         "evidence": {
           "kind": "functional",
           "member": "manifest.json",
-          "raw_sha256": "e4a4f6eb5ce952e48474ad6f36282d6ceb0226222f0e5b4ab4efd75da96e64a5",
-          "workflow_commit": "d0ba5cf6b649396e8d6f73b5ae63bf3257be844c",
-          "checkout_commit": "204e4c26a6e265a0902a8cbdbb490d435911e6f7",
+          "raw_sha256": "235f5c9429b17eb0a29907cd5c3abb2e13aba441739ff12acbe5cb3fe057935c",
+          "workflow_commit": "99b76e73bb713a15cc38a54205d6c7e97d9e4a3a",
+          "checkout_commit": "ab06bd13e53a6cb139bd1c092a84ea27c176c254",
           "note": "Generated catalogue checked before its build commit; actual source hashes identify the tested bytes.",
           "preserved": "evidence/manifests/generated-catalogue.json.gz"
         }
       },
       {
         "file": "index.html",
-        "sha256": "95ab97f1f803c0ed30b9615c2a9c60d9b86a4282aeabde2bdf53aefa4e0260a7",
+        "sha256": "fb95fd5e2b59bdb1451d010d3b42aaf0c2f7da555c12bc6fb8361448322e3c86",
         "engine": "chromium",
         "version": "151.0.7922.34",
         "viewport": {
@@ -16364,6 +16663,58 @@
           },
           {
             "label": "The work opens locally",
+            "pass": true
+          },
+          {
+            "label": "Three optional routes connect the artistic directions",
+            "pass": true
+          },
+          {
+            "label": "A cross-direction route opens from the keyboard",
+            "pass": true
+          },
+          {
+            "label": "Each route pairs two complete works",
+            "pass": true
+          },
+          {
+            "label": "A route uses the same qualified local work URL",
+            "pass": true
+          },
+          {
+            "label": "A route uses the same qualified local work URL",
+            "pass": true
+          },
+          {
+            "label": "A cross-direction route opens from the keyboard",
+            "pass": true
+          },
+          {
+            "label": "Each route pairs two complete works",
+            "pass": true
+          },
+          {
+            "label": "A route uses the same qualified local work URL",
+            "pass": true
+          },
+          {
+            "label": "A route uses the same qualified local work URL",
+            "pass": true
+          },
+          {
+            "label": "A cross-direction route opens from the keyboard",
+            "pass": true
+          },
+          {
+            "label": "Each route pairs two complete works",
+            "pass": true
+          },
+          {
+            "label": "A route uses the same qualified local work URL",
+            "pass": true
+          },
+          {
+            "label": "A route uses the same qualified local work URL",
             "pass": true
           },
           {
@@ -16411,16 +16762,16 @@
         "evidence": {
           "kind": "functional",
           "member": "manifest.json",
-          "raw_sha256": "e4a4f6eb5ce952e48474ad6f36282d6ceb0226222f0e5b4ab4efd75da96e64a5",
-          "workflow_commit": "d0ba5cf6b649396e8d6f73b5ae63bf3257be844c",
-          "checkout_commit": "204e4c26a6e265a0902a8cbdbb490d435911e6f7",
+          "raw_sha256": "235f5c9429b17eb0a29907cd5c3abb2e13aba441739ff12acbe5cb3fe057935c",
+          "workflow_commit": "99b76e73bb713a15cc38a54205d6c7e97d9e4a3a",
+          "checkout_commit": "ab06bd13e53a6cb139bd1c092a84ea27c176c254",
           "note": "Generated catalogue checked before its build commit; actual source hashes identify the tested bytes.",
           "preserved": "evidence/manifests/generated-catalogue.json.gz"
         }
       },
       {
         "file": "index.html",
-        "sha256": "95ab97f1f803c0ed30b9615c2a9c60d9b86a4282aeabde2bdf53aefa4e0260a7",
+        "sha256": "fb95fd5e2b59bdb1451d010d3b42aaf0c2f7da555c12bc6fb8361448322e3c86",
         "engine": "firefox",
         "version": "153.0",
         "viewport": {
@@ -16697,11 +17048,71 @@
             "pass": true
           },
           {
+            "label": "Three optional routes connect the artistic directions",
+            "pass": true
+          },
+          {
+            "label": "A cross-direction route opens from the keyboard",
+            "pass": true
+          },
+          {
+            "label": "Each route pairs two complete works",
+            "pass": true
+          },
+          {
+            "label": "A route uses the same qualified local work URL",
+            "pass": true
+          },
+          {
+            "label": "A route uses the same qualified local work URL",
+            "pass": true
+          },
+          {
+            "label": "A cross-direction route opens from the keyboard",
+            "pass": true
+          },
+          {
+            "label": "Each route pairs two complete works",
+            "pass": true
+          },
+          {
+            "label": "A route uses the same qualified local work URL",
+            "pass": true
+          },
+          {
+            "label": "A route uses the same qualified local work URL",
+            "pass": true
+          },
+          {
+            "label": "A cross-direction route opens from the keyboard",
+            "pass": true
+          },
+          {
+            "label": "Each route pairs two complete works",
+            "pass": true
+          },
+          {
+            "label": "A route uses the same qualified local work URL",
+            "pass": true
+          },
+          {
+            "label": "A route uses the same qualified local work URL",
+            "pass": true
+          },
+          {
             "label": "Catalogue-opened artworks make no remote requests",
             "pass": true
           },
           {
             "label": "Catalogue-opened artworks report no page exceptions",
+            "pass": true
+          },
+          {
+            "label": "The intermediate two-column card layout stays within the page",
+            "pass": true
+          },
+          {
+            "label": "Intermediate titles remain within their own cards",
             "pass": true
           },
           {
@@ -16728,6 +17139,11 @@
             "artPath": null
           },
           {
+            "label": "catalogue-intermediate-680",
+            "path": "firefox/desktop/index/catalogue-intermediate-680.jpg",
+            "artPath": null
+          },
+          {
             "label": "catalogue-narrow",
             "path": "firefox/desktop/index/catalogue-narrow.jpg",
             "artPath": null
@@ -16741,16 +17157,16 @@
         "evidence": {
           "kind": "functional",
           "member": "manifest.json",
-          "raw_sha256": "e4a4f6eb5ce952e48474ad6f36282d6ceb0226222f0e5b4ab4efd75da96e64a5",
-          "workflow_commit": "d0ba5cf6b649396e8d6f73b5ae63bf3257be844c",
-          "checkout_commit": "204e4c26a6e265a0902a8cbdbb490d435911e6f7",
+          "raw_sha256": "235f5c9429b17eb0a29907cd5c3abb2e13aba441739ff12acbe5cb3fe057935c",
+          "workflow_commit": "99b76e73bb713a15cc38a54205d6c7e97d9e4a3a",
+          "checkout_commit": "ab06bd13e53a6cb139bd1c092a84ea27c176c254",
           "note": "Generated catalogue checked before its build commit; actual source hashes identify the tested bytes.",
           "preserved": "evidence/manifests/generated-catalogue.json.gz"
         }
       },
       {
         "file": "index.html",
-        "sha256": "95ab97f1f803c0ed30b9615c2a9c60d9b86a4282aeabde2bdf53aefa4e0260a7",
+        "sha256": "fb95fd5e2b59bdb1451d010d3b42aaf0c2f7da555c12bc6fb8361448322e3c86",
         "engine": "firefox",
         "version": "153.0",
         "viewport": {
@@ -17027,6 +17443,58 @@
             "pass": true
           },
           {
+            "label": "Three optional routes connect the artistic directions",
+            "pass": true
+          },
+          {
+            "label": "A cross-direction route opens from the keyboard",
+            "pass": true
+          },
+          {
+            "label": "Each route pairs two complete works",
+            "pass": true
+          },
+          {
+            "label": "A route uses the same qualified local work URL",
+            "pass": true
+          },
+          {
+            "label": "A route uses the same qualified local work URL",
+            "pass": true
+          },
+          {
+            "label": "A cross-direction route opens from the keyboard",
+            "pass": true
+          },
+          {
+            "label": "Each route pairs two complete works",
+            "pass": true
+          },
+          {
+            "label": "A route uses the same qualified local work URL",
+            "pass": true
+          },
+          {
+            "label": "A route uses the same qualified local work URL",
+            "pass": true
+          },
+          {
+            "label": "A cross-direction route opens from the keyboard",
+            "pass": true
+          },
+          {
+            "label": "Each route pairs two complete works",
+            "pass": true
+          },
+          {
+            "label": "A route uses the same qualified local work URL",
+            "pass": true
+          },
+          {
+            "label": "A route uses the same qualified local work URL",
+            "pass": true
+          },
+          {
             "label": "Catalogue-opened artworks make no remote requests",
             "pass": true
           },
@@ -17071,9 +17539,9 @@
         "evidence": {
           "kind": "functional",
           "member": "manifest.json",
-          "raw_sha256": "e4a4f6eb5ce952e48474ad6f36282d6ceb0226222f0e5b4ab4efd75da96e64a5",
-          "workflow_commit": "d0ba5cf6b649396e8d6f73b5ae63bf3257be844c",
-          "checkout_commit": "204e4c26a6e265a0902a8cbdbb490d435911e6f7",
+          "raw_sha256": "235f5c9429b17eb0a29907cd5c3abb2e13aba441739ff12acbe5cb3fe057935c",
+          "workflow_commit": "99b76e73bb713a15cc38a54205d6c7e97d9e4a3a",
+          "checkout_commit": "ab06bd13e53a6cb139bd1c092a84ea27c176c254",
           "note": "Generated catalogue checked before its build commit; actual source hashes identify the tested bytes.",
           "preserved": "evidence/manifests/generated-catalogue.json.gz"
         }
@@ -17088,7 +17556,7 @@
     "functional_checks": 1575,
     "motion_checks": 134,
     "curated_checks": 380,
-    "catalogue_checks": 820
+    "catalogue_checks": 932
   },
   "limits": [
     "Current coverage is matched by exact artwork SHA-256, not merely by title or a successful workflow.",
