@@ -20,10 +20,27 @@ const quiet=async(page,check,label)=>{
  check(after.pendingFrame===false,label+' has no queued frame',after);
  if('frames' in before)check(before.frames===after.frames,label+' does not advance',after);
 };
+// setViewportSize can resolve before the page's resize event and canvas redraw.
+// Observe actual layout completion before taking a still-image baseline.
+const layoutReady=async page=>{
+ await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+ await page.waitForFunction(()=>{
+  const canvas=document.querySelector('canvas');
+  if(!canvas)return true;
+  const rect=canvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,canvas.id==='house'?1.6:1.75);
+  const width=Math.max(1,Math.round(rect.width*dpr));
+  const height=canvas.id==='house'?Math.max(1,Math.round(rect.height*dpr)):width;
+  return canvas.width===width&&canvas.height===height;
+ },{},{timeout:5000});
+};
 const resizePreserves=async(page,check,projection,width=280,height=568)=>{
- const before=projection(await inspect(page));
- await page.setViewportSize({width,height});
- await page.waitForTimeout(80);
+ const before=projection(await inspect(page)),current=page.viewportSize(),target={width,height};
+ // A second mobile witness must resize, even when the requested portrait size
+ // happens to match the original viewport.
+ if(current.width===width&&current.height===height)target.width=width===320?390:320;
+ check(target.width!==current.width||target.height!==current.height,'resize witness changes the actual viewport',{current,target});
+ await page.setViewportSize(target);
+ await layoutReady(page);
  const after=projection(await inspect(page));
  check(equal(before,after),'resize preserves authored state',{before,after});
  await noOverflow(page,check,'narrow layout has no horizontal page overflow');
@@ -62,6 +79,7 @@ module.exports=[
   check(extents.rightmostWord<=extents.sourceRight+1,'private manuscript fits at narrow width',extents);
   await snapshot('the-unsaid-narrow-long-reading');
   await page.setViewportSize(viewport);
+  await layoutReady(page);
   await page.locator('#fresh').focus();
   await page.keyboard.press('Space');
   check((await inspect(page)).taken.length===0,'focused Fresh keeps native Space activation');
@@ -70,6 +88,7 @@ module.exports=[
   check(equal((await inspect(page)).taken,[10]),'focused source word keeps native Enter activation');
   await page.keyboard.press('ArrowRight');
   const next=await page.evaluate(()=>Number(document.activeElement.dataset.index));
+  check(Number.isInteger(next)&&next!==10,'taking a focused word retains focus among the remaining source words',{next});
   await page.keyboard.press('Space');
   check(equal((await inspect(page)).taken,[10,next]),'arrow selection and native Space preserve choice order');
   await page.locator('#seal').focus();
@@ -96,6 +115,7 @@ module.exports=[
   await resizePreserves(page,check,s=>({taken:s.taken,sealed:s.sealed}),390,844);
   check((await inspect(page)).flights===0&&await page.locator('.public-token.in-transit').count()===0,'resize settles a suspended flight without losing its word');
   await page.setViewportSize(viewport);
+  await layoutReady(page);
   await page.emulateMedia({reducedMotion:'reduce'});
   await page.waitForTimeout(60);
   check((await inspect(page)).paused,'live reduced-motion preference holds travel');
@@ -148,6 +168,7 @@ module.exports=[
   await resizePreserves(page,check,s=>({values:s.values,fixed:s.fixed,selected:s.selected}));
   await snapshot('parallax-commons-narrow-kept-views');
   await page.setViewportSize(viewport);
+  await layoutReady(page);
   for(let i=0;i<4;i++){
    s=await inspect(page);
    if(s.complete)break;
@@ -196,7 +217,10 @@ module.exports=[
   const box=await page.locator('#house').boundingBox(),mobile=viewport.width<=800;
   const W=mobile?720:1100,H=mobile?750:780,cx=mobile?360:550,cy=mobile?164:142,uy=mobile?59:83;
   const scale=Math.min(box.width/W,box.height/H),ox=(box.width-W*scale)/2,oy=(box.height-H*scale)/2;
-  await page.mouse.click(box.x+ox+cx*scale,box.y+oy+(cy+2*uy)*scale);
+  const doorX=box.x+ox+cx*scale,doorY=box.y+oy+(cy+2*uy)*scale;
+  await page.mouse.move(doorX,doorY);await page.mouse.down();await page.mouse.move(doorX+box.width*.12,doorY+box.height*.08,{steps:5});await page.mouse.up();
+  check((await inspect(page)).current===7&&(await inspect(page)).path.length===1,'a drag across the house does not accidentally consume a room');
+  await page.mouse.click(doorX,doorY);
   s=await inspect(page);
   check(s.current===4&&equal(s.path,[7,4]),'clicking the visible neighbouring room crosses its threshold',s);
   check((await bitmap(page))!==initialBitmap,'crossing changes actual architectural pixels');
@@ -212,9 +236,16 @@ module.exports=[
   await page.getByRole('button',{name:'Cross to Attic',exact:true}).click();
   s=await inspect(page);
   check(equal(s.path,[7,4,1,0])&&s.transition===null,'a deliberate held crossing settles the prior transition and advances',s);
+  check(equal(s.available,[3]),'the voluntary endpoint still offers a Kitchen threshold',s);
   await page.locator('#stay').focus();
   await page.keyboard.press('Space');
-  check((await inspect(page)).ended,'native Stay activation finishes a voluntary route');
+  s=await inspect(page);
+  check(s.ended&&s.ending==='stayed','native Stay ends a voluntary route while an unchosen threshold remains',s);
+  check((await page.locator('#after').textContent()).includes('You chose to stay. One threshold remains open.'),'the visible ending identifies a deliberate stay');
+  check(equal(await page.locator('#walk li').allTextContents(),['Hall — carried elsewhere','Music room — carried silence','Stair — carried weight','Attic — chose to stay']),'the ordered text walk preserves carried order and voluntary ending');
+  check((await page.locator('#walkEnd').textContent()).includes('One threshold remains open.'),'the text account retains the unchosen open threshold');
+  await page.locator('summary').focus();await page.keyboard.press('Enter');
+  check(await page.locator('details').getAttribute('open')!==null,'the complete text walk opens with native keyboard activation');
   await snapshot('rooms-for-leaving-a-chosen-stay');
   await page.locator('#fresh').focus();
   await page.keyboard.press('Enter');
@@ -229,12 +260,17 @@ module.exports=[
    if(dest===0)check(!s.reachable.includes(6)&&!s.visited.includes(6),'leaving Kitchen makes the untouched Archive inaccessible',s);
   }
   s=await inspect(page);
-  check(s.ended&&s.current===8&&s.available.length===0,'the alternative route reaches a genuine dead end',s);
+  check(s.ended&&s.current===8&&s.available.length===0&&s.ending==='no-doors','the alternative route reaches a genuine dead end',s);
   check(await page.locator('#doors button').count()===0,'dead-end room offers no false threshold');
+  check((await page.locator('#after').textContent()).includes('No open threshold remains. Archive remains untouched and unreachable from here.'),'the visible dead end accurately names the untouched Archive');
+  check(await page.locator('#walk li').last().textContent()==='Vestibule — no open threshold remains','the text walk distinguishes a forced endpoint from choosing to stay');
+  check((await page.locator('#walk li').allTextContents()).every(line=>!line.startsWith('Archive')),'the unvisited Archive is never presented as a carried or entered room');
+  check((await page.locator('#walkEnd').textContent()).includes('The route ended with no open threshold.'),'the text account states the forced reason for ending');
   await snapshot('rooms-for-leaving-the-remaining-room');
   await resizePreserves(page,check,s=>({current:s.current,path:s.path,visited:s.visited,ended:s.ended}));
   await snapshot('rooms-for-leaving-narrow-ending');
   await page.setViewportSize(viewport);
+  await layoutReady(page);
   const stable=await bitmap(page);
   await quiet(page,check,'completed house');
   check((await bitmap(page))===stable,'completed house stays pixel-identical');

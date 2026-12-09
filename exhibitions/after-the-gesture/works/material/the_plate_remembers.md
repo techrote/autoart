@@ -45,9 +45,17 @@ One animation frame chain runs only when a redraw or the short reveal needs it. 
 
 ## Validation record
 
-The exact initial authored inline script passed a V8 syntax compile on 8 December 2026. Browser qualification, screenshots, pointer/touch behavior, actual offline navigation and visual review remain pending at this source checkpoint. A local browser wrapper lacked its actual Chromium executable; a second located Chromium was rejected before page execution by the host's socket restriction, after which the shared host went offline. These are environment observations, not passes for the artwork.
+The exact authored inline script passed a V8 syntax compile on 8 December 2026. Initial local browser attempts stopped before page execution because of missing binaries and host restrictions. Those environment failures were never counted as artwork passes.
 
-The file was then checkpointed directly into the isolated specialist branch. Later qualification and curatorial revisions should replace this provisional validation section with their actual evidence.
+The parent then ran an actual direct-file Chromium/Firefox survey at [workflow run 48188422909](https://github.com/techrote/autoart/actions/runs/48188422909), frozen exhibition source 963e8df9d7bd07aa78db192fb97f7ce1ff7fd9ae. Its page-error, external-request and 280-pixel overflow checks passed. The specialist independently viewed this work's Chromium desktop and Firefox mobile opening images.
+
+That visual review rejected the mobile result despite the automated pass. In Firefox's narrow flex layout, the canvas resolved at its intrinsic height and displayed a miniature plate, overlapping labels and excessive unused stage. The source and receiving paper were therefore not credible usable surfaces. The canvas now fills the relative stage absolutely, and a ResizeObserver follows the final stage size without rebuilding material. Read-only geometry and a real-browser replay assertion require adequate plate width and distinct source/paper space.
+
+The actual encounter run [48189962127](https://github.com/techrote/autoart/actions/runs/48189962127), frozen source 7a7eb049cabc0243b9eaf642379b5c7930906b65, passed all 36 recorded checks for this work in Chromium 151.0.7922.34 and Firefox 153.0 at 1440 × 900 and 390 × 844. Real pointer and keyboard pressure affected transfer; all four proofs depleted the source without violating the pigment inventories; a fifth proof was unavailable. Hold froze the active reveal and produced byte-identical held screenshots. Resize preserved exact inventories and proof choice; New plate restored the seeded source. This pass preceded the responsive fix and therefore did not overrule the visual rejection.
+
+The desktop four-proof image was retained after independent specialist and curator review. The first worked passage stays dark in its early impression while becoming pale in later copies, the source visibly thins in that same passage, and the reversed form remains legible. The pale later proofs are the consequence of spending material, not an alternate randomly generated image.
+
+The responsive revision still awaits the next actual browser pass at this checkpoint. The expanded replay now requires adequate plate width and nonoverlapping source/paper space, and exercises native help plus pointer selection of a retained proof.
 
 ## Deliberate limits
 

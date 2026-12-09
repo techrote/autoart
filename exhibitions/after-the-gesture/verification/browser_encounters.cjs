@@ -12,7 +12,7 @@ for(const file of ['index.html',...files]){const bytes=fs.readFileSync(path.join
 const historical=execFileSync('git',['ls-tree','-r',base],{encoding:'utf8'}).trim().split('\n').map(line=>{const [metadata,file]=line.split('\t');return {file,blob:metadata.split(' ')[2]};});
 for(const item of historical){assert.equal(execFileSync('git',['hash-object',item.file],{encoding:'utf8'}).trim(),item.blob,'Historical file changed: '+item.file);}
 assert.equal(files.length,9,'The exhibition must contain nine independent artwork HTML files');
-const manifest={commit:process.env.GITHUB_SHA||execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),base,started:new Date().toISOString(),sources,historicalFilesChecked:historical.length,phase:'direct-file browser encounters',results:[]};
+const manifest={commit:process.env.GITHUB_SHA||execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),base,started:new Date().toISOString(),sources,historicalFilesChecked:historical.length,phase:'direct-file browser encounters',reviewImages:{format:'jpeg',quality:90,scale:1},results:[]};
 fs.writeFileSync(path.join(out,'manifest.json'),JSON.stringify(manifest,null,2)+'\n');
 const plans=new Map();
 for(const name of ['living','material','narrative']){const p=path.join(root,'verification',name+'.cjs');if(fs.existsSync(p))for(const plan of require(p))plans.set(plan.file,plan);}
@@ -41,12 +41,16 @@ const clean=s=>String(s).replace(/[^a-z0-9_-]+/gi,'-').slice(0,95);
       const check=(condition,label,details)=>{row.checks.push({label,pass:Boolean(condition),details});if(!condition)throw Error(label+' '+JSON.stringify(details||''));};
       const snapshot=async label=>{
        const state=await page.evaluate(()=>window.__artwork?.inspect()||{title:document.title});
-       const name=clean(label)+'.png';
-       await page.screenshot({path:path.join(dir,name),fullPage:true});
+       const name=clean(label)+'.jpg';
+       await page.screenshot({path:path.join(dir,name),fullPage:true,type:'jpeg',quality:90});
        let artPath=null;
        const art=page.locator(file.endsWith('the_unsaid.html')?'.spread':'canvas').first();
-       if(await art.count()){const target=path.join(dir,clean(label)+'-art.png');await art.screenshot({path:target});artPath=path.relative(out,target);}
-       row.snapshots.push({label,path:path.relative(out,path.join(dir,name)),artPath,state});
+       if(await art.count()){const target=path.join(dir,clean(label)+'-art.jpg');await art.screenshot({path:target,type:'jpeg',quality:90});artPath=path.relative(out,target);}
+       const geometry=await page.evaluate(()=>({
+        viewport:{width:innerWidth,height:innerHeight},document:{width:document.documentElement.scrollWidth,height:document.documentElement.scrollHeight},
+        canvases:[...document.querySelectorAll('canvas')].map(c=>{const r=c.getBoundingClientRect(),p=c.parentElement.getBoundingClientRect();return {id:c.id,css:{x:r.x,y:r.y,width:r.width,height:r.height},backing:{width:c.width,height:c.height},parent:{className:c.parentElement.className,width:p.width,height:p.height}};})
+       }));
+       row.snapshots.push({label,path:path.relative(out,path.join(dir,name)),artPath,state,geometry});
        save();return state;
       };
       const download=async(action,label)=>{
@@ -79,7 +83,7 @@ const clean=s=>String(s).replace(/[^a-z0-9_-]+/gi,'-').slice(0,95);
       check(row.consoleErrors.length===0,'No console errors',row.consoleErrors);
       row.status='passed';
      }catch(error){row.status='failed';row.failure=String(error);failures++;console.error(file+' '+engine+' '+viewport.name+': '+error);
-      if(page&&!page.isClosed()){try{await page.screenshot({path:path.join(dir,'failure.png'),fullPage:true});row.failureImage=path.relative(out,path.join(dir,'failure.png'));row.failureState=await page.evaluate(()=>window.__artwork?.inspect()||null);}catch(captureError){row.captureFailure=String(captureError);}}}
+      if(page&&!page.isClosed()){try{await page.screenshot({path:path.join(dir,'failure.jpg'),fullPage:true,type:'jpeg',quality:90});row.failureImage=path.relative(out,path.join(dir,'failure.jpg'));row.failureState=await page.evaluate(()=>window.__artwork?.inspect()||null);}catch(captureError){row.captureFailure=String(captureError);}}}
      finally{save();if(context)await context.close();}
      console.log(JSON.stringify({file,engine,viewport:viewport.name,status:row.status,functionalReplay:row.functionalReplay,checks:row.checks.length}));
     }
