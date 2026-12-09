@@ -52,6 +52,21 @@ function encounter(portable){
     check(sha(saved.bytes)===sha(bytes),'Individual download is byte-identical to the independent artwork',{file});
    }
   }
+  const routes=page.locator('details.route');
+  check(await routes.count()===3,'Three optional routes connect the artistic directions');
+  for(let i=0;i<3;i++){
+   const route=routes.nth(i),summary=route.locator('summary');
+   await summary.focus();await summary.press('Enter');
+   check(await route.locator('p').isVisible(),'A cross-direction route opens from the keyboard',{route:i});
+   const links=route.locator('a');check(await links.count()===2,'Each route pairs two complete works',{route:i});
+   for(let j=0;j<2;j++){
+    const link=links.nth(j),file=portable?await link.getAttribute('data-file'):await link.getAttribute('href');
+    const destination=await link.getAttribute('href');
+    const known=await page.locator('article.work a.open').evaluateAll(anchors=>anchors.map(a=>a.getAttribute('href')));
+    check(known.includes(destination),'A route uses the same qualified local work URL',{route:i,file});
+   }
+   await summary.press('Enter');
+  }
   page.context().off('request',request);
   check(requests.length===0,'Catalogue-opened artworks make no remote requests',requests);
   check(errors.length===0,'Catalogue-opened artworks report no page exceptions',errors);
@@ -66,6 +81,21 @@ function encounter(portable){
     check(saved.suggestedFilename===file,'Portable notes keep a recognizable filename',{file,suggested:saved.suggestedFilename});
     check(sha(saved.bytes)===sha(fs.readFileSync(path.join(root,file))),'Portable notes download preserves its source text',{file});
    }
+  }
+  if(viewport.name==='desktop'){
+   await page.setViewportSize({width:680,height:900});
+   await page.waitForTimeout(100);
+   const middle=await page.evaluate(()=>({
+    width:innerWidth,scroll:document.documentElement.scrollWidth,
+    titles:[...document.querySelectorAll('article.work h3')].map(title=>{
+     const range=document.createRange();range.selectNodeContents(title);
+     const text=range.getBoundingClientRect(),card=title.closest('article.work').getBoundingClientRect();
+     return {title:title.textContent,left:text.left,right:text.right,cardLeft:card.left,cardRight:card.right};
+    })
+   }));
+   check(middle.scroll<=middle.width+1,'The intermediate two-column card layout stays within the page',middle);
+   check(middle.titles.every(t=>t.left>=t.cardLeft-1&&t.right<=t.cardRight+1),'Intermediate titles remain within their own cards',middle.titles);
+   await snapshot('catalogue-intermediate-680');
   }
   await page.setViewportSize({width:280,height:740});
   await page.waitForTimeout(100);

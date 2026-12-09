@@ -161,3 +161,12 @@ The selected images were taken from actual browser encounters with identified so
 The evidence distinguishes source-model investigations, direct local-file browser replays, sampled real-time frames and human-readable image judgments. Browser viewports are emulated; they are not physical-device certification. The source notes state the relevant modelling limits. A new encounter begins on reload or through the work's fresh-start control; the source HTML itself is not rewritten by a visit.
 
 The [frozen anthology](https://github.com/techrote/autoart/tree/79f8ce21884125179d5106976edf2714322e5920) remains outside this review's authority. Its 144 historical files, existing critique identities and published serial sequence are preserved exactly. These nine works belong to their own exhibition.
+
+
+## The assembled exhibition
+
+The gallery presents uncropped captures from the retained HTML sources. Rooms and Ridge carry the first row through unequal geometry and changed drainage; Canopy provides a lighter, more delicate ending to it. The warmer material row changes the exhibition’s register. Plate retains its four-proof relation, and Mending’s central absence reads even at catalogue scale. Sediment is the quietest image: the caption identifies new ground at an old scar, while the individual sequence carries the evidence of how it arrived.
+
+The narrative row keeps three different kinds of object visible: a letter beside a poster, a layered optical sheet, and an itinerary made spatial. The overview gives these works equal frames without cropping them into a common aspect ratio. Matching margins and backgrounds let their proportions remain different.
+
+The optional **Another way in** disclosures separate the pictured state from the invitation. The Mending invitation, for example, begins with a small seam even though its selected image shows a later, longer gap. Three additional routes bring the exhibition’s comparisons into the catalogue itself: a common allowance, a source changed by transfer, and continuation after loss. Neither the images nor the routes prescribe a correct final composition. The full works open into fresh encounters.
