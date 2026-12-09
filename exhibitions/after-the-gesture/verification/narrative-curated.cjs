@@ -51,7 +51,8 @@ module.exports=[
    let state=await inspect(page);
    check(same(state.publicWords,['We','kept','a','place'])&&!state.sealed,
     'the opening claim is authored before its qualification',state);
-   check(await page.locator('.line').nth(2).textContent()==='You called it a home.',
+   check(await page.locator('.line').nth(2).textContent()==='You called it a home.'&&
+    await page.locator('.line').nth(2).locator('.word.taken').count()===0,
     'the other speaker still calls it a home');
    await snapshot('unsaid-curated-01-we-kept-a-place');
    for(const index of order.slice(4))await page.locator('.word[data-index="'+index+'"]').click();
