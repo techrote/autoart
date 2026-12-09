@@ -1,6 +1,6 @@
 {
   "purpose": "Visual review of the built gallery using actual Chromium viewport captures.",
-  "index_sha256": "95ab97f1f803c0ed30b9615c2a9c60d9b86a4282aeabde2bdf53aefa4e0260a7",
+  "index_sha256": "fb95fd5e2b59bdb1451d010d3b42aaf0c2f7da555c12bc6fb8361448322e3c86",
   "browser": "chromium",
   "browser_version": "151.0.7922.34",
   "limits": "Desktop and emulated narrow viewports at one device pixel per CSS pixel. These captures are visual evidence, not an additional functional test suite or physical-device test.",
@@ -18,9 +18,9 @@
       "scroll_x": 0,
       "scroll_y": 0,
       "document_width": 1440,
-      "document_height": 2909,
-      "sha256": "78f4c5463a9f8968de2e916f045cd68308aaa9986867cae182844c3f189fe8ff",
-      "bytes": 167053
+      "document_height": 3122,
+      "sha256": "63945270f4e206ac5c89ee02b86689817f8ad7dc80e4e60936cb59a88fc9e3bf",
+      "bytes": 167576
     },
     {
       "name": "living-desktop",
@@ -35,7 +35,7 @@
       "scroll_x": 0,
       "scroll_y": 474,
       "document_width": 1440,
-      "document_height": 2909,
+      "document_height": 3122,
       "sha256": "c08149e20a63e2e81a67880d3c787b1b3ec4b746d84c1d6cc53cf1c3ace86846",
       "bytes": 187030
     },
@@ -52,7 +52,7 @@
       "scroll_x": 0,
       "scroll_y": 1138,
       "document_width": 1440,
-      "document_height": 2909,
+      "document_height": 3122,
       "sha256": "ba4c3dcd295ce04dbe83a242298f60049eb84be20a607c423544beff2ea3d49b",
       "bytes": 177330
     },
@@ -69,9 +69,38 @@
       "scroll_x": 0,
       "scroll_y": 1802,
       "document_width": 1440,
-      "document_height": 2909,
-      "sha256": "e5cea45d6d0eeefda232f318c048ff171e0220622982b5f4287eb2e5679ff5e8",
-      "bytes": 182714
+      "document_height": 3122,
+      "sha256": "1237a66ae386204a12d8aff11d9bf0f7fe3f59739af9cbcb0969805a8c31f82c",
+      "bytes": 166860
+    },
+    {
+      "name": "routes-desktop",
+      "file": "routes-desktop.jpg",
+      "encounter": "The first cross-direction route opened with a browser click",
+      "viewport": {
+        "width": 1440,
+        "height": 900,
+        "deviceScaleFactor": 1,
+        "hasTouch": false
+      },
+      "scroll_x": 0,
+      "scroll_y": 2311,
+      "document_width": 1440,
+      "document_height": 3211,
+      "sha256": "a325652c657ba3f65fbdada3c72464a65aa6ec4b9a2fd79a247336057d6c9041",
+      "bytes": 125801
+    },
+    {
+      "name": "material-intermediate",
+      "file": "material-intermediate.jpg",
+      "encounter": "Material card in the intermediate two-column gallery layout",
+      "viewport": {
+        "width": 680,
+        "height": 900,
+        "deviceScaleFactor": 1
+      },
+      "sha256": "23a076278f978814e69a731558bbe95bcbbbba4c5d4b9ccfa24d45941d8df4e6",
+      "bytes": 68987
     },
     {
       "name": "opening-mobile",
@@ -86,9 +115,9 @@
       "scroll_x": 0,
       "scroll_y": 0,
       "document_width": 390,
-      "document_height": 6192,
-      "sha256": "77d8513f20d11f4b15df1383fe4687ced9c36ccab9dbf80d0d04caeaf4467db1",
-      "bytes": 59790
+      "document_height": 6515,
+      "sha256": "b0cb4933227575a42a6f48ce90b719db350046ab7058fc3acfdbfd2c333f2b91",
+      "bytes": 60273
     },
     {
       "name": "score-expanded-mobile",
@@ -103,10 +132,27 @@
       "scroll_x": 0,
       "scroll_y": 770,
       "document_width": 390,
-      "document_height": 6273,
+      "document_height": 6596,
       "sha256": "e9fd29f00cfbfb2cce6eb83a3ea6011fbce90ceeba90ecb5dff53185ec5414dc",
       "bytes": 77321,
       "disclosure": "A second encounter with Borrowed Rooms"
+    },
+    {
+      "name": "routes-mobile",
+      "file": "routes-mobile.jpg",
+      "encounter": "The first cross-direction route opened with a browser click",
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "deviceScaleFactor": 1,
+        "hasTouch": true
+      },
+      "scroll_x": 0,
+      "scroll_y": 5616,
+      "document_width": 390,
+      "document_height": 6710,
+      "sha256": "8c1e33c8a4059077e9cbd6ec33da21e3aed7f5f92ee41a15c5d57fc65dd5cea8",
+      "bytes": 68137
     }
   ]
 }
