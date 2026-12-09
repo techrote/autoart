@@ -3,6 +3,7 @@ const {chromium,firefox}=require('playwright');
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),assert=require('node:assert/strict');
 const {pathToFileURL}=require('node:url');
 const {execFileSync}=require('node:child_process');
+const os=require('node:os');
 const root=path.resolve('exhibitions/after-the-gesture'),out=path.resolve(process.env.ART_OUTPUT||'qa-output');
 fs.mkdirSync(out,{recursive:true});
 const base='79f8ce21884125179d5106976edf2714322e5920';
@@ -11,6 +12,12 @@ const catalogues=['index.html',...(fs.existsSync(path.join(root,'exhibition.html
 const studyRoot=path.join(root,'verification/studies');
 const studies=fs.existsSync(studyRoot)?fs.readdirSync(studyRoot).filter(p=>p.endsWith('.html')).map(p=>'verification/studies/'+p).sort():[];
 const encounters=[...catalogues,...files,...studies];
+const isolatedFiles=new Map();
+const isolationRoot=fs.mkdtempSync(path.join(os.tmpdir(),'after-the-gesture-isolated-'));
+for(const file of [...files,...studies]){
+ const folder=path.join(isolationRoot,path.basename(file,'.html'));fs.mkdirSync(folder,{recursive:true});
+ const target=path.join(folder,path.basename(file));fs.copyFileSync(path.join(root,file),target);isolatedFiles.set(file,target);
+}
 const sources={};
 for(const file of encounters){const bytes=fs.readFileSync(path.join(root,file));sources[file]={bytes:bytes.length,sha256:crypto.createHash('sha256').update(bytes).digest('hex'),gitBlob:crypto.createHash('sha1').update(Buffer.from('blob '+bytes.length+'\0')).update(bytes).digest('hex')};}
 const historical=execFileSync('git',['ls-tree','-r',base],{encoding:'utf8'}).trim().split('\n').map(line=>{const [metadata,file]=line.split('\t');return {file,blob:metadata.split(' ')[2]};});
@@ -67,9 +74,12 @@ const clean=s=>String(s).replace(/[^a-z0-9_-]+/gi,'-').slice(0,95);
        row.downloads??=[];row.downloads.push({suggested,bytes:bytes.length,path:path.relative(out,dest),sha256:crypto.createHash('sha256').update(bytes).digest('hex')});
        return {suggestedFilename:suggested,path:dest,bytes};
       };
-      await page.goto(pathToFileURL(path.join(root,file)).href,{waitUntil:'load'});
+      const openedFile=isolatedFiles.get(file)||path.join(root,file);
+      row.isolated=isolatedFiles.has(file);
+      await page.goto(pathToFileURL(openedFile).href,{waitUntil:'load'});
       await page.waitForTimeout(120);
       check(await page.locator('body').isVisible(),'Document presents from a direct local file');
+      if(row.isolated)check(fs.readdirSync(path.dirname(openedFile)).length===1,'Artwork executes as the only file in its directory');
       const dimensions=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth}));
       check(dimensions.scroll<=dimensions.width+1,'No horizontal page overflow',dimensions);
       await snapshot('opening');
@@ -96,6 +106,7 @@ const clean=s=>String(s).replace(/[^a-z0-9_-]+/gi,'-').slice(0,95);
   finally{if(browser)await browser.close();}
  }
  manifest.finished=new Date().toISOString();manifest.failures=failures;save();
+ fs.rmSync(isolationRoot,{recursive:true,force:true});
  console.log(JSON.stringify({commit:manifest.commit,files:files.length,historicalFilesChecked:historical.length,failures}));
  process.exitCode=failures?1:0;
 })().catch(error=>{console.error(error);manifest.fatal=String(error);save();process.exitCode=1;});

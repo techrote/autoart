@@ -146,6 +146,19 @@ module.exports = [
       check(vectors(s.remaining, first.remaining, 0), 'New plate restores the exact seeded source');
       check(s.pressureTotal === first.pressureTotal, 'New plate clears the old pressure');
       plateConservation(s, check, 'new edition');
+      const originalViewport = page.viewportSize();
+      await page.setViewportSize({ width: 280, height: 740 });
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await page.waitForTimeout(80);
+      const narrow = await inspect(page);
+      check(narrow.plateBox.y >= 28, 'small-screen source label has space above the metal frame');
+      check(narrow.proofBox.y - narrow.plateBox.y - narrow.plateBox.h >= 34,
+        'small-screen paper label does not overlap the source frame');
+      check(narrow.shelfBoxes[0].y - narrow.proofBox.y - narrow.proofBox.h >= 25,
+        'small-screen archive remains separate from the receiving paper');
+      await snapshot('plate-narrow-opening');
+      await page.setViewportSize(originalViewport);
+      await page.waitForTimeout(80);
     }
   },
   {
@@ -159,6 +172,16 @@ module.exports = [
       soilConservation(opening, check, 'opening section');
       await nativeHelp(page, check, 'sediment');
       await snapshot('sediment-opening');
+
+      // A first keyboard gesture begins in rock beneath the default rain.
+      await page.locator('#work').focus();
+      await page.keyboard.press('Enter');
+      const firstScore = await inspect(page);
+      check(firstScore.scored >= 15 && firstScore.hand.x === firstScore.rainX,
+        'the first keyboard score reaches material beneath the rain without prior pointer input');
+      await page.locator('#fresh').click();
+      opening = await inspect(page);
+      check(opening.scored === 0 && opening.ticks === 0, 'fresh section restores the unscored keyboard starting point');
 
       // Counterfactual: the same authored section receives an unscored storm first.
       await page.locator('#rain').focus();
@@ -221,7 +244,10 @@ module.exports = [
       check(close((await inspect(page)).rainX, movedRain), 'right bracket returns the rain placement');
       // The later critical image asks what continued weather does to the scored shoulder.
       await page.mouse.click(currentBox.x + geom.x + geom.w * opening.rainX, currentBox.y + geom.y + geom.h * .07);
-      check(close((await inspect(page)).rainX, opening.rainX), 'rain can return to the previously weakened shoulder');
+      const returnedRain = (await inspect(page)).rainX;
+      const returnPixelError = Math.abs(returnedRain - opening.rainX) * geom.w;
+      check(returnPixelError <= 1.1, 'rain returns to the previously weakened shoulder within one CSS-pixel input precision',
+        { requested: opening.rainX, actual: returnedRain, cssPixelError: returnPixelError });
       await page.locator('#work').focus();
       await page.keyboard.press('R');
       await page.keyboard.press('R');
@@ -256,6 +282,18 @@ module.exports = [
       check(s.storms === 0 && s.scored === 0 && s.erodedMass === 0 && s.ticks === 0, 'New section clears the material history explicitly');
       check(vectors(s.surface, opening.surface, 0), 'New section restores exact original heights');
       soilConservation(s, check, 'new section');
+      const previousViewport = page.viewportSize();
+      await page.setViewportSize({ width: 280, height: 740 });
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await page.waitForTimeout(80);
+      const stormButton = await page.locator('#rain').boundingBox();
+      check(stormButton && stormButton.y >= 0 && stormButton.y + stormButton.height <= 740,
+        'the opening storm button remains visible at 280 pixels with the first-gesture instruction', stormButton);
+      check((await page.locator('#status').innerText()).includes('Tap the sky for rain'),
+        'first-gesture guidance is visible without opening help');
+      await snapshot('sediment-narrow-first-gesture');
+      await page.setViewportSize(previousViewport);
+      await page.waitForTimeout(80);
     }
   },
   {

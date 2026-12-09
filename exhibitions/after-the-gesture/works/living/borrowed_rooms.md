@@ -22,9 +22,9 @@ The relevant pressure from that reading was the repeated concern that local hove
 
 The cells are clipped power-diagram polygons in a fixed unit square. Desired areas sum to one. A grant transfers at most 0.026 of the whole floor to one room; each other room contributes in proportion to the share available above its 0.004 floor. One room can hold at most 0.285.
 
-The wall relaxation uses actual cell boundary lengths and distances between sites to scale area-error updates. This matters after division: closely spaced new sites have a much larger area response to a change in weight. The earlier unscaled update was replaced during the exhibition's independent review.
+The wall relaxation solves the coupled area Jacobian of the actual power diagram. A shared boundary contributes its length divided by twice the site separation to a small graph Laplacian: area crossing that wall belongs to one neighbour or the other. Fixing one weight removes the arbitrary common offset. Damped Newton steps pace the visible wall motion, and a bounded backtracking check requires every room to remain nonempty and the total squared allocation error to decrease. This replaces the earlier independent per-room updates, which could temporarily crush a neighbour during rapid input.
 
-Each division computes current geometry synchronously, even when no animation frame has elapsed since the previous action. Both new sites are placed within the original cell's inradius, the former power value at the split centre is retained, and both new polygons are computed before the action returns. Degenerate or very small rooms decline division with an explanation.
+Each division computes current geometry synchronously, even when no animation frame has elapsed since the previous action. Symmetric perturbations of the original power site receive corrected weights so their shared dividing line passes through the original cell centroid. The old site's affine power function is preserved to first order instead of relocating that site to the centroid. A bounded geometric guard checks the two new cells and every existing neighbour before accepting the mutation. Degenerate or very small rooms decline division with an explanation.
 
 There are at most thirty-six rooms. The diagram, allotments and identities survive viewport changes. The visible proportions stretch with the available surface; the topological history does not reset. There is one animation-frame chain, which sleeps when the walls settle, while held or when the document is hidden. No history list, network connection or storage is required.
 
@@ -42,13 +42,17 @@ Only unmodified primary pointer actions are accepted. Native buttons retain thei
 
 ## Validation record
 
-The exact inline JavaScript compiled in the code-mode V8 runtime. The pure model extracted from the same HTML executed there.
+The exact inline JavaScript compiled in the code-mode V8 runtime. The pure model extracted from the HTML executed in V8 and Node.
 
-Executed model witnesses include the original twenty-room configuration, repeated grants to the 28.5% limit, sixteen divisions to the thirty-six-room limit, four consecutive divisions of the newly selected daughter **without any intervening relaxation**, and a 150-operation grant/division storm without animation frames. After relaxation, all rooms remained nonempty and finite; total geometric area and desired area remained one within floating-point precision; the largest target-area error was below 0.00005.
+The first independent source review exposed coincident daughter sites after repeated division without a frame. A later **actual Chromium and Firefox mobile replay** exposed a distinct failure in the first repair: the daughters were distinct, but repeated centroid relocation erased existing neighbouring rooms before relaxation. The failing four-Enter replay was retained, not weakened. Stressing intermediate solver steps then revealed that uncoupled weight updates could also erase a neighbour briefly.
 
-An independent parent review found the rapid-input defect in the first checkpoint. Its failure is retained in the curatorial engineering record; the causal repair above was then retested against that exact sequence and additional crowded cases.
+The current causal repair was checked at every mutation and intermediate solver step. Four consecutive divisions of the newly selected daughter, with no relaxation between inputs, produced twenty-four nonempty rooms with minimum immediate area 0.011387. The target error then fell below 0.00005 after thirty-four paced solver steps. Sixteen immediate divisions of the largest remaining allotment reached thirty-six nonempty rooms; the capacity declined further division.
 
-At this note checkpoint, direct browser rendering, screenshots, pointer/native-key dispatch, PNG decoding and display performance remain to be qualified. The model and syntax witnesses do not establish those paths. This section will be updated only after the actual exhibition browser review.
+A separate deterministic stress record ran twenty-four seeded sequences of 150 mixed grants/divisions with intermittent relaxation, followed by settlement: 3,600 attempted actions, 2,517 accepted changes, zero nonfinite or empty-cell observations. The smallest area observed at any checked intermediate state was 0.0016285; all final maximum allocation errors were below 0.00005. Total geometric and desired area remained one within floating-point precision. These are source-model witnesses, not browser performance measurements.
+
+Actual opening and acted screenshots established the common-cost composition and revealed a mobile canvas sizing defect. The canvas now fills its stage explicitly and redraws when that stage changes size. The corrected mobile composition was inspected at full size: the complete floor occupies the plate and the native controls wrap below it.
+
+The updated HTML, blob `06862a18189c119120ea6a32984a75a16af2281a`, passed all four Chromium/Firefox × desktop/mobile encounters in [browser run 48192529629](https://github.com/techrote/autoart/actions/runs/48192529629). That replay included the exact four-Enter sequence without intervening animation frames, actual grants/divisions to capacity, focused native-button Space/Enter, modified-key rejection, reduced-motion changes, held pixel stability, responsive canvas extent, preservation of canonical geometry on resize, exact reset and valid PNG downloads. All four cases reported no page exceptions, console errors, network requests or horizontal overflow at 280 pixels. The stronger paced intermediate-frame replay is an additional pending check, not a substitute for the already passed rapid-input witness.
 
 ## Limits
 
