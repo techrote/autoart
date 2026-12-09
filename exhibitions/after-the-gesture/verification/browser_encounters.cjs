@@ -17,7 +17,7 @@ for(const file of requested)assert(allEncounters.includes(file),'Unknown request
 const encounters=requested.length?allEncounters.filter(file=>requested.includes(file)):allEncounters;
 const isolatedFiles=new Map();
 const isolationRoot=fs.mkdtempSync(path.join(os.tmpdir(),'after-the-gesture-isolated-'));
-for(const file of [...files,...studies]){
+for(const file of [...files,...studies,...catalogues.filter(file=>file==='exhibition.html')]){
  const folder=path.join(isolationRoot,path.basename(file,'.html'));fs.mkdirSync(folder,{recursive:true});
  const target=path.join(folder,path.basename(file));fs.copyFileSync(path.join(root,file),target);isolatedFiles.set(file,target);
 }

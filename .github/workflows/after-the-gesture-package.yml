@@ -1,0 +1,135 @@
+name: After the Gesture — isolated package
+on:
+  push:
+    branches: [qa/interactive-exhibition-001]
+    paths:
+      - 'exhibitions/after-the-gesture/**'
+      - '.github/workflows/after-the-gesture-package.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: after-the-gesture-isolated-package
+  cancel-in-progress: false
+jobs:
+  build:
+    if: ${{ contains(github.event.head_commit.message, '[package-exhibition]') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions:
+      contents: read
+      actions: read
+    env:
+      PLAYWRIGHT_BROWSERS_PATH: /tmp/after-the-gesture-browsers
+    outputs:
+      artifact_id: ${{ steps.package.outputs.artifact-id }}
+      artifact_digest: ${{ steps.package.outputs.artifact-digest }}
+      package_sha256: ${{ steps.identity.outputs.package_sha256 }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: '204e4c26a6e265a0902a8cbdbb490d435911e6f7'
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - name: Check the committed build tools
+        run: |
+          python3 -m py_compile exhibitions/after-the-gesture/tools/*.py
+          node --check exhibitions/after-the-gesture/tools/render_overview.cjs
+          node --check exhibitions/after-the-gesture/verification/browser_encounters.cjs
+          node --check exhibitions/after-the-gesture/verification/catalogue.cjs
+      - name: Collect exact observed states
+        env:
+          AUTOART_ARTIFACT_TOKEN: ${{ github.token }}
+        run: python3 exhibitions/after-the-gesture/tools/collect_gallery.py
+      - name: Build the observed-state gallery
+        run: |
+          python3 exhibitions/after-the-gesture/tools/build_gallery.py
+          python3 exhibitions/after-the-gesture/tools/build_gallery.py --check
+          python3 exhibitions/after-the-gesture/tools/build_exhibition.py
+      - name: Install isolated browser tools
+        run: |
+          npm install --prefix "$RUNNER_TEMP/autoart-qa" --no-audit --no-fund --ignore-scripts playwright@1.62.1
+          echo "NODE_PATH=$RUNNER_TEMP/autoart-qa/node_modules" >> "$GITHUB_ENV"
+          node "$RUNNER_TEMP/autoart-qa/node_modules/playwright/cli.js" install --with-deps chromium firefox
+      - name: Capture the assembled exhibition
+        run: node exhibitions/after-the-gesture/tools/render_overview.cjs --catalogue
+      - name: Qualify both complete editions
+        env:
+          ART_ONLY: index.html,exhibition.html
+          ART_OUTPUT: qa-output/catalogue
+        run: node exhibitions/after-the-gesture/verification/browser_encounters.cjs
+      - name: Preserve and resolve the complete evidence
+        env:
+          AUTOART_ARTIFACT_TOKEN: ${{ github.token }}
+        run: python3 exhibitions/after-the-gesture/tools/compile_evidence.py --catalogue-manifest qa-output/catalogue/manifest.json
+      - name: Seal a deterministic package without changing tested HTML
+        id: identity
+        run: |
+          python3 exhibitions/after-the-gesture/tools/build_exhibition.py
+          python3 - <<'PY'
+          import hashlib, json
+          from pathlib import Path
+          root = Path("exhibitions/after-the-gesture")
+          tested = json.loads(Path("qa-output/catalogue/manifest.json").read_text())
+          for name in ("index.html", "exhibition.html"):
+              actual = hashlib.sha256((root / name).read_bytes()).hexdigest()
+              assert actual == tested["sources"][name]["sha256"], name + " changed after qualification"
+          Path("qa-output/package-first-sha256.txt").write_text(hashlib.sha256((root / "after-the-gesture.zip").read_bytes()).hexdigest())
+          PY
+          python3 exhibitions/after-the-gesture/tools/build_exhibition.py
+          python3 - <<'PY'
+          import hashlib, os, shutil
+          from pathlib import Path
+          package = Path("exhibitions/after-the-gesture/after-the-gesture.zip")
+          digest = hashlib.sha256(package.read_bytes()).hexdigest()
+          assert digest == Path("qa-output/package-first-sha256.txt").read_text(), "Package is not deterministic"
+          target = Path("qa-output/delivery")
+          target.mkdir(parents=True, exist_ok=True)
+          shutil.copyfile(package, target / package.name)
+          (target / "SHA256.txt").write_text(digest + "  after-the-gesture.zip\n")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+              output.write("package_sha256=" + digest + "\n")
+          print("Qualified package SHA-256: " + digest)
+          PY
+      - name: Preserve qualified package
+        id: package
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: after-the-gesture-qualified-package
+          path: qa-output/delivery/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Preserve catalogue witnesses
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: after-the-gesture-package-witnesses
+          path: |
+            qa-output/catalogue/
+            exhibitions/after-the-gesture/evidence/catalogue/
+          if-no-files-found: warn
+          retention-days: 14
+  stage:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: '204e4c26a6e265a0902a8cbdbb490d435911e6f7'
+          fetch-depth: 0
+          persist-credentials: true
+      - name: Stage the verified package on a fresh isolated branch
+        id: stage
+        env:
+          AUTOART_ARTIFACT_TOKEN: ${{ github.token }}
+          AUTOART_PACKAGE_ARTIFACT_ID: ${{ needs.build.outputs.artifact_id }}
+          AUTOART_PACKAGE_ARTIFACT_DIGEST: ${{ needs.build.outputs.artifact_digest }}
+          AUTOART_PACKAGE_SHA256: ${{ needs.build.outputs.package_sha256 }}
+        run: python3 exhibitions/after-the-gesture/tools/stage_package.py

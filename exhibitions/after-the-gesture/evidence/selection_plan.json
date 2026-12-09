@@ -1,0 +1,121 @@
+{
+  "plates": [
+    {
+      "key": "rooms",
+      "work": "works/living/borrowed_rooms.html",
+      "artifact_id": 16240086086,
+      "archive_sha256": "881bb4f48f6821f29247c49e7c1b3d63268ecba8ef47429d8d36650b2926b871",
+      "manifest": "curated/manifest.json",
+      "engine": "chromium",
+      "viewport": "desktop",
+      "snapshot": "rooms-curated-an-unequal-house",
+      "caption": "An unequal house",
+      "background": "#0b303a",
+      "invitation": "Grant a room space, then divide it. Follow the walls that move elsewhere."
+    },
+    {
+      "key": "ridge",
+      "work": "works/living/the_dividing_ridge.html",
+      "artifact_id": 16238017304,
+      "archive_sha256": "3ea27ba54a496e21420cfb8499543a0423813a10706fe3113db2e2c03cb21f31",
+      "manifest": "curated/manifest.json",
+      "engine": "chromium",
+      "viewport": "desktop",
+      "snapshot": "ridge-curated-three-histories",
+      "caption": "Three changes of course",
+      "background": "#193c30",
+      "invitation": "Cut near an outfall, then raise a ridge across the new river. Follow its abandoned channels."
+    },
+    {
+      "key": "canopy",
+      "work": "works/living/the_unfinished_canopy.html",
+      "artifact_id": 16238017304,
+      "archive_sha256": "3ea27ba54a496e21420cfb8499543a0423813a10706fe3113db2e2c03cb21f31",
+      "manifest": "curated/manifest.json",
+      "engine": "chromium",
+      "viewport": "desktop",
+      "snapshot": "canopy-curated-a-second-centre",
+      "caption": "A second centre",
+      "background": "#d3dbc0",
+      "invitation": "Prune an outer limb. Move the light away from its ghost and give the tree a little time."
+    },
+    {
+      "key": "plate",
+      "work": "works/material/the_plate_remembers.html",
+      "artifact_id": 16238017304,
+      "archive_sha256": "3ea27ba54a496e21420cfb8499543a0423813a10706fe3113db2e2c03cb21f31",
+      "manifest": "curated/manifest.json",
+      "engine": "chromium",
+      "viewport": "desktop",
+      "snapshot": "edition-look-back-at-the-first",
+      "caption": "Four pulls; the first revisited",
+      "background": "#302b27",
+      "invitation": "Rub a different passage of the plate before each of the first three lifts. Lift the fourth without rubbing; then look back at the first proof."
+    },
+    {
+      "key": "sediment",
+      "work": "works/material/a_country_of_sediment.html",
+      "artifact_id": 16238017304,
+      "archive_sha256": "3ea27ba54a496e21420cfb8499543a0423813a10706fe3113db2e2c03cb21f31",
+      "manifest": "curated/manifest.json",
+      "engine": "chromium",
+      "viewport": "desktop",
+      "snapshot": "old-weakness-04-the-new-ground-remains",
+      "caption": "New ground at an old scar",
+      "background": "#e4e1d4",
+      "invitation": "Score the cliff’s foot and rain on it once. Move the rain a little uphill; watch new ground arrive at the old scar."
+    },
+    {
+      "key": "mending",
+      "work": "works/material/the_mending_line.html",
+      "artifact_id": 16236187155,
+      "archive_sha256": "a5141cc8d0cbbf79cc6d0af36a1793240696dc1bdd76a0239d50a0541d12738a",
+      "manifest": "manifest.json",
+      "engine": "chromium",
+      "viewport": "desktop",
+      "snapshot": "mending-repaired-and-pulled-again",
+      "caption": "A gap held by copper",
+      "background": "#153e39",
+      "invitation": "Open one small seam. Mend it before pulling the neighbouring fragment."
+    },
+    {
+      "key": "unsaid",
+      "work": "works/narrative/the_unsaid.html",
+      "artifact_id": 16238017304,
+      "archive_sha256": "3ea27ba54a496e21420cfb8499543a0423813a10706fe3113db2e2c03cb21f31",
+      "manifest": "curated/manifest.json",
+      "engine": "chromium",
+      "viewport": "desktop",
+      "snapshot": "unsaid-curated-02-a-place-to-leave",
+      "caption": "One public reading",
+      "background": "#e9e6d9",
+      "invitation": "Make a public claim that leaves room for departure. Notice what the private letter gives up to say it."
+    },
+    {
+      "key": "parallax",
+      "work": "works/narrative/parallax_commons.html",
+      "artifact_id": 16238017304,
+      "archive_sha256": "3ea27ba54a496e21420cfb8499543a0423813a10706fe3113db2e2c03cb21f31",
+      "manifest": "curated/manifest.json",
+      "engine": "chromium",
+      "viewport": "desktop",
+      "snapshot": "parallax-curated-02-i-kept-through-me",
+      "caption": "Six views kept",
+      "background": "#173c3d",
+      "invitation": "Let parts of “I kept” and “through me” share a sheet. Leave the room, the road and the last word in dispute, even after every band is kept."
+    },
+    {
+      "key": "leaving",
+      "work": "works/narrative/rooms_for_leaving.html",
+      "artifact_id": 16238017304,
+      "archive_sha256": "3ea27ba54a496e21420cfb8499543a0423813a10706fe3113db2e2c03cb21f31",
+      "manifest": "curated/manifest.json",
+      "engine": "chromium",
+      "viewport": "desktop",
+      "snapshot": "rooms-curated-02-weather-without-welcome",
+      "caption": "A chosen stay",
+      "background": "#12333d",
+      "invitation": "Carry silence and distance into the open air. Stay while a door remains open, and notice where welcome has become unreachable."
+    }
+  ]
+}

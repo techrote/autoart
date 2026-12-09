@@ -78,12 +78,16 @@ def make_portable(index: str, sources: dict[str, str]) -> str:
         label = html.escape("Save " + html.unescape(title) + " as HTML", quote=True)
         return anchor + f'<a class="save" aria-label="{label}" href="{file}" download="{Path(file).name}">Save HTML ↓</a>'
 
+    opening_files = re.findall(r'<a\b[^>]*class="open"[^>]*href="(works/[^"]+\.html)"[^>]*>', index)
+    if len(opening_files) != 9 or set(opening_files) != set(WORKS):
+        raise ValueError("Opening links must name each retained work exactly once")
     portable, links = re.subn(r'<a\b[^>]*class="open"[^>]*>.*?</a>', add_download, index)
     if links != 9:
         raise ValueError("The catalogue must offer one opening link for each work")
     portable = re.sub(
         r'<p data-keeping>.*?</p>',
         '<p>Use “Save HTML” to keep any artwork for a new encounter. Move that file to another folder and open it in a browser. '
+        'Keep this catalogue open while visiting its artwork tabs. Use Save HTML for a copy you can reopen independently. '
         'Choices last while the artwork remains open. Reloading or its fresh-start control begins again.</p>',
         portable,
     )
@@ -178,7 +182,7 @@ def main() -> None:
     files = sorted(
         file for file in ROOT.rglob("*")
         if file.is_file() and file != archive
-        and not any(part.startswith(".") or part == "__pycache__" for part in file.relative_to(ROOT).parts)
+        and not any(part.startswith(".") or part in {"__pycache__", "qa-output", "node_modules"} for part in file.relative_to(ROOT).parts)
     )
     with zipfile.ZipFile(archive, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as bundle:
         for file in files:
