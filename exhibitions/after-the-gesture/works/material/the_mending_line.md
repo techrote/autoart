@@ -53,7 +53,29 @@ The parent subsequently ran an actual direct-file Chromium/Firefox opening surve
 
 The subsequent actual encounter run [48189962127](https://github.com/techrote/autoart/actions/runs/48189962127), frozen source 7a7eb049cabc0243b9eaf642379b5c7930906b65, passed this work in Chromium 151.0.7922.34 and Firefox 153.0 at 1440 × 900 and 390 × 844. Each of the four cases passed 29 recorded checks. Real keyboard and pointer pulls broke joins; native Mend and Pull buttons acted once; a repair retained its original gap under subsequent loading; both pins stayed fixed. Held screenshots stayed byte-identical. Resize preserved every fragment position, angle, fracture and repair, and New panel restored exact original geometry. Direct-file navigation, no external HTTP requests, no page/console errors and no horizontal overflow at 280 pixels also passed.
 
-The specialist then reviewed the opened and repaired desktop images and the repaired Firefox mobile image. The missing centre interrupts the continuous glaze, while suspended pieces and a slender copper bridge give the repair a visible structural role. The small mobile panel still reveals both missing mass and retained connection. The surrounding field was retained because it holds the dispersed object without clipping. The curator independently judged the repaired image worth retaining. Native help Enter/Space is an added replay check for the next run; no additional material or visual change was made.
+The specialist then reviewed the opened and repaired desktop images and the repaired Firefox mobile image. The missing centre interrupts the continuous glaze, while suspended pieces and a slender copper bridge give the repair a visible structural role. The small mobile panel still reveals both missing mass and retained connection. The surrounding field was retained because it holds the dispersed object without clipping. The curator independently judged the repaired image worth retaining. The later ordinary replay also exercises native help with Enter and Space.
+
+### The quiet fracture and its raw edge
+
+A separate real-time encounter exposed a subtler weakness than the strongly displaced still composition. The untouched panel remained wholly still and intact for four seconds. After one mild pull, four joins broke, yet the fragments settled back into close contact. Their dark broken boundary was difficult to distinguish on the dark glaze. Mechanical irreversibility alone did not provide a sufficient visible witness.
+
+A restrained matte raw-clay edge was added inside each affected fragment. It follows that fragment through translation and rotation and remains when contact closes again. Copper keeps its separate warm appearance. The revision changes rendering only: the original force, damage, damping, collision, repair and rest rules remain identical. No permanent gap or additional fracture was forced.
+
+Both specialist and curator compared actual old and revised own-rest images and the later repaired composition. They retained the revision. A mild pull can still end as an almost-whole image with a fine raw edge; stronger handling can leave a clear absence suspended by copper. Those are different consequences of handling, and the work preserves that distinction.
+
+### Final qualification and actual rest
+
+The ordinary material qualification at [run 48201038596](https://github.com/techrote/autoart/actions/runs/48201038596), source 8de0baaa3ec0572f52c32065150db2c8c0df4c26, passed all four cases for this work: Chromium 151.0.7922.34 and Firefox 153.0 at 1440 × 900 and 390 × 844. Each case passed 32 checks. The literal one-file directory, direct-file loading, native inputs and help, fracture, repair, preserved repair span, fixed pins, held pixels, resize, reset, finite state, no network requests or browser errors, and 280-pixel overflow check all passed. These are this work's results, not a claim about every other component of the same workflow. The accepted HTML blob is d9688f6619891e1787f15fae83b685e2aba188c2.
+
+A focused actual-clock encounter in that run passed 15 additional checks and supplied the new raw-edge comparison images. At 1440 × 900 in Chromium with ordinary motion preference, the intact object spent four seconds without self-fracture, displacement or an idle animation loop. One native pull then opened four joins. By the two-and-a-half-second observation, the largest fragment displacement was about 29.32 model units. The object reached its own rest after 29.7 model seconds, observed at about 29.865 wall seconds. Its four broken joins remained broken, both pins remained fixed, and the altered geometry stayed still after sleep.
+
+These are actual browser observations, not frame-rate guarantees. The same temporal behavior was observed before the rendering change in [run 48196608074](https://github.com/techrote/autoart/actions/runs/48196608074). The focused repeat compared the changed surface without artificially slowing the source or forcing a stronger first gesture.
+
+## An optional second encounter
+
+Open one small seam. Mend it before asking its neighbour to move.
+
+The native-input score in `verification/material-curated.cjs` makes one pull, repairs its adjacent seam, selects the neighbouring fragment and applies one later load. It records the stored repair distance and the changes elsewhere. This invitation gives the early repair a chance to shape what comes next; it does not ask the visitor to maximize damage.
 
 ## Deliberate limits
 
