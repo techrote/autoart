@@ -13464,7 +13464,7 @@
     "catalogue": [
       {
         "file": "exhibition.html",
-        "sha256": "d2e55c3de52886e62ddd5f973b274a4ab51433ea8ba46f188793694ac739efd8",
+        "sha256": "de20290d763318441bcae43bd63939c749ba0f09c964334fd3b399cff8c2163d",
         "engine": "chromium",
         "version": "151.0.7922.34",
         "viewport": {
@@ -14094,16 +14094,16 @@
         "evidence": {
           "kind": "functional",
           "member": "manifest.json",
-          "raw_sha256": "235f5c9429b17eb0a29907cd5c3abb2e13aba441739ff12acbe5cb3fe057935c",
-          "workflow_commit": "99b76e73bb713a15cc38a54205d6c7e97d9e4a3a",
-          "checkout_commit": "ab06bd13e53a6cb139bd1c092a84ea27c176c254",
+          "raw_sha256": "74e6028c1b5d18d779658e1abed7dd08e464c0490256f90ed9f84f46c8f98c24",
+          "workflow_commit": "eaab37754042a57530c8fc5179bf1e72c94c80bb",
+          "checkout_commit": "44ebc8798e3e545d6505c3be97856fcd99517cc8",
           "note": "Generated catalogue checked before its build commit; actual source hashes identify the tested bytes.",
           "preserved": "evidence/manifests/generated-catalogue.json.gz"
         }
       },
       {
         "file": "exhibition.html",
-        "sha256": "d2e55c3de52886e62ddd5f973b274a4ab51433ea8ba46f188793694ac739efd8",
+        "sha256": "de20290d763318441bcae43bd63939c749ba0f09c964334fd3b399cff8c2163d",
         "engine": "chromium",
         "version": "151.0.7922.34",
         "viewport": {
@@ -14720,16 +14720,16 @@
         "evidence": {
           "kind": "functional",
           "member": "manifest.json",
-          "raw_sha256": "235f5c9429b17eb0a29907cd5c3abb2e13aba441739ff12acbe5cb3fe057935c",
-          "workflow_commit": "99b76e73bb713a15cc38a54205d6c7e97d9e4a3a",
-          "checkout_commit": "ab06bd13e53a6cb139bd1c092a84ea27c176c254",
+          "raw_sha256": "74e6028c1b5d18d779658e1abed7dd08e464c0490256f90ed9f84f46c8f98c24",
+          "workflow_commit": "eaab37754042a57530c8fc5179bf1e72c94c80bb",
+          "checkout_commit": "44ebc8798e3e545d6505c3be97856fcd99517cc8",
           "note": "Generated catalogue checked before its build commit; actual source hashes identify the tested bytes.",
           "preserved": "evidence/manifests/generated-catalogue.json.gz"
         }
       },
       {
         "file": "exhibition.html",
-        "sha256": "d2e55c3de52886e62ddd5f973b274a4ab51433ea8ba46f188793694ac739efd8",
+        "sha256": "de20290d763318441bcae43bd63939c749ba0f09c964334fd3b399cff8c2163d",
         "engine": "firefox",
         "version": "153.0",
         "viewport": {
@@ -15359,16 +15359,16 @@
         "evidence": {
           "kind": "functional",
           "member": "manifest.json",
-          "raw_sha256": "235f5c9429b17eb0a29907cd5c3abb2e13aba441739ff12acbe5cb3fe057935c",
-          "workflow_commit": "99b76e73bb713a15cc38a54205d6c7e97d9e4a3a",
-          "checkout_commit": "ab06bd13e53a6cb139bd1c092a84ea27c176c254",
+          "raw_sha256": "74e6028c1b5d18d779658e1abed7dd08e464c0490256f90ed9f84f46c8f98c24",
+          "workflow_commit": "eaab37754042a57530c8fc5179bf1e72c94c80bb",
+          "checkout_commit": "44ebc8798e3e545d6505c3be97856fcd99517cc8",
           "note": "Generated catalogue checked before its build commit; actual source hashes identify the tested bytes.",
           "preserved": "evidence/manifests/generated-catalogue.json.gz"
         }
       },
       {
         "file": "exhibition.html",
-        "sha256": "d2e55c3de52886e62ddd5f973b274a4ab51433ea8ba46f188793694ac739efd8",
+        "sha256": "de20290d763318441bcae43bd63939c749ba0f09c964334fd3b399cff8c2163d",
         "engine": "firefox",
         "version": "153.0",
         "viewport": {
@@ -15985,16 +15985,16 @@
         "evidence": {
           "kind": "functional",
           "member": "manifest.json",
-          "raw_sha256": "235f5c9429b17eb0a29907cd5c3abb2e13aba441739ff12acbe5cb3fe057935c",
-          "workflow_commit": "99b76e73bb713a15cc38a54205d6c7e97d9e4a3a",
-          "checkout_commit": "ab06bd13e53a6cb139bd1c092a84ea27c176c254",
+          "raw_sha256": "74e6028c1b5d18d779658e1abed7dd08e464c0490256f90ed9f84f46c8f98c24",
+          "workflow_commit": "eaab37754042a57530c8fc5179bf1e72c94c80bb",
+          "checkout_commit": "44ebc8798e3e545d6505c3be97856fcd99517cc8",
           "note": "Generated catalogue checked before its build commit; actual source hashes identify the tested bytes.",
           "preserved": "evidence/manifests/generated-catalogue.json.gz"
         }
       },
       {
         "file": "index.html",
-        "sha256": "fb95fd5e2b59bdb1451d010d3b42aaf0c2f7da555c12bc6fb8361448322e3c86",
+        "sha256": "7522354c8fac9212d91abc9665f57569dfa358c45e81aabedc6e7170803f988e",
         "engine": "chromium",
         "version": "151.0.7922.34",
         "viewport": {
@@ -16380,16 +16380,16 @@
         "evidence": {
           "kind": "functional",
           "member": "manifest.json",
-          "raw_sha256": "235f5c9429b17eb0a29907cd5c3abb2e13aba441739ff12acbe5cb3fe057935c",
-          "workflow_commit": "99b76e73bb713a15cc38a54205d6c7e97d9e4a3a",
-          "checkout_commit": "ab06bd13e53a6cb139bd1c092a84ea27c176c254",
+          "raw_sha256": "74e6028c1b5d18d779658e1abed7dd08e464c0490256f90ed9f84f46c8f98c24",
+          "workflow_commit": "eaab37754042a57530c8fc5179bf1e72c94c80bb",
+          "checkout_commit": "44ebc8798e3e545d6505c3be97856fcd99517cc8",
           "note": "Generated catalogue checked before its build commit; actual source hashes identify the tested bytes.",
           "preserved": "evidence/manifests/generated-catalogue.json.gz"
         }
       },
       {
         "file": "index.html",
-        "sha256": "fb95fd5e2b59bdb1451d010d3b42aaf0c2f7da555c12bc6fb8361448322e3c86",
+        "sha256": "7522354c8fac9212d91abc9665f57569dfa358c45e81aabedc6e7170803f988e",
         "engine": "chromium",
         "version": "151.0.7922.34",
         "viewport": {
@@ -16762,16 +16762,16 @@
         "evidence": {
           "kind": "functional",
           "member": "manifest.json",
-          "raw_sha256": "235f5c9429b17eb0a29907cd5c3abb2e13aba441739ff12acbe5cb3fe057935c",
-          "workflow_commit": "99b76e73bb713a15cc38a54205d6c7e97d9e4a3a",
-          "checkout_commit": "ab06bd13e53a6cb139bd1c092a84ea27c176c254",
+          "raw_sha256": "74e6028c1b5d18d779658e1abed7dd08e464c0490256f90ed9f84f46c8f98c24",
+          "workflow_commit": "eaab37754042a57530c8fc5179bf1e72c94c80bb",
+          "checkout_commit": "44ebc8798e3e545d6505c3be97856fcd99517cc8",
           "note": "Generated catalogue checked before its build commit; actual source hashes identify the tested bytes.",
           "preserved": "evidence/manifests/generated-catalogue.json.gz"
         }
       },
       {
         "file": "index.html",
-        "sha256": "fb95fd5e2b59bdb1451d010d3b42aaf0c2f7da555c12bc6fb8361448322e3c86",
+        "sha256": "7522354c8fac9212d91abc9665f57569dfa358c45e81aabedc6e7170803f988e",
         "engine": "firefox",
         "version": "153.0",
         "viewport": {
@@ -17157,16 +17157,16 @@
         "evidence": {
           "kind": "functional",
           "member": "manifest.json",
-          "raw_sha256": "235f5c9429b17eb0a29907cd5c3abb2e13aba441739ff12acbe5cb3fe057935c",
-          "workflow_commit": "99b76e73bb713a15cc38a54205d6c7e97d9e4a3a",
-          "checkout_commit": "ab06bd13e53a6cb139bd1c092a84ea27c176c254",
+          "raw_sha256": "74e6028c1b5d18d779658e1abed7dd08e464c0490256f90ed9f84f46c8f98c24",
+          "workflow_commit": "eaab37754042a57530c8fc5179bf1e72c94c80bb",
+          "checkout_commit": "44ebc8798e3e545d6505c3be97856fcd99517cc8",
           "note": "Generated catalogue checked before its build commit; actual source hashes identify the tested bytes.",
           "preserved": "evidence/manifests/generated-catalogue.json.gz"
         }
       },
       {
         "file": "index.html",
-        "sha256": "fb95fd5e2b59bdb1451d010d3b42aaf0c2f7da555c12bc6fb8361448322e3c86",
+        "sha256": "7522354c8fac9212d91abc9665f57569dfa358c45e81aabedc6e7170803f988e",
         "engine": "firefox",
         "version": "153.0",
         "viewport": {
@@ -17539,9 +17539,9 @@
         "evidence": {
           "kind": "functional",
           "member": "manifest.json",
-          "raw_sha256": "235f5c9429b17eb0a29907cd5c3abb2e13aba441739ff12acbe5cb3fe057935c",
-          "workflow_commit": "99b76e73bb713a15cc38a54205d6c7e97d9e4a3a",
-          "checkout_commit": "ab06bd13e53a6cb139bd1c092a84ea27c176c254",
+          "raw_sha256": "74e6028c1b5d18d779658e1abed7dd08e464c0490256f90ed9f84f46c8f98c24",
+          "workflow_commit": "eaab37754042a57530c8fc5179bf1e72c94c80bb",
+          "checkout_commit": "44ebc8798e3e545d6505c3be97856fcd99517cc8",
           "note": "Generated catalogue checked before its build commit; actual source hashes identify the tested bytes.",
           "preserved": "evidence/manifests/generated-catalogue.json.gz"
         }

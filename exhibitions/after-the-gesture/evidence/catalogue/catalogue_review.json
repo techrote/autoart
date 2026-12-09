@@ -1,6 +1,6 @@
 {
   "purpose": "Visual review of the built gallery using actual Chromium viewport captures.",
-  "index_sha256": "fb95fd5e2b59bdb1451d010d3b42aaf0c2f7da555c12bc6fb8361448322e3c86",
+  "index_sha256": "7522354c8fac9212d91abc9665f57569dfa358c45e81aabedc6e7170803f988e",
   "browser": "chromium",
   "browser_version": "151.0.7922.34",
   "limits": "Desktop and emulated narrow viewports at one device pixel per CSS pixel. These captures are visual evidence, not an additional functional test suite or physical-device test.",
@@ -87,8 +87,8 @@
       "scroll_y": 2311,
       "document_width": 1440,
       "document_height": 3211,
-      "sha256": "a325652c657ba3f65fbdada3c72464a65aa6ec4b9a2fd79a247336057d6c9041",
-      "bytes": 125801
+      "sha256": "caca15bcbb81174a070bf91453ce5cbd024d2968636c1529532ff25eff23f260",
+      "bytes": 125360
     },
     {
       "name": "material-intermediate",
@@ -99,8 +99,8 @@
         "height": 900,
         "deviceScaleFactor": 1
       },
-      "sha256": "23a076278f978814e69a731558bbe95bcbbbba4c5d4b9ccfa24d45941d8df4e6",
-      "bytes": 68987
+      "sha256": "adda5b29140cb1d50cd46eb149312380d3a3d40d81e8d864053ecd5df05b85a6",
+      "bytes": 99802
     },
     {
       "name": "opening-mobile",
@@ -151,8 +151,8 @@
       "scroll_y": 5616,
       "document_width": 390,
       "document_height": 6710,
-      "sha256": "8c1e33c8a4059077e9cbd6ec33da21e3aed7f5f92ee41a15c5d57fc65dd5cea8",
-      "bytes": 68137
+      "sha256": "0ce49e0237c4b854cb63f8c8f7e1b259b6fbd3e36a62dc0c5d9392dade80bc3c",
+      "bytes": 67906
     }
   ]
 }
