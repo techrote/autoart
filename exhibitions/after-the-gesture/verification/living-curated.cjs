@@ -2,7 +2,6 @@
 
 // Deliberate second encounters, made only with existing visitor controls.
 // These are repeatable playthroughs, not runtime presets or saved model injection.
-// The Ridge itinerary will be added after its separate comparative image review.
 const read=page=>page.evaluate(()=>window.__artwork.inspect());
 async function begin(page){
  await page.waitForFunction(()=>window.__artwork);
@@ -11,6 +10,10 @@ async function begin(page){
 }
 async function point(page,id,kind,x,y){
  const canvas=page.locator(id);await canvas.scrollIntoViewIfNeeded();const r=await canvas.boundingBox();
+ if(kind==='ridge'){
+  const p=Math.max(14,Math.min(r.width,r.height)*.038),bottom=Math.max(63,Math.min(90,r.height*.12));
+  return{x:r.x+p+x*(r.width-2*p),y:r.y+p+y*(r.height-p-bottom)};
+ }
  const p=kind==='rooms'?Math.max(15,Math.min(r.width,r.height)*.042):Math.max(18,Math.min(r.width,r.height)*.047);
  return{x:r.x+p+x*(r.width-2*p),y:r.y+p+y*(r.height-2*p)};
 }
@@ -23,6 +26,12 @@ async function roomAct(page,tool,id){
 async function canopyCut(page,a,b){
  const p=await point(page,'#canopy','canopy',a[0],a[1]),q=await point(page,'#canopy','canopy',b[0],b[1]);
  await page.mouse.move(p.x,p.y);await page.mouse.down();await page.mouse.move(q.x,q.y,{steps:20});await page.mouse.up();await page.waitForTimeout(90);
+}
+
+async function ridgeStroke(page,tool,a,b){
+ await page.locator('#'+tool).click();
+ const p=await point(page,'#land','ridge',a[0],a[1]),q=await point(page,'#land','ridge',b[0],b[1]);
+ await page.mouse.move(p.x,p.y);await page.mouse.down();await page.mouse.move(q.x,q.y,{steps:24});await page.mouse.up();await page.waitForTimeout(90);
 }
 
 module.exports=[
@@ -79,6 +88,34 @@ module.exports=[
    check(later.nodes>cut.nodes+200&&later.nodes<=2400&&later.connected&&later.finite,'time gives the lower branch a substantial connected presence',later);
    check(later.removedSegments===cut.removedSegments&&later.geometryHash!==initial.geometryHash,'new growth leaves the earlier gap and its record intact');
    await snapshot('canopy-curated-a-second-centre');
+  }
+ },
+ {
+  file:'works/living/the_dividing_ridge.html',
+  invitation:'Give the rain another exit. Follow the pale channels it leaves behind.',
+  // First capture the central river eastward. Raise a cross-ridge below it to
+  // restore much of the southern catchment, then open the western divide.
+  // The final unequal geography carries the abandoned routes of both earlier claims.
+  async exercise({page,check,snapshot}){
+   await begin(page);const initial=await read(page);
+   await ridgeStroke(page,'cut',[.85,.98],[.61,.75]);
+   const captured=await read(page);
+   check(captured.edits===1&&captured.catchments[2]>initial.catchments[2]+2000&&captured.catchments[1]<initial.catchments[1]-2000,'a cut captures the central river for the east outfall',captured);
+   check(captured.finite&&captured.acyclic&&captured.discharge===captured.rain&&captured.scarCount>100,'the new catchment conserves the rain and leaves a substantial earlier trace');
+   await snapshot('ridge-curated-an-eastward-capture');
+
+   await ridgeStroke(page,'raise',[.37,.61],[.76,.73]);
+   const barrier=await read(page);
+   check(barrier.edits===2&&barrier.catchments[1]>captured.catchments[1]+1500&&barrier.catchments[2]<captured.catchments[2]-1500,'a lower cross-ridge returns much of the captured basin southward',barrier);
+   check(barrier.finite&&barrier.acyclic&&barrier.discharge===initial.rain&&barrier.scarCount>captured.scarCount&&barrier.routeHash!==captured.routeHash,'the barrier makes another geography without erasing the first intervention');
+   await snapshot('ridge-curated-a-barrier-and-a-trace');
+
+   await ridgeStroke(page,'cut',[.20,.93],[.35,.75]);
+   const final=await read(page);
+   check(final.edits===3&&final.catchments[0]>barrier.catchments[0]+2500&&final.catchments[1]<barrier.catchments[1]-2500,'a western opening captures the territory that the barrier had recovered',final);
+   check(final.finite&&final.acyclic&&final.discharge===10560&&final.held&&final.scarCount>barrier.scarCount,'all three histories remain within one finite held drainage map',final);
+   check(final.catchments[2]>initial.catchments[2]+250&&final.routeHash!==initial.routeHash,'the eastern claim still differs from the original geography');
+   await snapshot('ridge-curated-three-histories');
   }
  }
 ];
